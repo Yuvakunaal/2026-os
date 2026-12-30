@@ -1,0 +1,34 @@
+.projects{display:flex;gap:1.4em;padding:1.1em 0 0 1.1em}
+.projects ul{margin:0;padding:0;list-style:none}
+.projects p,.projects h2,.projects h3,.projects dl,.projects dd{margin:0;font-weight:normal}
+.plist{flex:none;width:12.5em;display:flex;flex-direction:column;gap:.8em;overflow:auto;padding-bottom:1.1em!important}
+.plist button{display:flex;align-items:center;gap:.8em;width:100%;min-height:max(44px,2.4em);padding:0 .8em;border:2px solid var(--ln);border-radius:8px;background:none;color:var(--text);text-align:left}
+.plist button::before{content:'';flex:none;width:.8em;height:.8em;border:2px solid var(--ln);border-radius:50%;background:#ffd166}
+.plist button:hover{background:#f1e6cc}
+.plist button[aria-current=true]{background:var(--tint)}
+.pdetail{flex:1;min-width:0;overflow:auto;display:flex;flex-direction:column;align-items:flex-start;gap:.6em;padding:0 1em 1em 0;line-height:1.3}
+.pdetail>*{flex:none}
+.pdetail h2{font-size:3em;line-height:1}
+.pdetail h2.long{font-size:2em}
+.soft{color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:.6em}
+.tags li{padding:.1em .6em .2em;border:2px solid var(--ln);border-radius:8px;background:var(--tint);color:var(--teal)}
+.block{align-self:stretch;border-top:2px solid var(--rule);padding-top:.9em}
+.block h3{font-size:1em}
+.block h3.broke{color:var(--coral)}.block h3.fixed{color:var(--teal);margin-top:.9em}
+.block h3:first-child{margin-top:0}
+.stats{display:flex;flex-wrap:wrap;gap:.8em 1.2em}
+.stats div{display:flex;flex-direction:column-reverse;gap:.2em}
+.stats dt{color:var(--soft)}
+.stats dd{color:var(--teal);font-size:2em;line-height:1}
+.links{display:flex;flex-wrap:wrap;gap:.6em;padding:.2em 0 .3em}
+.links .btn{min-width:10em;min-height:max(40px,2.2em)}
+.pback{display:none!important}
+@media(max-width:640px){
+  .projects{padding:1.1em 0 0;gap:0}
+  .plist{width:100%;padding:0 1.1em 1.1em!important}
+  .pdetail{padding:0 1.1em 1.1em}
+  .projects:not(.reading) .pdetail,.projects.reading .plist{display:none}
+  .pback{display:inline-flex!important;min-height:44px}
+  .links{align-self:stretch}.links .btn{flex:1;min-height:44px}
+}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { APPS } from '../apps/registry';
 import { createDesktop, type Desktop as Engine, type View } from '../engine/desktop';
 import { DAY, type Slot } from '../engine/scenes/day';
@@ -90,14 +90,20 @@ export function Desktop(config: ConfigStore) {
       </div>
       <ThemeSwitch light={cfg.theme === 'light'} onToggle={() => update({ theme: cfg.theme === 'dark' ? 'light' : 'dark' })} />
       <Customize open={custom} cfg={cfg} update={update} onClose={() => { openCustom(false); start.current!.focus() }} />
-      <Window ref={win} open={app.open} title={current.name} icon={<Tile name={current.name} size={26} />} closeRef={winClose} onClose={closeWin}>
-        <div className="body">
-          <Tile name={current.name} id="wicon" />
-          <h2 id="wname">{current.name}</h2>
-          <p id="wline">{current.line}</p>
-          <ul id="wchips">{current.chips.map((c) => <li key={c}>{c}</li>)}</ul>
-          <small>Opens in the full website. This preview is the desktop.</small>
-        </div>
+      {app.open && <div className="scrim" />}
+      <Window ref={win} open={app.open} title={current.name} icon={<Tile name={current.name} size={26} />} closeRef={winClose} onClose={closeWin}
+        className={current.View ? 'app' : ''}>
+        {current.View ? (
+          app.open && <Suspense fallback={<div className="paper" />}><current.View key={app.n} /></Suspense>
+        ) : (
+          <div className="body">
+            <Tile name={current.name} id="wicon" />
+            <h2 id="wname">{current.name}</h2>
+            <p id="wline">{current.line}</p>
+            <ul id="wchips">{current.chips.map((c) => <li key={c}>{c}</li>)}</ul>
+            <small>This app is not built yet.</small>
+          </div>
+        )}
       </Window>
       <TimeMenu open={menu} picked={picked} clock={cfg.clock} onPick={pick} />
       <Taskbar slot={slot} time={time} customOpen={custom} menuOpen={menu} startRef={start} barRef={bar}

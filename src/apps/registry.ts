@@ -1,10 +1,12 @@
+import { lazy, type ComponentType } from 'react';
 import type { AppName } from '../engine/icons';
 
-export interface App { name: AppName; line: string; chips: string[] }
+/** `View` is loaded the first time its window opens. An entry without one is not built yet. */
+export interface App { name: AppName; line: string; chips: string[]; View?: ComponentType }
 
 /** One entry per desktop icon, in icon order. */
 export const APPS: App[] = [
-  { name: 'Projects', line: 'What I built, what broke, how I fixed it.', chips: ['QueryVerdict', 'AI Interviewer', 'Query Forge'] },
+  { name: 'Projects', line: 'What I built, what broke, how I fixed it.', chips: ['QueryVerdict', 'AI Interviewer', 'Query Forge'], View: lazy(() => import('./projects/Projects')) },
   { name: 'Skills', line: 'Install what I learned, one skill at a time.', chips: ['SQL', 'Snowflake', 'Python', 'TypeScript'] },
   { name: 'Inbox', line: 'My year as mail. The newest one is unread.', chips: ['Graduation', 'Bug Smash', 'Data Engineer'] },
   { name: 'Game', line: 'It Looked Easy: a tiny platformer that lies to you.', chips: ['3 levels', '4 surprises', '1 door'] },

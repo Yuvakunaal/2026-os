@@ -2,12 +2,12 @@ import type { ReactNode, Ref } from 'react';
 import { Mini } from './Pix';
 import { useTitleDrag } from './useTitleDrag';
 
-interface Props { ref?: Ref<HTMLElement>; open: boolean; title: string; icon: ReactNode; onClose(): void; closeRef?: Ref<HTMLButtonElement>; children: ReactNode }
+interface Props { ref?: Ref<HTMLElement>; open: boolean; title: string; icon: ReactNode; onClose(): void; closeRef?: Ref<HTMLButtonElement>; className?: string; children: ReactNode }
 
-export function Window({ ref, open, title, icon, onClose, closeRef, children }: Props) {
+export function Window({ ref, open, title, icon, onClose, closeRef, className = '', children }: Props) {
   const drag = useTitleDrag();
   return (
-    <section ref={ref} id="win" className="panel" hidden={!open} aria-labelledby="wtitle">
+    <section ref={ref} id="win" className={'panel ' + className} hidden={!open} role="dialog" aria-labelledby="wtitle">
       <header className="head" {...drag}>
         <span className="ti">{icon}</span>
         <b id="wtitle">{title}</b>
