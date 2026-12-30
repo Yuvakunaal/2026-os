@@ -1,0 +1,19 @@
+import type { Ref } from 'react';
+import type { Slot } from '../engine/scenes/day';
+import { Mini } from './Pix';
+
+interface Props { slot: Slot | null; time: string; customOpen: boolean; menuOpen: boolean; startRef: Ref<HTMLButtonElement>; barRef: Ref<HTMLElement>; onStart(): void; onTime(): void }
+
+export function Taskbar({ slot, time, customOpen, menuOpen, startRef, barRef, onStart, onTime }: Props) {
+  return (
+    <footer id="bar" ref={barRef}>
+      <button ref={startRef} id="start" className="btn primary" aria-expanded={customOpen} onClick={onStart}><Mini name="os" /><span>2026 OS</span></button>
+      <div id="now" aria-live="polite">
+        <span id="nowicon">{slot && <Mini name={slot[5]} />}</span>
+        <b id="nowname">{slot?.[3]}</b>
+        <span id="nowline">{slot?.[4]}</span>
+      </div>
+      <button id="timebtn" className="btn" aria-expanded={menuOpen} aria-label="Choose a time of day" onClick={onTime}><span id="time">{time}</span></button>
+    </footer>
+  );
+}

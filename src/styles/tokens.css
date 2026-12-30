@@ -1,0 +1,11 @@
+/* ported from reference/day.html */
+@font-face{font-family:OS2026;src:url('/fonts/os2026.woff')}:root{--f:20px;--acc:#6fd6b5;--ln:#070a16;--bg:#171c3a;--bg2:#232a55;--ink:#eef2ff;--mute:#9aa4cf;--bar:#1b2142;--head:#2c3566;--pill:#10142cc4}
+:root[data-theme=light]{--bg:#fff8ea;--bg2:#f1e6cc;--ink:#232a4d;--mute:#6d7291;--bar:#fff3da;--head:#ffe3a6;--pill:#fffaf0ee}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0f1432;color:var(--ink);font-family:OS2026,monospace;font-size:var(--f);line-height:1.1;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:none;font-smooth:never}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--bg2);border:2px solid var(--ln);border-radius:8px;padding:5px 12px 6px;box-shadow:inset 0 2px 0 #ffffff2a,inset 0 -3px 0 #0003,0 2px 0 #0005;white-space:nowrap}
+.btn:hover{filter:brightness(1.12)}.btn:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #0004}
+.btn.primary{background:var(--acc);color:#070a16}.btn.ghost{background:transparent;box-shadow:none}

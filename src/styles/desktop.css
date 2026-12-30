@@ -1,0 +1,20 @@
+#desk{position:absolute;left:0;top:0;right:0;overflow:hidden;touch-action:none}
+canvas{display:block;image-rendering:pixelated}
+.ic{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;cursor:grab;touch-action:none;width:max-content;transform:translateX(-50%);border-radius:12px}
+.ic canvas{pointer-events:none;transition:transform .12s steps(3)}
+.ic span{background:var(--pill);padding:3px 7px 4px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 0 #0004}
+.ic:hover canvas,.ic:focus-visible canvas{transform:translateY(-4px)}
+.ic:hover span,.ic:focus-visible span{background:var(--acc);color:#070a16}
+.ic.drag{cursor:grabbing;z-index:2;filter:drop-shadow(5px 8px 0 #0006)}
+#bar{position:absolute;left:0;right:0;bottom:0;height:50px;display:flex;align-items:center;gap:12px;padding:0 10px;background:var(--bar);border-top:2px solid var(--ln);box-shadow:inset 0 3px 0 var(--acc)}
+#now{flex:1;min-width:0;display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden}
+#now b{font-weight:normal}#nowline{color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+#theme{position:absolute;z-index:3;top:12px;right:12px;width:66px;height:34px;padding:0;border:2px solid var(--ln);border-radius:20px;background:#27306a;box-shadow:inset 0 2px 5px #0006,0 2px 0 #0005}
+:root[data-theme=light] #theme{background:#8fd3e8}
+.knob{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#f4efd0;transition:left .18s;display:grid;place-items:center;box-shadow:0 2px 0 #0005}
+:root[data-theme=light] .knob{left:34px;background:#fff6d0}
+#boot{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0c1028;color:#eef2ff;text-align:center;transition:opacity .35s}
+#boot.out{opacity:0;pointer-events:none}#logo{width:96px;height:96px}#boot h1{margin:0;font-weight:normal;font-size:calc(var(--f)*3);color:#6fd6b5;text-shadow:0 4px 0 #1d6d5e}#boot p{margin:0;color:#ffd166}
+.load{width:240px;height:18px;border:3px solid #6fd6b5;border-radius:8px;padding:2px}.load i{display:block;height:100%;width:0;border-radius:3px;background:#6fd6b5;animation:load 1.4s steps(14) forwards}@keyframes load{to{width:100%}}
+#boot small{font-size:inherit;color:#7c86b5}
+@media(max-width:640px){#nowline{display:none}#bar{gap:8px;padding:0 6px}#start span{display:none}}

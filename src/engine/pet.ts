@@ -1,0 +1,6 @@
+import { cfg } from './state';
+import { O, R, B } from './draw';
+export const PET:Record<string,number>={work:58,wind:32,sleep:60,brush:142,breakfast:60,lunch:34,dinner:136,phone:44,friends:176,bath:36};
+export function pet(a:number,t:number){const br=Math.floor(t*1.2)%2;if(cfg.pet==='cat'){B(a+1,82+br,13,6-br,'#eda44c');R(a+3,82+br,8,1,'#ffc87a');[5,8,11].forEach(i=>R(a+i,82+br,1,2,'#c77a2c'));B(a+10,78,8,7,'#eda44c');R(a+10,76,2,2,'#eda44c');R(a+16,76,2,2,'#eda44c');R(a+10,75,1,1,O);R(a+17,75,1,1,O);R(a+11,81,2,1,O);R(a+15,81,2,1,O);R(a+13,82,2,1,'#e8707a');R(a+12,83,4,1,'#fbf3e4');B(a-1,86,9,2,'#c77a2c');R(a-2,84,2,2,'#c77a2c')}
+ else if(cfg.pet==='dog'){const w=Math.floor(t*5)%2;R(a,79-w,2,5,O);R(a+1,80-w,1,4,'#b98a5a');B(a+2,80,10,7,'#d8ab73');B(a+8,73,9,8,'#d8ab73');B(a+6,73,3,7,'#8c5a34');B(a+16,73,3,7,'#8c5a34');R(a+10,76,1,2,O);R(a+14,76,1,2,O);R(a+11,79,3,2,'#fbf3e4');R(a+12,79,1,1,O);R(a+12,81,1,1,'#ef6f6c');B(a+3,86,3,2,'#fbf3e4');B(a+10,86,3,2,'#fbf3e4')}
+ else if(cfg.pet==='duck'){const w=Math.floor(t*2)%2;B(a+2,81,11,6,'#ffd84d');B(a+8,75+w,7,7,'#ffd84d');R(a+15,78+w,3,2,'#f08a2e');R(a+12,77+w,1,2,O);R(a+4,83,5,2,'#f4b92e');R(a+5,87,3,1,'#f08a2e');R(a+10,87,3,1,'#f08a2e')}}
