@@ -6,7 +6,7 @@
 
 ### Last Day Before Shutdown
 
-A little pixel computer holding my 2026. It switches off at midnight.<br>
+A little pixel computer holding my 2026. It is set on the last day of the year and switches off at midnight.<br>
 Back up something before it does.
 
 ### [▶ Try it live](https://kunaal-2026.pages.dev)
@@ -23,6 +23,8 @@ Back up something before it does.
 ## What is this?
 
 My year, as an operating system. The desktop follows the clock, so the little person on it is somewhere different in the morning, at sunset and at 1 AM. Open the apps to see what I built and learned, play a platformer that lies to you, take the last photo of 2026, write a letter to next year, save one memory to a floppy disk, then shut the computer down.
+
+2026 has ended, so visitors now see that they are revisiting 31 December 2026.
 
 No server, no login and no tracking of its own. Anything you type stays in your browser. The one outside service is YouTube: its player loads only after you press a song in Hobbies.
 
@@ -56,19 +58,27 @@ No server, no login and no tracking of its own. Anything you type stays in your 
 </tr>
 </table>
 
-New here? The **i** button beside the day and night switch explains the site in one window and opens any app from it.
+## New here?
 
-There is also a task manager, a recycle bin, and a Customize panel for the theme, the sky, your character and the desktop. A few things are left for you to find.
+The **i** button beside the day and night switch explains the site in one window and opens any app from it.
+
+<p align="center"><img src="docs/readme/about.png" alt="The About this computer window, listing every app" width="100%"></p>
+
+**Show everything**, in the same window or with the **E** key, puts the year on one plain page for anyone who would rather just read.
+
+## And more
+
+There is also a task manager, a recycle bin, and a Customize panel (the **2026 OS** button) for the theme, the sky, your character and the desktop. A few things are left for you to find.
 
 <p align="center"><img src="docs/readme/open-apps.png" alt="The open-apps view with pictures of five running windows" width="100%"></p>
 
-Windows work like a real computer: minimize, full screen (on larger screens) and close. A taskbar button shows every open app as a small picture; press one to go back to it. A minimized app keeps its place, while the game, the music and the webcam stop until you return. Beside it is your computer's real battery charge in five blocks (Chrome and Edge report it; other browsers show none).
+Windows work like a real computer: drag, minimize, full screen (on larger screens) and close. A taskbar button shows every open app as a small picture; press one to go back to it. A minimized app keeps its place, while the game, the music and the webcam stop until you return. Beside it is your computer's real battery charge in five blocks (Chrome and Edge report it; other browsers show none).
 
 ## Notepad and keys
 
 **Notepad** writes on ruled, grid, dotted or plain paper, in five paper colours and five fonts, and saves an A4 PDF. The note stays in your browser.
 
-Single keys run the computer: **N** opens Notepad, **C** opens Customize, `-` minimizes a window, **?** lists the rest. Letters are off while you type or play the game.
+Single keys run the computer: **A** opens About, **N** opens Notepad, **C** opens Customize, `-` minimizes a window, **?** lists the rest. Letters are off while you type or play the game.
 
 ## Worth a try
 
@@ -96,7 +106,7 @@ Single keys run the computer: **N** opens Notepad, **C** opens Customize, `-` mi
 src/
   apps/     one folder per app
   engine/   canvas drawing: scenes, sprites, font, sky
-  os/       windows, open-apps view, taskbar, boot, shutdown
+  os/       windows, About, open-apps view, taskbar, boot, shutdown
   data/     year.ts, the facts
 public/     the game and the font
 reference/  the approved desktop and game designs
