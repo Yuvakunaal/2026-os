@@ -26,7 +26,7 @@ export default function Backup() {
     const box = stage.current!, c = canvas.current!;
     const draw = () => {
       const dpr = devicePixelRatio || 1;
-      const k = Math.max(1, Math.floor(Math.min((box.clientHeight) / DISK_H, (box.clientWidth - 110) / DISK_W, 3) * dpr));
+      const k = Math.max(1, Math.floor(Math.min((box.clientHeight) / DISK_H, (box.clientWidth - (matchMedia('(pointer: coarse)').matches ? 130 : 110)) / DISK_W, 3) * dpr));
       c.width = DISK_W * k; c.height = DISK_H * k;
       c.style.width = c.width / dpr + 'px'; c.style.height = c.height / dpr + 'px';
       drawDisk(c.getContext('2d')!, COLOURS[colour]![1], printable(text).text, k);

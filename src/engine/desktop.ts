@@ -80,10 +80,12 @@ export function createDesktop(canvas: HTMLCanvasElement, config: Config, events:
     if (shownSlot !== d[0]) { shownSlot = d[0]; events.onSlot(d) }
   }
   const redraw = () => frame(mins, lastT);
+  // reduced motion: a still picture that still follows the clock
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   const loop = (ms: number) => {
     if (live) mins = now();
-    frame(mins, ms / 1000);
+    frame(mins, still.matches ? 0 : ms / 1000);
     raf = requestAnimationFrame(loop);
   };
   raf = requestAnimationFrame(loop);

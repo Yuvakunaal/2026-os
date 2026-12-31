@@ -36,6 +36,8 @@ live:(p:ReturnType<typeof px>)=>{p.disc(6,6,5,'#ef6f6c');p.disc(6,6,3,'#fbf3e4')
 sun:(p:ReturnType<typeof px>)=>{p.disc(6,6,3,'#ffd166');[[6,0],[6,11],[0,6],[11,6],[2,2],[10,2],[2,10],[10,10]].forEach(([a,b])=>p.R(a,b,1,1,'#ffd166'))},
 moon:(p:ReturnType<typeof px>)=>{p.disc(6,6,5,'#8a6fc7');p.cut(9,3,4)},
 close:(p:ReturnType<typeof px>)=>{for(let i=2;i<10;i++){p.R(i,i,2,1,'#fff');p.R(10-i,i,2,1,'#fff')}},
+sound:(p:ReturnType<typeof px>)=>{const k='#eef2ff';p.R(1,4,2,4,k);p.R(3,3,1,6,k);p.R(4,2,1,8,k);p.R(5,1,1,10,k);p.R(7,4,1,4,'#6fd6b5');p.R(9,2,1,8,'#6fd6b5')},
+mute:(p:ReturnType<typeof px>)=>{const k='#8b95b8';p.R(1,4,2,4,k);p.R(3,3,1,6,k);p.R(4,2,1,8,k);p.R(5,1,1,10,k);for(let i=0;i<4;i++){p.R(7+i,4+i,1,1,'#ff6b6b');p.R(10-i,4+i,1,1,'#ff6b6b')}},
 os:(p:ReturnType<typeof px>)=>{p.box(1,1,10,10,'#3b4470','#070a16',2);p.R(2,1,8,1,'#ffffff44');p.disc(5,6,3,'#f4efd0');p.disc(7,5,2,'#3b4470');p.R(8,3,1,3,'#ffd166');p.R(7,4,3,1,'#ffd166');p.R(8,8,1,1,'#6fd6b5')}};
 export type MiniName=keyof typeof MINI;
 export function drawMini(ctx:CanvasRenderingContext2D,name:MiniName){ctx.clearRect(0,0,12,12);MINI[name](px(ctx))}

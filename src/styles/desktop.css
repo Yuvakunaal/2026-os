@@ -14,7 +14,7 @@ canvas{display:block;image-rendering:pixelated}
 @keyframes pulse{50%{transform:translateY(-6px);filter:drop-shadow(0 0 0 var(--acc)) drop-shadow(3px 0 0 var(--acc)) drop-shadow(-3px 0 0 var(--acc)) drop-shadow(0 -3px 0 var(--acc))}}
 @media(prefers-reduced-motion:reduce){.ic.pulse canvas{animation:none;filter:drop-shadow(3px 0 0 var(--acc)) drop-shadow(-3px 0 0 var(--acc)) drop-shadow(0 -3px 0 var(--acc))}}
 @media(max-width:420px){#meter{gap:1px;padding:2px}#meter i{width:3px}}
-#now b{font-weight:normal}#nowline{color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+#now b{font-weight:normal;min-width:0;overflow:hidden;text-overflow:ellipsis}#nowline{color:var(--mute);overflow:hidden;text-overflow:ellipsis}
 #theme{position:absolute;z-index:3;top:12px;right:12px;width:66px;height:34px;padding:0;border:2px solid var(--ln);border-radius:20px;background:#27306a;box-shadow:inset 0 2px 5px #0006,0 2px 0 #0005}
 :root[data-theme=light] #theme{background:#8fd3e8}
 .knob{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#f4efd0;transition:left .18s;display:grid;place-items:center;box-shadow:0 2px 0 #0005}
@@ -24,3 +24,6 @@ canvas{display:block;image-rendering:pixelated}
 .load{width:240px;height:18px;border:3px solid #6fd6b5;border-radius:8px;padding:2px}.load i{display:block;height:100%;width:0;border-radius:3px;background:#6fd6b5;animation:load 1.4s steps(14) forwards}@keyframes load{to{width:100%}}
 #boot small{font-size:inherit;color:#7c86b5}
 @media(max-width:640px){#nowline{display:none}#bar{gap:8px;padding:0 6px}#start span{display:none}}
+/* when the taskbar is too full for the scene's name, it is still read aloud and its icon stands for it */
+#now{container-type:inline-size}
+@container (max-width:130px){#now b{position:absolute;width:1px;height:1px;clip-path:inset(50%)}}

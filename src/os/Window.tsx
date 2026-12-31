@@ -7,7 +7,7 @@ interface Props { ref?: Ref<HTMLElement>; open: boolean; title: string; icon: Re
 export function Window({ ref, open, title, icon, onClose, closeRef, className = '', style, children }: Props) {
   const drag = useTitleDrag();
   return (
-    <section ref={ref} id="win" className={'panel ' + className} hidden={!open} style={style} role="dialog" aria-labelledby="wtitle">
+    <section ref={ref} id="win" tabIndex={-1} className={'panel ' + className} hidden={!open} style={style} role="dialog" aria-labelledby="wtitle">
       <header className="head" {...drag}>
         <span className="ti">{icon}</span>
         <b id="wtitle">{title}</b>

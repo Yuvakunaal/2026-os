@@ -4,6 +4,7 @@ import { createDesktop, type Desktop as Engine, type View } from '../engine/desk
 import type { AppName } from '../engine/icons';
 import { DAY, slot as slotAt, type Slot } from '../engine/scenes/day';
 import { OSContext, type OS } from './os';
+import { play } from './sound';
 import { visitGet, visitSet } from './visit';
 import { Customize } from './Customize';
 import { Icons } from './Icons';
@@ -62,6 +63,7 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
     w.style.left = w.style.top = w.style.transform = '';
     setCustom(false);
     setMenu(false);
+    play('open');
     setApp((a) => ({ i, open: true, n: a.n + 1 }));
     const name = APPS[i]!.name;
     if (!opened.includes(name)) {
@@ -71,9 +73,25 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
     }
   };
   useEffect(() => { if (app.open) winClose.current!.focus() }, [app.open, app.n]);
+  // if the focused control goes away or is switched off, the keyboard stays in the window
+  useEffect(() => {
+    if (!app.open) return;
+    const w = win.current!;
+    let frame = 0;
+    const watch = new MutationObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const a = document.activeElement;
+        if (!w.hidden && (a === document.body || (a && w.contains(a) && a.matches(':disabled')))) w.focus({ preventScroll: true });
+      });
+    });
+    watch.observe(w, { subtree: true, childList: true, attributes: true, attributeFilter: ['disabled'] });
+    return () => { watch.disconnect(); cancelAnimationFrame(frame) };
+  }, [app.open, app.n]);
   const closeWin = useCallback(() => {
     if (!win.current || win.current.hidden) return;
     win.current.hidden = true;
+    play('close');
     setApp((a) => { icons.current[a.i]?.focus(); return { ...a, open: false } });
   }, []);
 

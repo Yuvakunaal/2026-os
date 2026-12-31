@@ -1,10 +1,12 @@
-import type { Ref } from 'react';
+import { useSyncExternalStore, type Ref } from 'react';
 import type { Slot } from '../engine/scenes/day';
 import { Mini } from './Pix';
+import { muted, onSound, play, setMuted } from './sound';
 
 interface Props { meter: number; meterMax: number; slot: Slot | null; time: string; customOpen: boolean; menuOpen: boolean; startRef: Ref<HTMLButtonElement>; barRef: Ref<HTMLElement>; onStart(): void; onTime(): void }
 
 export function Taskbar({ meter, meterMax, slot, time, customOpen, menuOpen, startRef, barRef, onStart, onTime }: Props) {
+  const off = useSyncExternalStore(onSound, muted);
   return (
     <footer id="bar" ref={barRef}>
       <button ref={startRef} id="start" className="btn primary" aria-expanded={customOpen} onClick={onStart}><Mini name="os" /><span>2026 OS</span></button>
@@ -17,6 +19,8 @@ export function Taskbar({ meter, meterMax, slot, time, customOpen, menuOpen, sta
         title={'Shutdown meter: ' + meter + ' of ' + meterMax + ' apps opened'}>
         {Array.from({ length: meterMax }, (_, i) => <i key={i} className={i < meter ? 'on' : ''} />)}
       </div>
+      <button id="snd" className="btn" aria-label="Sound" aria-pressed={!off} title={off ? 'Sound is off' : 'Sound is on'}
+        onClick={() => { setMuted(!off); play('tick') }}><Mini name={off ? 'mute' : 'sound'} /></button>
       <button id="timebtn" className="btn" aria-expanded={menuOpen} aria-label="Choose a time of day" onClick={onTime}><span id="time">{time}</span></button>
     </footer>
   );

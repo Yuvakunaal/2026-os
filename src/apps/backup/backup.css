@@ -11,6 +11,7 @@
 .backupapp fieldset label:has(:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
 .backupapp fieldset input{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer}
 .backupapp .choices{margin-top:.2em;width:100%}
-@media(pointer:coarse){.backupapp fieldset label{width:34px;height:34px}}
 @media(max-height:560px){.backupapp h2{font-size:2em}}
 @media(max-height:440px){.backupapp{gap:.15em}}
+.backupapp fieldset{flex:none}
+@media(pointer:coarse){.backupapp .stage{padding-left:0}}
