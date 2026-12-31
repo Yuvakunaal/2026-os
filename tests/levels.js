@@ -19,19 +19,19 @@ const snap=()=>JSON.stringify([P,L,T,state,clock,deaths]),load=s=>{[P,L,T,state,
 const run=(n,r,l,j)=>{for(let i=0;i<n;i++){input.r=!!r;input.l=!!l;input.j=!!j;step(STEP)}};
 const MOVES=[[1,0,0],[1,0,1],[0,1,0],[0,1,1],[0,0,0],[0,0,1]];
 /* search from the current state until the chapter changes or the door is reached */
-function search(){const from=T.ch;
+function search(){const from=T.ch,had=T.got;
  if(level===3&&from===1){const h=[];while(T.ch===1&&h.length<400){const m=T.t<5.5?[0,0,0]:P.x+P.w/2>310?[0,1,0]:[1,0,0];run(8,...m);h.push(m)}return T.ch===2?[h,snap()]:null}
  if(level===3&&from===3){const h=[];for(let i=0;i<300&&state==='play';i++){const mid=P.x+P.w/2,r=mid<255||T.talk>=1.4,j=r&&mid<170&&i%8<5,m=[r?1:0,0,j?1:0];run(8,...m);h.push(m)}return state==='play'?null:[h,snap()]}
  let q=[[snap(),[]]];const seen=new Set();
  while(q.length){const nq=[];for(const [s,h] of q)for(const [r,l,j] of MOVES){load(s);run(8,r,l,j);
    const path=h.concat([[r,l,j]]);
-   if(state==='dead')continue;if(state==='enter'||state==='win'||(level===3&&T.ch!==from))return [path,snap()];
-   const k=[P.x/4|0,P.y/6|0,P.vx/45|0,P.vy/70|0,P.held,P.ground,T.planks,(T.stood*10|0),T.marks,(Math.min(T.talk||0,1.5)*16|0),level===3&&T.ch===1?(Math.min(T.t,6)*16|0):0].join();
+   if(state==='dead')continue;if(state==='enter'||state==='win'||(level===3&&T.ch!==from)||(level>3&&T.got!==had&&P.ground))return [path,snap()];
+   const k=[P.x/4|0,P.y/6|0,P.vx/45|0,P.vy/70|0,P.held,P.ground,T.planks,(T.stood*10|0),T.marks,(Math.min(T.talk||0,1.5)*16|0),level===3&&T.ch===1?(Math.min(T.t,6)*16|0):0,level>3?[T.t*5|0,T.got,T.ride]:0].join();
    if(!seen.has(k)){seen.add(k);nq.push([snap(),path])}}
   q=nq;if(seen.size>300000)break}return null}
 let stuck="";function solve(){reset();deaths=0;let all=[];
  for(;;){const f=search();if(!f){stuck=[T.ch,P.x|0,P.y|0,+T.t.toFixed(2),T.marks,T.talk,state].join();return null}all=all.concat(f[0]);load(f[1]);if(state!=='play')return all}}
-for(const n of [2,3]){
+for(const n of [2,3,4,5]){
   level=n;state='play';const w=solve();ok(!!w,'level '+n+' can be completed'+(w?' in '+(w.length*8/120).toFixed(1)+'s':' stuck '+stuck));
   if(w){state='play';reset();deaths=0;for(const [r,l,j] of w)run(8,r,l,j);run(400);ok(state==='win'&&deaths===0,'level '+n+' replayed path reaches the card')}
 }
@@ -46,6 +46,11 @@ chapter(2);for(let i=0;i<600&&state!=='dead';i++)run(1,1);ok(cause==='spikes'&&d
 run(120);ok(T.ch===2&&state==='play'&&P.x===24,'level 3: failing restarts the chapter only');
 chapter(3);P.x=200;P.y=G-P.h;run(400,1,0,0);ok(T.talk>=1||P.x+P.w<=JOB.gate.x,'level 3: the gate waits for a conversation');
 state='play';reset();ok(T.ch===0,'level 3: replaying starts the year again');
+level=4;state='play';reset();P.x=440;P.y=G-P.h;run(60);ok(state==='play','level 4: the door waits for all seven');
+T.got=5;state='play';die('bug');run(120);ok(T.got===5&&state==='play'&&P.x===24,'level 4: a bug restarts you, the crates stay yours');
+level=5;state='play';reset();run(600,1,0,0);ok(deaths>=1,'level 5: walking straight on falls');
+const PROJ=require('fs').readFileSync(__dirname+'/../src/data/year.ts','utf8');
+ok(SHIP.items.length===7&&['QueryVerdict','Interviewer','Queryathan','Flowchart','CommitAI','Repo Count','Illustrations'].every(n=>PROJ.includes("short: '"+n+"'")),'level 4: the seven crates are projects in year.ts');
 level=1;reset();ok(L.door.x===DOOR.from&&P.x===24,'level 1 starts as before');
 console.log(fails?fails+' FAILED':'ALL PASSED');process.exitCode=fails?1:0;
 `);

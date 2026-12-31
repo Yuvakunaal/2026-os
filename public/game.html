@@ -467,8 +467,21 @@ reset();requestAnimationFrame(loop);
 </script>
 <script>
 /* levels 2 and 3. Level 1 above is untouched: these wrap its functions and take over only when level > 1. */
-let level=1,T={};
-const LAST=3;
+let level=1,T={},choosing=false,turned=false; // the level list or the turn-your-phone notice stops the game
+const LAST=5;
+/* level 4: the seven projects, each in a crate. Bugs walk the floor. */
+const SHIP={
+  plats:[{x:70,y:G-42,w:44,h:8},{x:146,y:G-80,w:44,h:8},{x:236,y:G-46,w:44,h:8},{x:312,y:G-84,w:44,h:8}],
+  items:[{x:92,y:G-60,m:'queryverdict'},{x:136,y:G-14,m:'commitai'},{x:168,y:G-98,m:'queryathan'},{x:258,y:G-64,m:'ai interviewer'},
+    {x:300,y:G-14,m:'repo count'},{x:334,y:G-102,m:'flowchart studio'},{x:398,y:G-44,m:'illustrations'}],
+  bugs:[{a:108,b:204,v:36},{a:232,b:372,v:52}]};
+/* level 5: four things on record, over a long drop with moving ledges */
+const PROOF={hole:{a:88,b:392},items:[{x:150,y:G-58,m:'snowpro core certified'},{x:228,y:G-104,m:'paper published by springer'},
+  {x:318,y:G-84,m:'agenta pull request merged'},{x:414,y:G-44,m:'best use of google ai'}]};
+const swing=t=>{const k=t-Math.floor(t);return k<.5?k*2:2-k*2};
+const lifts=t=>[{x:96+56*swing(t/3.2),y:G-18,w:46},{x:206,y:G-20-46*swing(t/3.6),w:44},{x:270+62*swing(t/3+.5),y:G-44,w:44}].map((p,i)=>({x:p.x,y:p.y,w:p.w,h:7,thin:true,i}));
+const bugAt=(b,t)=>b.a+(b.b-b.a)*swing(t*b.v/(2*(b.b-b.a)));
+const TITLES=['finish the degree','learn sql','get the job','ship it','on record'];
 const GAP={a:150,b:396},PLANKS=[0,1,2,3,4].map(i=>({x:154+i*36,y:G-18-i*22,w:30,h:8}));
 /* level 3 is the year in four chapters, one screen each. Dying restarts the chapter, not the year. */
 const JOB={
@@ -478,13 +491,16 @@ const JOB={
   talk:{from:232,to:290},gate:{x:292,y:G-92,w:10,h:92},door:400};
 const MONTHS=['JAN TO APR: COLLEGE','MAY TO JUL: WAITING','AUG TO NOV: TRAINING','END OF TRAINING'];
 const SAYS={2:{pit:['the bridge goes up, not across.','no matching rows.','ouch.']},
-  3:{spikes:['assessment failed. again.','so close.','it looked easy.']}};
+  3:{spikes:['assessment failed. again.','so close.','it looked easy.']},
+  4:{bug:['that is a bug, not a feature.','still in production.','ouch.'],pit:['ouch.']},
+  5:{pit:['not on record yet.','mind the gap.','it looked easy.']}};
 const base={reset,step,draw,showCard};
 
 reset=function(){
-  const ch=level===3&&state==='dead'&&T.ch||0;
+  const ch=level===3&&state==='dead'&&T.ch||0,got=level>3&&state==='dead'&&T.got||0; // crates and prizes stay yours
   base.reset();
   if(level===3)chapter(ch);
+  if(level>3){L.door={x:440,m:-1};T={t:0,got,msg:'',at:-9,ride:-1}}
   if(level===2){L.door={x:432,m:-1};T={built:-1,planks:0,stood:0,fall:0,v:0}}
 
 };
@@ -525,6 +541,7 @@ function move(dt,solids,hole){
 }
 
 step=function(dt){
+  if(choosing||turned)return;
   if(level===1)return base.step(dt);
   time+=dt;
   for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=420*dt;b.life-=dt}
@@ -539,8 +556,33 @@ step=function(dt){
     if(clock>1.35)win();return;
   }
   if(state==='win')return;
-  if(level===2)joinStep(dt);else jobStep(dt);
+  if(level===2)joinStep(dt);else if(level===3)jobStep(dt);else if(level===4)shipStep(dt);else proofStep(dt);
 };
+
+function collect(items){
+  items.forEach((it,i)=>{
+    if(T.got>>i&1||!over(it.x-7,it.y-7,14,14))return;
+    T.got|=1<<i;T.msg=it.m;T.at=T.t;puff(it.x,it.y,10,'#ffd166',22);play('click');
+    if(T.got===(1<<items.length)-1){T.msg='all in. the door is open.';play('unlock')}
+  });
+  const D=L.door;
+  if(state==='play'&&T.got===(1<<items.length)-1&&P.ground&&Math.abs(P.x+P.w/2-(D.x+DOOR.w/2))<9){state='enter';clock=0;P.vx=0;P.face=1;play('unlock')}
+}
+function shipStep(dt){
+  T.t+=dt;
+  move(dt,SHIP.plats.map(p=>({x:p.x,y:p.y,w:p.w,h:7,thin:true})),null);
+  if(state!=='play')return;
+  for(const b of SHIP.bugs)if(over(bugAt(b,T.t)-6,G-9,12,9)){die('bug');return}
+  collect(SHIP.items);
+}
+function proofStep(dt){
+  T.t+=dt;
+  const was=lifts(T.t-dt),now=lifts(T.t),r=T.ride;
+  if(r>=0&&P.ground){P.x+=now[r].x-was[r].x;P.y+=now[r].y-was[r].y} // a ledge carries whoever stands on it
+  const on=move(dt,now,PROOF.hole);
+  T.ride=on?on.i:-1;
+  if(state==='play')collect(PROOF.items);
+}
 
 /* level 2: the join builds the wrong way, and its top row is NULL */
 function joinStep(dt){
@@ -626,6 +668,24 @@ function jobDraw(s){
 }
 function hole(a,b){box(a,G,b-a,H-G,'#0d1330');box(a,G+14,b-a,H-G,'#090d22');box(a,G+28,b-a,H-G,'#04060f')}
 
+function crateAt(x,y){box(x-7,y-7,14,14,'#070a16');box(x-6,y-6,12,12,'#e0a84e');box(x-6,y-6,12,2,'#ffd68a');box(x-6,y+3,12,3,'#a4722a');box(x-1,y-6,2,12,'#ff6b6b');box(x-6,y-1,12,2,'#ff6b6b')}
+function cup(x,y){box(x-7,y-8,14,8,'#070a16');box(x-6,y-7,12,6,'#ffd166');box(x-6,y-7,12,2,'#fff1b8');box(x-9,y-7,3,4,'#ffd166');box(x+6,y-7,3,4,'#ffd166');box(x-2,y-1,4,5,'#e0a84e');box(x-6,y+3,12,4,'#070a16');box(x-5,y+4,10,2,'#e0a84e')}
+function bug(x,dir){const X=Math.round(x),step=Math.floor(time*8)%2;box(X-7,G-9,14,8,'#070a16');box(X-6,G-8,12,6,'#ef5d6c');box(X-6,G-8,12,2,'#ff9c9c');box(X-1,G-8,2,6,'#8a2f3c');box(X+dir*7-2,G-7,4,5,'#070a16');box(X+dir*7-1,G-6,2,2,'#eef2ff');for(let i=0;i<3;i++)box(X-5+i*4+(i%2===step?1:0),G-2,2,2,'#070a16')}
+/* a lock with a count over the door until everything is collected */
+function tally(n){let have=0;for(let i=0;i<n;i++)have+=T.got>>i&1;const x=L.door.x+DOOR.w/2,y=G-DOOR.h-24;text(have+'/'+n,x,y,have===n?'#7ff0cc':'#ffd166',2)}
+function hero(){const leaf=door();if(state==='enter'){const gone=Math.max(0,Math.min(1,(clock-.6)/.35));leaf();if(gone<1)drawHero(1-gone);if(clock>1)leaf()}else{leaf();if(state!=='win')drawHero(1)}}
+function shipDraw(){
+  slab(0,W);for(const p of SHIP.plats)plank(p,0);
+  SHIP.items.forEach((it,i)=>{if(!(T.got>>i&1))crateAt(it.x,it.y+(calm?0:Math.round(Math.sin(time*3+i))))});
+  tally(SHIP.items.length);hero();
+  for(const b of SHIP.bugs)bug(bugAt(b,T.t),bugAt(b,T.t+.05)>bugAt(b,T.t)?1:-1);
+}
+function proofDraw(){
+  hole(PROOF.hole.a,PROOF.hole.b);slab(0,PROOF.hole.a);slab(PROOF.hole.b,W-PROOF.hole.b);
+  for(const p of lifts(T.t)){const x=Math.round(p.x),y=Math.round(p.y);plank({x,y,w:p.w,h:p.h},0);box(x+3,y+9,3,3,'#8b93b8');box(x+p.w-6,y+9,3,3,'#8b93b8')}
+  PROOF.items.forEach((it,i)=>{if(!(T.got>>i&1))cup(it.x,it.y+(calm?0:Math.round(Math.sin(time*3+i))))});
+  tally(PROOF.items.length);hero();
+}
 draw=function(){
   if(level===1)return base.draw();
   const k=cv.width/W;g.setTransform(k,0,0,k,0,0);g.imageSmoothingEnabled=false;scenery();
@@ -638,18 +698,19 @@ draw=function(){
     const leaf=door();
     if(state==='enter'){const gone=Math.max(0,Math.min(1,(clock-.6)/.35));leaf();if(gone<1)drawHero(1-gone);if(clock>1)leaf()}
     else{leaf();if(state!=='win')drawHero(1)}
-  }else{
+  }else if(level===3){
     jobDraw(s);
-    if(T.ch===3){const leaf=door();if(state==='enter'){const gone=Math.max(0,Math.min(1,(clock-.6)/.35));leaf();if(gone<1)drawHero(1-gone);if(clock>1)leaf()}else{leaf();if(state!=='win')drawHero(1)}}
-    else drawHero(1);
-  }
+    if(T.ch===3)hero();else drawHero(1);
+  }else if(level===4)shipDraw();else proofDraw();
   for(const b of bits)box(b.x,b.y,b.s,b.s,b.c);
   g.setTransform(k,0,0,k,0,0);
   box(6,6,s*47+8,s*7+7,'#070a16');text('LEVEL '+level,10,10,'#7ff0cc',s,'l');
   const falls='FALLS: '+deaths,fw=(falls.length*6-1)*s;box(W-fw-14,6,fw+8,s*7+7,'#070a16');text(falls,W-10,10,'#ffffff',s,'r');
-  if(state!=='win'){text(level===2?'LEARN SQL':'GET THE JOB',W/2,small?26:20,'#eef2ff',small?3:2);
+  if(state!=='win'){text(TITLES[level-1],W/2,small?26:20,'#eef2ff',small?3:2);
     if(level===3)text(MONTHS[T.ch],W/2,small?52:40,'#9fb0dd',small?2:1);
-    else if(!moved)text('join the two sides.',W/2,small?52:40,'#9fb0dd',s)}
+    else if(level===4&&!moved)text('collect all seven projects.',W/2,small?52:40,'#9fb0dd',s);
+    else if(level===5&&!moved)text('four things on record.',W/2,small?52:40,'#9fb0dd',s);
+    else if(level===2&&!moved)text('join the two sides.',W/2,small?52:40,'#9fb0dd',s)}
   if(state==='play'&&level===2&&T.built>.9&&T.built<4)say('the bridge goes up, not across.',214);
   if(state==='play'&&level===2&&T.stood)say('null joins nothing.',214);
   if(state==='play'&&level===3){
@@ -659,6 +720,7 @@ draw=function(){
       T.talk>=1?'full time this way.':T.talk>0?'listening...':P.x>180?'stop and talk.':t<2.5?'one capstone. then talk.':'';
     if(m)say(m,214);
   }
+  if(state==='play'&&level>3&&T.t-T.at<2.2)say(T.msg,214);
   if(state==='dead'){const list=SAYS[level][cause]||SAYS[level].pit,m=list[(deaths-1)%list.length];text(m,W/2,84,'#ff9c9c',m.length>19&&small?2:small?3:2)}
   if(state==='win'){box(0,0,W,H,'rgba(5,8,20,.28)');drawHappy()}
   if(paused&&panel.hidden){box(0,0,W,H,'rgba(5,8,20,.6)');text('PAUSED',W/2,100,'#eef2ff',3);text('press p or pause to resume',W/2,132,'#9fb0dd',s)}
@@ -667,7 +729,9 @@ draw=function(){
 /* ---------- after each level: one short true story, on the graduation card ---------- */
 const STORY={
   2:['Joined!','Not the direction you expected.','QueryVerdict: a SQL workspace in the browser.','SnowPro Core Certified, 2026'],
-  3:['You got the job!','Full time since December.','Data Engineer, LTM','Degree, letter in July, training, then the job']};
+  3:['You got the job!','Full time since December.','Data Engineer, LTM','Degree, letter in July, training, then the job'],
+  4:['Shipped!','Seven projects in one year.','QueryVerdict, AI Interviewer, Queryathan and more','All in the Projects app'],
+  5:['On record!','Certified, published, merged, awarded.','SnowPro Core, a Springer paper, Agenta, Google AI','2026']};
 function drawHappy(){
   const c=$('grad').getContext('2d'),beat=calm?1:clock%1.6,up=!calm&&beat<.45,hop=up?(beat<.12||beat>.33?1:3):0;
   c.clearRect(0,0,20,30);c.fillStyle='#e6dcc6';c.fillRect(5,29,10,1);
@@ -689,22 +753,74 @@ showCard=function(){
   dressCard();base.showCard();
   if(next&&next.focus)setTimeout(()=>{if(state==='win')next.focus({preventScroll:true})},500);
   if(level>1)drawHappy();
+  if(card){done.add(level);try{localStorage.setItem('ile-done',JSON.stringify([...done]))}catch(_){}}
 };
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('ile-done'))||[])}catch(_){}
 if(card){
   next=document.createElement('button');next.id='next';
   next.addEventListener('click',()=>{wake();play('click');next.blur();level=level<LAST?level+1:1;again()});
   part('.btns').prepend(next);
+  /* the level list: any level, any time */
+  const list=document.createElement('div');list.id='levels';list.className='over';list.hidden=true;
+  list.setAttribute('role','dialog');list.setAttribute('aria-label','Choose a level');
+  list.innerHTML='<div class="card"><div id="lt"></div><div class="grid">'+TITLES.map((t,i)=>'<button data-n="'+(i+1)+'"><b>'+(i+1)+'</b><span>'+t.replace(/^./,c=>c.toUpperCase()).replace('sql','SQL')+'</span><i></i></button>').join('')+'</div><div class="btns"><button id="lback">Back to game</button></div></div>';
+  document.body.appendChild(list);
+  const picks=[...list.querySelectorAll('.grid button')];
+  const shut=()=>{choosing=false;list.hidden=true;release()};
+  const choose=()=>{
+    choosing=true;release();silence();pix('lt','levels','#ffd166',3);
+    picks.forEach(b=>{const n=+b.dataset.n;b.toggleAttribute('aria-current',n===level);b.querySelector('i').textContent=done.has(n)?'done':''});
+    list.hidden=false;picks[level-1].focus({preventScroll:true});
+  };
+  picks.forEach(b=>b.addEventListener('click',()=>{wake();play('click');b.blur();shut();level=+b.dataset.n;paused=false;again()}));
+  list.querySelector('#lback').addEventListener('click',shut);
+  addEventListener('keydown',e=>{if(!choosing)return;if(e.key==='Escape'){shut();e.preventDefault()}if(!['Tab','Enter',' '].includes(e.key))e.stopImmediatePropagation()},true);
+  const open=document.createElement('button');open.id='pick';open.setAttribute('aria-label','Choose a level');open.title='Choose a level';
+  open.innerHTML='<svg viewBox="0 0 8 8"><path d="M0 0h3v3H0zM5 0h3v3H5zM0 5h3v3H0zM5 5h3v3H5z"/></svg>';
+  open.addEventListener('click',()=>{wake();play('click');open.blur();choose()});
+  $('pause').parentNode.insertBefore(open,$('full'));
+  const also=document.createElement('button');also.textContent='Levels';also.addEventListener('click',()=>{play('click');choose()});
+  part('.btns').appendChild(also);
   const css=document.createElement('style');
-  css.textContent='#win .btns{flex-wrap:wrap}#win button#next{flex-basis:100%;background:#24706a;border-color:#24706a;color:#fbf3e4}#win button#replay{background:transparent;border-color:#cfc3a8;color:#1f2747}@media (orientation:landscape) and (max-height:520px){#win button#next{flex-basis:auto}#win .card{padding-top:10px;padding-bottom:10px}#win .btns{gap:6px;margin-top:8px}#win button{padding:0 12px}}@media (pointer:fine) and (max-height:520px){#win button{min-height:32px;font-size:13px}#win dl{margin-top:6px;padding-top:6px}}@media (orientation:portrait) and (max-height:620px){#win canvas{width:64px;height:96px;margin-bottom:4px}}';
+  css.textContent='#win .btns{flex-wrap:wrap;gap:8px}#win .card .btns button:not(#next){padding:0 13px}#win button#next{flex-basis:100%;background:#24706a;border-color:#24706a;color:#fbf3e4}#win button#replay{background:transparent;border-color:#cfc3a8;color:#1f2747}@media (orientation:landscape) and (max-height:520px){#win button#next{flex-basis:auto}#win .card{padding-top:10px;padding-bottom:10px}#win .btns{gap:6px;margin-top:8px}#win button{padding:0 12px}}@media (pointer:fine) and (max-height:520px){#win button{min-height:32px;font-size:13px}#win dl{margin-top:6px;padding-top:6px}}@media (orientation:portrait) and (max-height:620px){#win canvas{width:64px;height:96px;margin-bottom:4px}}';
+  css.textContent+='#levels{z-index:6;background:rgba(5,8,20,.72)}#levels .card{width:min(100%,460px)}#levels .grid{display:grid;gap:8px;margin-top:12px}#levels .grid button{justify-content:flex-start;gap:12px;text-align:left;width:100%}#levels .grid b{color:#ffd166;font-size:18px;min-width:1ch}#levels .grid span{flex:1}#levels .grid i{font-style:normal;font-size:12px;color:#7ff0cc}#levels [aria-current]{background:#24706a}#lt canvas{margin:0 auto}@media (max-height:520px){#levels .grid{grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}#levels .card{width:min(100%,520px);padding:10px 14px}#levels .btns{margin-top:6px}}';
   document.head.appendChild(css);
 }
 </script>
 <script>
-/* 2026 OS: only when the game runs inside the desktop. The level above is unchanged. */
+/* full screen fills the screen, and a phone plays sideways. The first level above is unchanged. */
+(()=>{
+  const css=document.createElement('style');
+  css.textContent='#rotate{display:none!important}@media (min-height:521px){:root:fullscreen body{padding:6px;gap:8px}:root:fullscreen canvas#c{width:min(100vw - 12px,(100vh - 92px)*2)}:root:fullscreen .row{width:min(100%,1500px)}:root:fullscreen #hint{display:none}}#turn{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#0b1022;text-align:center}#turn canvas{width:128px;height:128px;image-rendering:pixelated}#turn b{font-size:20px;color:#ffd166}#turn span{color:#9fb0dd;line-height:1.5}';
+  document.head.appendChild(css);
+  const note=document.createElement('div');note.id='turn';note.hidden=true;note.setAttribute('role','alert');
+  note.innerHTML='<canvas width="32" height="32" aria-hidden="true"></canvas><b>Turn your phone sideways</b><span>The game plays only in landscape.<br>If nothing turns, switch off rotation lock.</span>';
+  document.body.appendChild(note);
+  const c=note.querySelector('canvas').getContext('2d');
+  const R=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+  const phone=wide=>{c.clearRect(0,0,32,32);const x=wide?3:10,y=wide?11:4,w=wide?26:13,h=wide?13:26;
+    R(x,y,w,h,'#eef2ff');R(x+1,y+1,w-2,h-2,'#070a16');R(wide?x+3:x+2,wide?y+2:y+3,wide?w-6:w-4,wide?h-4:h-6,'#35c2b0');
+    R(wide?x+w-2:x+5,wide?y+5:y+h-2,wide?1:3,wide?3:1,'#ffd166');
+    if(!wide){R(25,7,2,7,'#ffd166');R(23,11,6,2,'#ffd166');R(24,13,4,1,'#ffd166');R(21,6,5,2,'#ffd166')}};
+  let beat=0;phone(false);
+  setInterval(()=>{if(!note.hidden&&!calm)phone(++beat%2===1)},800);
+  const touch=matchMedia('(pointer:coarse)');
+  const check=()=>{
+    let w=window;try{if(parent!==window&&parent.innerWidth)w=parent}catch(_){}
+    const up=touch.matches&&w.innerHeight>w.innerWidth&&w.innerWidth<=600; // phones, not tablets
+    if(up===turned)return;
+    turned=up;note.hidden=!up;release();if(up)silence();
+  };
+  addEventListener('resize',check);if(touch.addEventListener)touch.addEventListener('change',check);check();
+})();
+
+/* 2026 OS: only when the game runs inside the desktop. */
 if(window.parent!==window){
-  const tell=action=>parent.postMessage({type:'os2026',action},location.origin);
+  const leave=()=>{if(document.fullscreenElement){const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{})}};
+  const tell=action=>{leave();parent.postMessage({type:'os2026',action},location.origin)};
   const style=document.createElement('style');
-  style.textContent='#info{display:none!important}@media not all and (orientation:landscape) and (max-height:520px){canvas#c{width:min(100%,1200px,calc((100vh - 130px)*2))}}@media (pointer:fine) and (orientation:landscape) and (max-height:520px){body{padding:6px;gap:6px}canvas#c{width:min(100%,calc((100vh - 66px)*2));border-radius:6px}.row{position:static;width:min(100%,1000px);padding:0;pointer-events:auto}.row button{opacity:1;min-height:40px}button.big{min-height:44px}}#win .btns{flex-wrap:wrap}@media (orientation:landscape) and (max-height:520px){#win .btns{grid-column:2}}';
+  style.textContent='#info{display:none!important}@media not all and (orientation:landscape) and (max-height:520px){canvas#c{width:min(100%,calc((100vh - 130px)*2))}}@media (pointer:fine) and (orientation:landscape) and (max-height:520px){body{padding:6px;gap:6px}canvas#c{width:min(100%,calc((100vh - 66px)*2));border-radius:6px}.row{position:static;width:min(100%,1000px);padding:0;pointer-events:auto}.row button{opacity:1;min-height:40px}button.big{min-height:44px}}#win .btns{flex-wrap:wrap}@media (orientation:landscape) and (max-height:520px){#win .btns{grid-column:2}}';
   document.head.appendChild(style);
   // the OS apps replace the game's own milestones panel
   const old=$('more'),more=old.cloneNode(true);old.replaceWith(more);

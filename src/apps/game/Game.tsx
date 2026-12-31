@@ -21,9 +21,11 @@ export default function Game() {
   useEffect(() => {
     const hear = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow || e.data?.type !== 'os2026') return;
+      // going elsewhere on the computer leaves full screen first
+      if (e.data.action !== 'level' && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
       if (e.data.action === 'milestones') act.current.openApp('Inbox');
       if (e.data.action === 'desktop') act.current.closeApp();
-      if (e.data.action === 'level' && [1, 2, 3].includes(e.data.n)) setLevel(e.data.n);
+      if (e.data.action === 'level' && [1, 2, 3, 4, 5].includes(e.data.n)) setLevel(e.data.n);
     };
     addEventListener('message', hear);
     return () => removeEventListener('message', hear);
@@ -33,7 +35,7 @@ export default function Game() {
     <>
       <iframe ref={frame} className="gameframe" title="It Looked Easy, a platform game" src={import.meta.env.BASE_URL + 'game.html'}
         allow="fullscreen" onLoad={() => frame.current?.contentWindow?.focus()} />
-      <p className="gamebar"><span>Level {level} of 3</span><span>Skip after 3 falls</span></p>
+      <p className="gamebar"><span>Level {level} of 5</span><span>Skip after 3 falls</span></p>
     </>
   );
 }
