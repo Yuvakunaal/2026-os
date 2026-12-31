@@ -33,10 +33,10 @@ No server, no login and no tracking of its own. Anything you type stays in your 
 </tr>
 <tr>
 <td width="50%" align="center"><img src="docs/readme/inbox.png" alt="Inbox window with the year's mail" width="100%"><br><b>Inbox</b>: my year as mail</td>
-<td width="50%" align="center"><img src="docs/readme/game.png" alt="The platform game, level 1" width="100%"><br><b>It Looked Easy</b>: three levels of betrayal</td>
+<td width="50%" align="center"><img src="docs/readme/game.png" alt="The platform game, level 1" width="100%"><br><b>It Looked Easy</b>: five levels of betrayal, any one from the level list</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="docs/readme/netscope.png" alt="Netscope browser showing the 2026 times" width="100%"><br><b>Netscope</b>: pages that only exist in 2026</td>
+<td width="50%" align="center"><img src="docs/readme/browser.png" alt="Browser window showing the 2026 times" width="100%"><br><b>Browser</b>: pages that only exist in 2026</td>
 <td width="50%" align="center"><img src="docs/readme/terminal.png" alt="Terminal window with its command list" width="100%"><br><b>Terminal</b>: try <code>help</code></td>
 </tr>
 <tr>
@@ -52,7 +52,12 @@ There is also a task manager, a recycle bin, and a Customize panel for the theme
 
 <p align="center"><img src="docs/readme/open-apps.png" alt="The open-apps view with pictures of five running windows" width="100%"></p>
 
-Windows work like a real computer: minimize, full screen (on larger screens) and close. A taskbar button shows every open app as a small picture; press one to go back to it. A minimized app keeps its place, while the game, the music and the webcam stop until you return. The five blocks beside it are the shutdown meter, one for each fifth of the apps you have opened.
+Windows work like a real computer: minimize, full screen (on larger screens) and close. A taskbar button shows every open app as a small picture; press one to go back to it. A minimized app keeps its place, while the game, the music and the webcam stop until you return. Beside it is your computer's real battery charge in five blocks (Chrome and Edge report it; other browsers show none).
+
+## Worth a try
+
+- **Game:** pick any of the five levels, or go full screen. On a phone it asks you to turn sideways first.
+- **Camera:** eleven filters seen live, stickers, five frames, and two lines of your own words that can be switched off.
 
 ## On a phone
 
