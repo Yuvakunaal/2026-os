@@ -34,13 +34,14 @@ function stamp(key:string,a:number,b:number,fn:(i:number,j:number)=>void){let ou
 // standing: 22 rows tall, so feet touch the floor (88) when b=66
 export function kid(a:number,b:number,o:KidOpts={}){const pal=o.pal||COL,leg=o.legs||'stand',bd=o.body||'down';
  stamp(['k',leg,bd,o.bag,o.bare,o.closed,o.bob,pal.t,pal.h,BLINK,pal===COL].join(),a,b,(i,j)=>{rows(LEGS[leg],i,j+17,pal);let body=BODY[bd];if(!o.bag)body=bd==='up'?UP:noBag(body);if(o.bare)body=body.map(r=>r.replace(/[tTy]/g,'s'));rows(body,i,j+12,pal);head(i,j+(o.bob||0),o.closed,pal)})}
-// seated, facing right. b=59 puts the shoes on the floor. Each leg is outlined by itself, so thigh, knee, shin and shoe read apart
-const leg=(a:number,b:number,thigh:number,shin:number,cloth:string,lit:string,shoe:string)=>stamp(['leg',thigh,shin,cloth,shoe].join(),a,b,(u,v)=>{R(u,v,thigh,4,cloth);R(u+1,v,thigh-3,1,lit);R(u+thigh-4,v+4,4,shin,cloth);R(u+thigh-4,v+4+shin,7,2,shoe);R(u+thigh-4,v+5+shin,7,1,'#fbf3e4')});
-function seated(a:number,b:number,o:SitOpts){const P=o.pal||COL;stamp(['s',o.closed,o.bob,P.t,P.h,BLINK,P===COL].join(),a,b,(i,j)=>{R(i+3,j+17,9,4,P.p);rows(noBag(BODY.down).map(s=>s.replace(/s/g,'.')),i,j+12,P);R(i+3,j+17,9,1,'#241a2e');head(i,j+(o.bob||0),o.closed,P)})}
-const FAR=['#2a3054','#3a426c','#b73d55'] as const,near=(P:Pal)=>['#4a5690','#6470ab',P.r] as const;
-export function sitter(a:number,b:number,o:SitOpts={}){leg(a+8,b+16,13,7,...FAR);seated(a,b,o);leg(a+4,b+17,13,6,...near(o.pal||COL))}
-// the same, stretched out on the sofa
-export function lounger(a:number,b:number,o:SitOpts={}){leg(a+8,b+16,15,6,...FAR);seated(a,b,o);leg(a+4,b+18,15,6,...near(o.pal||COL))}
+// seated, facing right. b=61 sits on the chair with the shoes on the floor. The legs are as slim and short as the standing ones,
+// and each is outlined by itself, so thigh, knee, shin and shoe read apart
+const leg=(a:number,b:number,thigh:number,shin:number,cloth:string,shoe:string)=>stamp(['leg',thigh,shin,cloth,shoe].join(),a,b,(u,v)=>{R(u,v,thigh,3,cloth);R(u+thigh-3,v+3,3,shin,cloth);R(u+thigh-3,v+3+shin,5,1,shoe);R(u+thigh-3,v+4+shin,5,1,'#fbf3e4')});
+function seated(a:number,b:number,o:SitOpts){const P=o.pal||COL;stamp(['s',o.closed,o.bob,P.t,P.h,BLINK,P===COL].join(),a,b,(i,j)=>{R(i+3,j+17,9,3,P.p);rows(noBag(BODY.down).map(s=>s.replace(/s/g,'.')),i,j+12,P);R(i+3,j+17,9,1,'#241a2e');head(i,j+(o.bob||0),o.closed,P)})}
+function legs(a:number,b:number,o:SitOpts,thigh:number){const P=o.pal||COL;leg(a+7,b+16,thigh,5,'#2a3054','#b73d55');seated(a,b,o);leg(a+4,b+17,thigh,4,'#4a5690',P.r)}
+export const sitter=(a:number,b:number,o:SitOpts={})=>legs(a,b,o,10);
+// the same, with the legs out a little further on the sofa
+export const lounger=(a:number,b:number,o:SitOpts={})=>legs(a,b,o,11);
 export const mirror=(cx:number,fn:()=>void)=>{x.save();x.translate(cx*2,0);x.scale(-1,1);fn();x.restore()};
 // short arm: shoulder -> hand
 export function arm(a:number,b:number,hx:number,hy:number,pal?:Pal){const P=pal||COL,pt=(i:number)=>[a+9+(hx-a-9)*i/5,b+13+(hy-b-13)*i/5];for(let i=0;i<=5;i++){const[p,q]=pt(i);R(p-1,q,4,2,O);R(p,q-1,2,4,O)}for(let i=0;i<=4;i++){const[p,q]=pt(i);R(p,q,2,2,P.T)}R(hx,hy,2,2,P.s)}

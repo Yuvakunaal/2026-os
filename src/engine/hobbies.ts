@@ -35,7 +35,7 @@ const DRAW: Record<SceneName, (t: number) => void> = {
     R(8, 8, 18, 14, O); R(9, 9, 16, 12, '#10173a'); disc(20, 13, 3, '#f4efd0');
     // a sofa: tall back, one deep seat, short feet
     B(7, 30, 7, 19, '#b73d55'); R(8, 31, 5, 1, '#ffffff33'); B(9, 44, 23, 5, '#cf4d63'); R(10, 45, 21, 1, '#ffffff33'); R(9, 50, 2, 2, O); R(29, 50, 2, 2, O);
-    sitter(14, 23, {});
+    sitter(14, 25, {});
     // the television shows a tiny match
     B(54, 16, 36, 26, '#10142c'); R(56, 18, 32, 22, '#2f8a4e'); R(68, 22, 8, 16, '#e0c07a');
     R(70, 23, 1, 3, '#fff'); R(73, 23, 1, 3, '#fff'); R(71, 34, 2, 3, '#4f86c6'); R(71, 33, 2, 1, '#f0b48a');
@@ -60,11 +60,11 @@ const DRAW: Record<SceneName, (t: number) => void> = {
     R(bx + knight[0]! * 4, by + knight[1]! * 4 + 3, 4, 1, '#6fd6b5');
     stool(9);
     mirror(76, () => stool(65, '#6b5b95'));
-    sitter(12, 23, {});
-    mirror(76, () => sitter(68, 23, { pal: FRIEND }));
+    sitter(12, 25, {});
+    mirror(76, () => sitter(68, 25, { pal: FRIEND }));
     B(36, 43, 24, 3, '#b8703f'); R(39, 46, 2, 6, '#6e3823'); R(55, 46, 2, 6, '#6e3823');
     B(40, 40, 16, 2, '#f1dcb4'); [42, 46, 51].forEach((a) => R(a, 38, 1, 2, '#fbf3e4')); [44, 49, 53].forEach((a) => R(a, 38, 1, 2, '#1b1426'));
-    if (step < 2) arm(12, 23, 40 + step * 2, 38); else mirror(76, () => arm(68, 23, 96 + (step - 2) * 2, 38, FRIEND));
+    if (step < 2) arm(12, 25, 40 + step * 2, 38); else mirror(76, () => arm(68, 25, 96 + (step - 2) * 2, 38, FRIEND));
   },
   ai(t) {
     back('#141a3d', '#232a55');
@@ -97,9 +97,9 @@ const DRAW: Record<SceneName, (t: number) => void> = {
     R(62, 40, 4, 5, '#39436b'); B(54, 45, 20, 2, '#39436b');
     B(8, 45, 80, 3, '#b8703f'); R(12, 48, 2, 4, '#6e3823'); R(82, 48, 2, 4, '#6e3823');
     stool(7);
-    sitter(10, 23, {});
+    sitter(10, 25, {});
     B(30, 43, 10, 2, '#c3c9e6');
-    arm(10, 23, 32 + Math.round(Math.sin(t * 6) * 2), 41);
+    arm(10, 25, 32 + Math.round(Math.sin(t * 6) * 2), 41);
     B(76, 41, 11, 4, '#fbf3e4'); R(76, 38, 11, 2, O); [77, 81, 85].forEach((i) => R(i, 38, 2, 2, '#fff'));
   },
 };
