@@ -1,0 +1,25 @@
+/* the open-apps view: the desktop dims behind a grid of window pictures, the taskbar stays */
+#overview{position:absolute;inset:0 0 50px;z-index:6;display:flex;flex-direction:column;gap:.6em;padding:.8em;overflow:hidden;color:#eef2ff;
+  background:repeating-conic-gradient(#070a1622 0 25%,transparent 0 50%) 0 0/4px 4px,#0b0f26d9;animation:dim .2s steps(4)}
+@keyframes dim{from{opacity:0}}
+#overview>header{display:flex;flex:none;align-items:center;justify-content:center;gap:.7em;flex-wrap:wrap}
+#overview>header h2{margin:0;font-weight:normal;color:#ffd166;text-shadow:0 3px 0 #070a16}
+#overview>header .btn{color:#eef2ff;background:#2c3566}#overview>header .btn.primary{color:#070a16;background:var(--acc)}
+#overview>ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),19em));justify-content:center;align-content:safe center;gap:1em;margin:0;padding:16px 14px;list-style:none;flex:1 1 0;min-height:0;overflow:auto}
+#overview>ul.one{grid-template-columns:minmax(0,26em)}
+#overview>ul>.card{position:relative;animation:rise .24s steps(6) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes rise{from{opacity:0;translate:0 26px;scale:.82}}
+#overview .card>.pick{display:flex;flex-direction:column;gap:.45em;width:100%;padding:0;border:0;background:none;color:inherit;text-align:center}
+#overview .thumb{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:clip;isolation:isolate;border:3px solid var(--ln);border-radius:12px;background:#171c3a;box-shadow:6px 8px 0 #0007;pointer-events:none}
+#overview .thumb>.snap{position:absolute;left:50%;top:50%;z-index:0;margin:0;display:flex;flex-direction:column;max-width:none;max-height:none;border-radius:10px;box-shadow:none;animation:none;text-align:left;line-height:1.1}
+#overview .thumb .snap *{animation:none!important;transition:none!important}
+#overview .card.last .thumb{border-color:var(--acc)}
+#overview .pick:hover .thumb,#overview .pick:focus-visible .thumb{border-color:#ffd166;translate:0 -4px;box-shadow:6px 12px 0 #0007}
+#overview .pick:focus-visible{outline:none}
+#overview .pick>.name{display:flex;align-items:center;justify-content:center;gap:.5em;line-height:1.3;text-shadow:0 2px 0 #070a16}
+#overview .card>.shut{position:absolute;top:-10px;right:-10px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:2px solid var(--ln);border-radius:50%;background:#ef5d6c;box-shadow:inset 0 2px 0 #ffffff55,0 2px 0 #0006}
+#overview>.none{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;margin:0;text-align:center;line-height:1.4;color:#9fb0dd}
+@media(pointer:coarse){#overview .card>.shut{width:44px;height:44px;top:-12px;right:-8px}}
+/* short screens: smaller pictures, so two rows still fit */
+@media(max-height:520px){#overview{gap:.3em;padding:.5em}#overview>ul{grid-template-columns:repeat(auto-fit,minmax(0,12.5em));gap:.7em}#overview>ul.one{grid-template-columns:minmax(0,18em)}}
+@media(max-width:640px){#overview .thumb{aspect-ratio:3/4}#overview>ul.one>.card{width:70%;justify-self:center}#overview>ul{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}#overview>ul.one{grid-template-columns:minmax(0,1fr)}#overview .pick>.name>canvas{width:22px!important;height:22px!important}}

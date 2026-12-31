@@ -13,3 +13,6 @@ export interface OS extends Pick<ConfigStore, 'cfg' | 'update'> {
 }
 export const OSContext = createContext<OS | null>(null);
 export const useOS = () => useContext(OSContext)!;
+/** True while an app's window cannot be seen (minimized, or behind the open-apps view): pause what runs. */
+export const AwayContext = createContext(false);
+export const useAway = () => useContext(AwayContext);

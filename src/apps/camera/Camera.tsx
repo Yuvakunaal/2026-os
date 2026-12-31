@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { drawPreview } from '../../engine/desktop';
+import { useAway } from '../../os/os';
 import { play } from '../../os/sound';
 import { printable } from '../backup/disk';
 import { applyFilter, dateLabel, drawPhoto, drawStage, FILTERS, FRAMES, LAYOUT, MAX_CAPTION, SHOT_H, SHOT_W, type Filter, type Frame } from './photo';
@@ -41,6 +42,10 @@ export default function Camera() {
     stream.current = null;
   }, []);
   useEffect(() => stop, [stop]);
+  // the webcam never stays on behind a minimized window
+  const away = useAway();
+  if (away && live !== 'off') setLive('off');
+  useEffect(() => { if (away) stop() }, [away, stop]);
 
   const open = async () => {
     wanted.current = true;

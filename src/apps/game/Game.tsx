@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useOS } from '../../os/os';
+import { useAway, useOS } from '../../os/os';
 import './game.css';
 
 /** The approved game, in its own page. Closing the window unloads it. */
@@ -10,6 +10,14 @@ export default function Game() {
   const [level, setLevel] = useState(1);
 
   useEffect(() => { act.current = os });
+  // the game waits while its window cannot be seen
+  const away = useAway(), slept = useRef(false);
+  useEffect(() => {
+    if (!away && !slept.current) return;
+    slept.current = away;
+    frame.current?.contentWindow?.postMessage({ type: 'os2026', action: away ? 'sleep' : 'wake' }, location.origin);
+    if (!away) requestAnimationFrame(() => requestAnimationFrame(() => frame.current?.contentWindow?.focus()));
+  }, [away]);
   useEffect(() => {
     const hear = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow || e.data?.type !== 'os2026') return;

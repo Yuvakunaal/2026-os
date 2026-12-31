@@ -40,6 +40,10 @@ moon:(p:ReturnType<typeof px>)=>{p.disc(6,6,5,'#8a6fc7');p.cut(9,3,4)},
 close:(p:ReturnType<typeof px>)=>{for(let i=2;i<10;i++){p.R(i,i,2,1,'#fff');p.R(10-i,i,2,1,'#fff')}},
 sound:(p:ReturnType<typeof px>)=>{const k='#eef2ff';p.R(1,4,2,4,k);p.R(3,3,1,6,k);p.R(4,2,1,8,k);p.R(5,1,1,10,k);p.R(7,4,1,4,'#6fd6b5');p.R(9,2,1,8,'#6fd6b5')},
 mute:(p:ReturnType<typeof px>)=>{const k='#8b95b8';p.R(1,4,2,4,k);p.R(3,3,1,6,k);p.R(4,2,1,8,k);p.R(5,1,1,10,k);for(let i=0;i<4;i++){p.R(7+i,4+i,1,1,'#ff6b6b');p.R(10-i,4+i,1,1,'#ff6b6b')}},
+min:(p:ReturnType<typeof px>)=>{p.R(2,8,8,2,'#070a16')},
+max:(p:ReturnType<typeof px>)=>{const k='#070a16';p.R(2,2,8,2,k);p.R(2,4,1,6,k);p.R(9,4,1,6,k);p.R(2,9,8,1,k)},
+restore:(p:ReturnType<typeof px>)=>{const k='#070a16';p.R(4,1,7,2,k);p.R(10,3,1,5,k);p.R(8,7,2,1,k);p.R(1,4,7,2,k);p.R(1,6,1,5,k);p.R(7,6,1,5,k);p.R(1,10,7,1,k)},
+windows:(p:ReturnType<typeof px>)=>{p.box(1,1,7,7,'#3b4470','#070a16',1);p.R(1,1,7,2,'#ffd166');p.box(4,4,7,7,'#eef2ff','#070a16',1);p.R(4,4,7,2,'#6fd6b5');p.R(5,8,4,1,'#8b95b8')},
 os:(p:ReturnType<typeof px>)=>{p.box(1,1,10,10,'#3b4470','#070a16',2);p.R(2,1,8,1,'#ffffff44');p.disc(5,6,3,'#f4efd0');p.disc(7,5,2,'#3b4470');p.R(8,3,1,3,'#ffd166');p.R(7,4,3,1,'#ffd166');p.R(8,8,1,1,'#6fd6b5')}};
 export type MiniName=keyof typeof MINI;
 export function drawMini(ctx:CanvasRenderingContext2D,name:MiniName){ctx.clearRect(0,0,12,12);MINI[name](px(ctx))}

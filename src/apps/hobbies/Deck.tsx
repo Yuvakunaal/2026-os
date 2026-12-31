@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Playlist } from '../../data/year';
+import { useAway } from '../../os/os';
 import { muted as osMuted, onSound } from '../../os/sound';
 import { Disc } from './Art';
 import { ENDED, HOST, PLAYING, clock, loadYouTube, watchUrl, type YTPlayer } from './youtube';
@@ -45,8 +46,16 @@ export function Deck({ list, index, nonce, onPick, onPlaying, onClose }: Props) 
     onPick((index + by + n) % n);
   };
   // the player calls back long after it was made, so it reads the newest values from here
-  const live = useRef({ step, repeat, volume, mute, id: song.youtube });
-  useEffect(() => { live.current = { step, repeat, volume, mute, id: song.youtube } });
+  const away = useAway();
+  const live = useRef({ step, repeat, volume, mute, away, id: song.youtube });
+  useEffect(() => { live.current = { step, repeat, volume, mute, away, id: song.youtube } });
+  // YouTube only plays where it can be seen: pause while minimized, carry on when back
+  const resume = useRef(false);
+  useEffect(() => {
+    if (!ready.current) return;
+    if (away) { resume.current ||= playing; player.current!.pauseVideo() }
+    else if (resume.current) { resume.current = false; player.current!.playVideo() }
+  }, [away]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const loudness = () => {
     const p = player.current;
@@ -73,6 +82,7 @@ export function Deck({ list, index, nonce, onPick, onPlaying, onClose }: Props) 
         events: {
           onReady: () => { ready.current = true; setState('ready'); loudness(); if (live.current.id !== first) player.current!.loadVideoById(live.current.id); else player.current!.playVideo() },
           onStateChange: (e) => {
+            if (e.data === PLAYING && live.current.away) { resume.current = true; player.current!.pauseVideo(); return }
             setPlaying(e.data === PLAYING);
             if (e.data === PLAYING) setState('ready');
             if (e.data === ENDED) { if (live.current.repeat) { player.current!.seekTo(0, true); player.current!.playVideo() } else live.current.step(1) }

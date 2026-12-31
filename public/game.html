@@ -713,6 +713,11 @@ if(window.parent!==window){
   back.addEventListener('click',()=>tell('desktop'));
   more.parentNode.appendChild(back);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.hidden)tell('desktop')});
+  // the desktop pauses the game while its window is minimized
+  let slept=false;
+  addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||!e.data||e.data.type!=='os2026')return;
+    if(e.data.action==='sleep'&&!paused){slept=true;paused=true;release();silence()}
+    else if(e.data.action==='wake'&&slept){slept=false;if(panel.hidden)paused=false}});
   // tell the desktop which level is on, and follow its sound switch
   const levelNow=()=>parent.postMessage({type:'os2026',action:'level',n:level},location.origin);
   const armed=reset;reset=function(){armed();levelNow()};levelNow();

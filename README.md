@@ -50,6 +50,10 @@ No server, no login and no tracking of its own. Anything you type stays in your 
 
 There is also a task manager, a recycle bin, and a Customize panel for the theme, the sky, your character and the desktop. A few things are left for you to find.
 
+<p align="center"><img src="docs/readme/open-apps.png" alt="The open-apps view with pictures of five running windows" width="100%"></p>
+
+Windows work like a real computer: minimize, full screen (on larger screens) and close. A taskbar button shows every open app as a small picture; press one to go back to it. A minimized app keeps its place, while the game, the music and the webcam stop until you return. The five blocks beside it are the shutdown meter, one for each fifth of the apps you have opened.
+
 ## On a phone
 
 <p align="center">
@@ -71,7 +75,7 @@ There is also a task manager, a recycle bin, and a Customize panel for the theme
 src/
   apps/     one folder per app
   engine/   canvas drawing: scenes, sprites, font, sky
-  os/       windows, taskbar, boot, shutdown
+  os/       windows, open-apps view, taskbar, boot, shutdown
   data/     year.ts, the facts
 public/     the game and the font
 reference/  the approved desktop and game designs

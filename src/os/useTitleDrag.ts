@@ -6,7 +6,7 @@ export function useTitleDrag() {
   const stop = () => { start.current = null };
   return {
     onPointerDown(e: PointerEvent<HTMLElement>) {
-      if ((e.target as Element).closest('.x')) return;
+      if ((e.target as Element).closest('button')) return;
       // full-screen windows stay put
       if (e.currentTarget.parentElement!.offsetWidth >= innerWidth) return;
       const r = e.currentTarget.parentElement!.getBoundingClientRect();
