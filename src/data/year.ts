@@ -29,7 +29,7 @@ export interface Year {
   bin: BinItem[];
   memories: Memory[];
   january: Chat[];
-  /** pages inside Netscope */
+  /** pages inside the browser */
   news: { headline: [string, string]; stories: string[] };
   exhibits: Exhibit[];
   wayback: string[];
@@ -199,7 +199,7 @@ export const YEAR: Year = {
     'A new desktop was approved, then rebuilt in React.',
     'Projects, Skills, Inbox and the game moved in.',
     'Backup, shutdown and 2027 arrived.',
-    'Netscope, the camera and two more levels opened.',
+    'The browser, the camera and two more levels opened.',
   ],
   goals: ['', '', ''],
 };

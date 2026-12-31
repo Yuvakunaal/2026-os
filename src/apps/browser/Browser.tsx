@@ -5,7 +5,7 @@ import './browser.css';
 
 const PAGE: Record<string, ComponentType<PageProps>> = { 'news.2026': News, 'museum.bugs': Museum, 'tiny.joys': Joys, 'sky.tonight': Sky, 'wayback.this': Wayback };
 
-/** Netscope: pages that exist only inside this computer. Nothing loads from the internet. */
+/** The browser: pages that exist only inside this computer. Nothing loads from the internet. */
 export default function Browser() {
   const [{ history, at }, setNav] = useState({ history: [HOME], at: 0 });
   const [typed, setTyped] = useState(HOME);
