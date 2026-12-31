@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Mini } from '../Pix';
 import { useTitleDrag } from '../useTitleDrag';
+import { yearEnded } from '../yearEnd';
 import './warning.css';
 
 /** Shown once per visit, after the start-up screen. */
@@ -22,7 +23,9 @@ export function Warning({ onOkay, onEverything }: { onOkay(): void; onEverything
           <button className="x" aria-label="Close" onClick={onOkay}><Mini name="close" size={18} /></button>
         </header>
         <div className="paper">
-          <h2 id="ntitle">2026 shuts down<em>At midnight.</em></h2>
+          {yearEnded()
+            ? <h2 id="ntitle">You are revisiting<em>31 December 2026.</em></h2>
+            : <h2 id="ntitle">2026 shuts down<em>At midnight.</em></h2>}
           <p id="ntext" className="soft">Back up what matters.</p>
           <div className="choices">
             <button ref={okay} className="btn primary" onClick={onOkay}>Okay</button>

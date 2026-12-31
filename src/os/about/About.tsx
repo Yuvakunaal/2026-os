@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { AppName } from '../../engine/icons';
 import { Mini, Tile } from '../Pix';
+import { yearEnded } from '../yearEnd';
 import './about.css';
 
 type Entry = [name: AppName, what: string];
@@ -47,8 +48,9 @@ export function About({ onOpen, onEverything, onClose }: { onOpen(name: AppName)
       <div className="paper">
         <h2 id="atitle">My 2026, as a tiny computer.</h2>
         <p>This is Kunaal's year-end website. Instead of a list, everything I built, learned and enjoyed in 2026
-          is inside the apps on this desktop. The person at the bottom lives my day by your clock,
-          and at midnight this computer switches off.</p>
+          is inside the apps on this desktop. The person at the bottom lives my day by your clock{yearEnded()
+            ? '. The year has ended, and this computer keeps its last day so you can still look around.'
+            : ', and at midnight this computer switches off.'}</p>
         {GROUPS.map(([heading, apps]) => (
           <section key={heading}>
             <h3>{heading}</h3>

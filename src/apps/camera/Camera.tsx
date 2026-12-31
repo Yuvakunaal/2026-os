@@ -4,6 +4,7 @@ import { useAway } from '../../os/os';
 import { play } from '../../os/sound';
 import { printable } from '../backup/disk';
 import { applyFilter, autoLevels, brighten, dateLabel, drawPhoto, drawStage, FILTERS, FINE, FRAMES, sizeOf, MAX_CAPTION, SHOT_H, SHOT_W, STICKERS, type Filter, type Frame, type Sticker } from './photo';
+import { LAST_DAY, yearEnded } from '../../os/yearEnd';
 import './camera.css';
 
 const POSES: Parameters<typeof drawPreview>[1][] = [{ bag: true }, { bag: true, closed: true }, { body: 'up', legs: 'stand' }, { body: 'swing', legs: 'a' }, { bag: true, legs: 'tuck', body: 'up' }];
@@ -60,7 +61,7 @@ export default function Camera() {
   const [chunky, setChunky] = useState(false);
   const [caption, setCaption] = useState('See you, 2026');
   const [withCaption, setWithCaption] = useState(true);
-  const [date, setDate] = useState(() => dateLabel(new Date()));
+  const [date, setDate] = useState(() => dateLabel(yearEnded() ? LAST_DAY : new Date()));
   const [withDate, setWithDate] = useState(true);
   const [sample, setSample] = useState<HTMLCanvasElement | null>(null); // a recent live frame, for the filter buttons
   const canvas = useRef<HTMLCanvasElement>(null);
