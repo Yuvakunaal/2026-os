@@ -1,15 +1,96 @@
-# 2026 OS: Last Day Before Shutdown
+<div align="center">
 
-A little pixel computer holding my 2026. It switches off at midnight. Back up something before it does.
+# 2026 OS
 
-Built with Vite, React and TypeScript. All art is drawn in code.
+### Last Day Before Shutdown
 
-## Run
-    npm install
-    npm run dev
+A little pixel computer holding my 2026. It switches off at midnight.<br>
+Back up something before it does.
 
-## Test and build
-    node tests/logic.js
-    npm run build
+![React 19](https://img.shields.io/badge/React-19-232a55?style=flat-square&logo=react&logoColor=6fd6b5)
+![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-232a55?style=flat-square&logo=typescript&logoColor=6fd6b5)
+![Vite 8](https://img.shields.io/badge/Vite-8-232a55?style=flat-square&logo=vite&logoColor=6fd6b5)
+![Canvas](https://img.shields.io/badge/pixel_art-Canvas-232a55?style=flat-square)
 
-Sounds are CC0; see `AUDIO_CREDITS.md`. Built with help from Claude.
+<img src="docs/readme/desktop.png" alt="The 2026 OS desktop at sunset, with app icons and friends at a juice stall" width="100%">
+
+</div>
+
+## What is this?
+
+My year, as an operating system. The desktop follows the clock, so the little person on it is somewhere different in the morning, at sunset and at 1 AM. Open the apps to see what I built and learned, play a platformer that lies to you, take the last photo of 2026, save one memory to a floppy disk, then shut the computer down.
+
+No server, no login, no tracking and no external requests. Anything you type stays in your browser.
+
+<img src="docs/readme/night.png" alt="The desktop late at night: working at a laptop under the moon" width="100%">
+
+## Inside
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/readme/projects.png" alt="Projects window showing QueryVerdict" width="100%"><br><b>Projects</b>: what I built</td>
+<td width="50%" align="center"><img src="docs/readme/skills.png" alt="Skill installer window" width="100%"><br><b>Skill installer</b>: what I learned</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/readme/inbox.png" alt="Inbox window with the year's mail" width="100%"><br><b>Inbox</b>: my year as mail</td>
+<td width="50%" align="center"><img src="docs/readme/game.png" alt="The platform game, level 1" width="100%"><br><b>It Looked Easy</b>: three levels of betrayal</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/readme/netscope.png" alt="Netscope browser showing the 2026 times" width="100%"><br><b>Netscope</b>: pages that only exist in 2026</td>
+<td width="50%" align="center"><img src="docs/readme/terminal.png" alt="Terminal window with its command list" width="100%"><br><b>Terminal</b>: try <code>help</code></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/readme/camera.png" alt="Camera window with a pixel Polaroid" width="100%"><br><b>Camera</b>: the last photo of 2026</td>
+<td width="50%" align="center"><img src="docs/readme/backup.png" alt="Backup window with a floppy disk" width="100%"><br><b>Backup</b>: one disk left</td>
+</tr>
+</table>
+
+There is also a task manager, a recycle bin, and a Customize panel for the theme, the sky, your character and the desktop. A few things are left for you to find.
+
+## On a phone
+
+<p align="center">
+  <img src="docs/readme/phone.png" alt="The desktop on a phone" width="260">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/readme/phone-app.png" alt="A project opened on a phone" width="260">
+</p>
+
+## How it's made
+
+- **All art is drawn in code.** Sprites, scenes, icons and a 5 × 7 pixel font made for this project.
+- **Whole pixels only.** Dithering and stepped halos, no smoothing.
+- **One file of facts.** Everything about the year lives in [`src/data/year.ts`](src/data/year.ts). An empty field hides its block.
+- **Built for more than a mouse.** Keyboard navigation, touch controls, reduced motion and a sound switch.
+- **The game is one HTML file,** [`public/game.html`](public/game.html), shown in a frame.
+
+```
+src/
+  apps/     one folder per app
+  engine/   canvas drawing: scenes, sprites, font, sky
+  os/       windows, taskbar, boot, shutdown
+  data/     year.ts, the facts
+public/     the game and the font
+reference/  the approved desktop and game designs
+docs/       the full spec and mock-ups
+```
+
+## Run it
+
+You need Node.js and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+| Command | What it does |
+|---|---|
+| `npm test` | Game logic, level and unit tests |
+| `npm run build` | Type check and production build into `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | Lint with oxlint |
+
+## Credits
+
+Made by [Kunaal](https://github.com/Yuvakunaal), with help from Claude.
+Sounds are CC0; sources are listed in [`AUDIO_CREDITS.md`](AUDIO_CREDITS.md).
