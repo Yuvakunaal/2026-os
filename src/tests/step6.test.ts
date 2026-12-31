@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { YEAR } from '../data/year';
 import { normalise, skyAt } from '../apps/browser/address';
-import { applyFilter, dateLabel, LAYOUT, SHOT_H, SHOT_W } from '../apps/camera/photo';
+import { applyFilter, autoLevels, brighten, dateLabel, FILTERS, LAYOUT, SHOT_H, SHOT_W } from '../apps/camera/photo';
 
-describe('Netscope addresses', () => {
+describe('Browser addresses', () => {
   it('forgives how an address is typed', () => {
     expect(normalise('  HTTPS://www.Museum.bugs/ ')).toBe('museum.bugs');
     expect(normalise('')).toBe('news.2026');
@@ -30,6 +30,22 @@ describe('Last Photo', () => {
       expect([15, 48, 139, 155]).toContain(d[i]);
       expect(d[i + 3]).toBe(255);
     }
+  });
+  it('leaves Original as it is and every other filter opaque', () => {
+    for (const f of FILTERS) {
+      const d = new Uint8ClampedArray([10, 120, 240, 255, 200, 90, 30, 255]);
+      applyFilter(d, 2, f);
+      expect([d[3], d[7]]).toEqual([255, 255]);
+      if (f === 'Original') expect([...d]).toEqual([10, 120, 240, 255, 200, 90, 30, 255]);
+    }
+  });
+  it('stretches a dim picture and brightens in steps', () => {
+    const d = new Uint8ClampedArray([60, 60, 60, 255, 140, 140, 140, 255]);
+    autoLevels(d);
+    expect(d[4]! - d[0]!).toBeGreaterThan(80);
+    const e = new Uint8ClampedArray([100, 100, 100, 255]);
+    brighten(e, 2);
+    expect(e[0]).toBe(148);
   });
   it('writes the date with two digits', () => { expect(dateLabel(new Date(2027, 0, 5))).toBe('05.01.2027') });
 });

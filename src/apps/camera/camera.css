@@ -1,11 +1,23 @@
 .cameraapp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1em;padding:.8em 1em;overflow:hidden}
 .cameraapp .view{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;container-type:size}
-.cameraapp canvas,.cameraapp video{max-width:100cqw;max-height:100cqh;image-rendering:pixelated;border:2px solid var(--ln);border-radius:4px}
-.cameraapp video{width:100cqw;aspect-ratio:6/5;object-fit:cover;transform:scaleX(-1)}
+.cameraapp .view>canvas{max-width:100cqw;max-height:100cqh;image-rendering:pixelated;border:2px solid var(--ln);border-radius:4px}
+.cameraapp .view{position:relative}
+.cameraapp video.feed{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
 .cameraapp .controls{display:flex;flex-direction:column;gap:.45em;min-height:0;overflow:auto;padding:2px 4px 4px 2px}
 .cameraapp .controls>*{flex:none}
 .cameraapp .shoot{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
 .cameraapp fieldset{display:grid;grid-template-columns:1fr 1fr;gap:.45em;margin:0;padding:0;border:0;min-width:0}
+.cameraapp fieldset.three{grid-template-columns:repeat(3,1fr)}
+.cameraapp fieldset.swatches{grid-template-columns:repeat(auto-fill,minmax(5.2em,1fr))}
+.cameraapp .swatches .btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}
+.cameraapp .swatches canvas{width:100%;height:auto;image-rendering:pixelated;border:1px solid var(--ln);border-radius:3px}
+.cameraapp .swatches span{line-height:1.1}
+.cameraapp .line{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;gap:.3em .45em;align-items:stretch}
+.cameraapp .line label{grid-column:1/-1}
+.cameraapp .line input{min-width:0}
+.cameraapp .line input:disabled{opacity:.45}
+/* stays at the foot of the choices; the solid edge keeps them from showing below it */
+.cameraapp .controls .save{position:sticky;bottom:4px;z-index:1;box-shadow:0 0 0 5px var(--paper),0 6px 0 5px var(--paper)}
 .cameraapp legend{padding:0;margin-bottom:.3em}
 .cameraapp .btn{min-height:max(40px,2.2em);padding:0 .4em}
 .cameraapp .btn[aria-pressed=true]{background:var(--acc);color:#070a16}
