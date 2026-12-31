@@ -7,8 +7,8 @@ export default function Game() {
   const os = useOS();
   const frame = useRef<HTMLIFrameElement>(null);
   const act = useRef(os);
-  act.current = os;
 
+  useEffect(() => { act.current = os });
   useEffect(() => {
     const hear = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow || e.data?.type !== 'os2026') return;

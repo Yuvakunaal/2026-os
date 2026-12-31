@@ -96,7 +96,7 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
 
   // apps call these; a ref keeps the functions current without re-rendering the open app
   const actions = useRef({ openApp, closeWin, onShowList, onShutdown });
-  actions.current = { openApp, closeWin, onShowList, onShutdown };
+  useEffect(() => { actions.current = { openApp, closeWin, onShowList, onShutdown } });
   const os = useMemo<OS>(() => ({
     cfg,
     update,

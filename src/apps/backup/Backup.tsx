@@ -16,8 +16,8 @@ export default function Backup() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const clean = printable(text);
-  memory = text; chosen = colour;
 
+  useEffect(() => { memory = text; chosen = colour }, [text, colour]);
   useEffect(() => { if (finePointer()) input.current!.focus() }, []);
 
   // one art pixel is a whole number of screen pixels, as large as the space allows
