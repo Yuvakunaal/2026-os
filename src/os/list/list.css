@@ -1,0 +1,16 @@
+#list{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;line-height:1.45}
+#list header{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;padding:.6em .8em;background:var(--head);color:var(--ink);border-bottom:3px solid var(--ln)}
+#list header b{flex:1;font-weight:normal;min-width:6em}
+#list header .btn{min-height:max(40px,2.2em)}
+#list header .btn[aria-pressed=true]{background:var(--tint)}
+#list .page{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:1.2em 1em 3em}
+#list article{max-width:40em;margin:0 auto;-webkit-user-select:text;user-select:text;overflow-wrap:break-word}
+#list h1{margin:0;font-weight:normal;font-size:2em;line-height:1.2}
+#list h2{margin:1.6em 0 .3em;font-size:2em;line-height:1.2;border-bottom:2px solid var(--rule);padding-bottom:.2em}
+#list h3{margin-top:1em;color:var(--teal)}
+#list strong{font-weight:normal;color:var(--teal)}
+#list a{color:var(--teal);display:inline-block;padding:.3em 0;text-underline-offset:.25em}
+#list .row-links{display:flex;flex-wrap:wrap;gap:0 1.4em}
+#list ul.skills{display:flex;flex-wrap:wrap;gap:.5em}
+#list ul.skills li{border:2px solid var(--ln);border-radius:8px;background:var(--tint);padding:.1em .6em .2em}
+#list.plain .page{font-family:system-ui,sans-serif;font-size:max(16px,1em);line-height:1.6;-webkit-font-smoothing:auto}

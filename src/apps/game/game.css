@@ -1,0 +1,4 @@
+.gameframe{display:block;flex:1;min-height:0;width:100%;border:0;background:#0b1022}
+.gamebar{display:flex;justify-content:space-between;align-items:center;gap:1em;margin:0;padding:.5em 1em .6em;background:#fbf3e4;color:#646b85;border-top:2px solid var(--ln)}
+.gamebar span:first-child{color:#24706a;background:#dcefe9;border:2px solid var(--ln);border-radius:8px;padding:.1em 1.6em .25em}
+@media(max-height:440px){.gamebar{display:none}}

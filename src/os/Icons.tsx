@@ -70,7 +70,7 @@ export function Icons({ view, desk, buttons, onOpen, cfg, cfgRef, update, save }
         <button key={name} ref={(el) => { buttons.current[i] = el }} className="ic" aria-label={name + '. Shift and arrow keys move it.'}
           onPointerDown={onPointerDown} onPointerMove={(e) => onPointerMove(i, e)} onPointerUp={(e) => onPointerUp(i, e)}
           onPointerCancel={onPointerCancel} onKeyDown={(e) => onKeyDown(i, e)}>
-          <Tile name={name} plain={cfg.style === 'plain'} />
+          <Tile name={name} plain={cfg.style === 'plain'} read={name === 'Inbox' && cfg.mailRead} />
           <span hidden={!cfg.labels}>{name}</span>
         </button>
       ))}

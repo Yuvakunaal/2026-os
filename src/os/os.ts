@@ -1,0 +1,14 @@
+import { createContext, useContext } from 'react';
+import type { AppName } from '../engine/icons';
+import type { ConfigStore } from './useConfig';
+
+/** What an app may do to the computer it runs on. */
+export interface OS extends Pick<ConfigStore, 'cfg' | 'update'> {
+  openApp(name: AppName): void;
+  closeApp(): void;
+  /** minutes after midnight, or null for the live clock */
+  setTime(minutes: number | null): void;
+  showList(): void;
+}
+export const OSContext = createContext<OS | null>(null);
+export const useOS = () => useContext(OSContext)!;

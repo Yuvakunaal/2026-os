@@ -1,7 +1,9 @@
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { APPS } from '../apps/registry';
 import { createDesktop, type Desktop as Engine, type View } from '../engine/desktop';
-import { DAY, type Slot } from '../engine/scenes/day';
+import type { AppName } from '../engine/icons';
+import { DAY, slot as slotAt, type Slot } from '../engine/scenes/day';
+import { OSContext, type OS } from './os';
 import { Customize } from './Customize';
 import { Icons } from './Icons';
 import { Tile } from './Pix';
@@ -11,7 +13,9 @@ import { TimeMenu } from './TimeMenu';
 import { Window } from './Window';
 import type { ConfigStore } from './useConfig';
 
-export function Desktop(config: ConfigStore) {
+interface Props extends ConfigStore { blocked: boolean; onShowList(): void }
+
+export function Desktop({ blocked, onShowList, ...config }: Props) {
   const { cfg, cfgRef, update } = config;
   const [view, setView] = useState<View | null>(null);
   const [slot, setSlot] = useState<Slot | null>(null);
@@ -61,12 +65,12 @@ export function Desktop(config: ConfigStore) {
   }, []);
 
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { openCustom(false); setMenu(false); closeWin() } };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && !blocked) { openCustom(false); setMenu(false); closeWin() } };
     const down = (e: globalThis.PointerEvent) => { if (!(e.target as Element).closest('#menu,#timebtn')) setMenu(false) };
     addEventListener('keydown', key);
     document.addEventListener('pointerdown', down);
     return () => { removeEventListener('keydown', key); document.removeEventListener('pointerdown', down) };
-  }, [openCustom, closeWin]);
+  }, [openCustom, closeWin, blocked]);
 
   const pick = (from: number | null) => {
     setPicked(from);
@@ -77,11 +81,26 @@ export function Desktop(config: ConfigStore) {
     engine.current?.setTime((d[0] + Math.floor(((d[1] - d[0] + 1440) % 1440) / 2)) % 1440);
   };
 
+  // apps call these; a ref keeps the functions current without re-rendering the open app
+  const actions = useRef({ openApp, closeWin, onShowList });
+  actions.current = { openApp, closeWin, onShowList };
+  const os = useMemo<OS>(() => ({
+    cfg,
+    update,
+    openApp: (name: AppName) => actions.current.openApp(APPS.findIndex((a) => a.name === name)),
+    closeApp: () => actions.current.closeWin(),
+    showList: () => actions.current.onShowList(),
+    setTime: (m) => {
+      setPicked(m === null ? null : slotAt(m)[0][0]);
+      engine.current?.setTime(m ?? 'live');
+    },
+  }), [cfg, update]);
+
   const release = () => clearTimeout(hold.current);
   const current = APPS[app.i]!;
 
   return (
-    <>
+    <OSContext.Provider value={os}>
       <div id="desk" ref={desk} onContextMenu={(e) => { e.preventDefault(); openCustom(true) }}>
         <canvas id="c" ref={canvas} role="img" aria-label="Pixel desktop showing the current part of my day"
           onPointerDown={() => { setMenu(false); hold.current = setTimeout(() => openCustom(true), 600) }}
@@ -89,10 +108,11 @@ export function Desktop(config: ConfigStore) {
         <Icons {...config} view={view} desk={desk} buttons={icons} onOpen={openApp} />
       </div>
       <ThemeSwitch light={cfg.theme === 'light'} onToggle={() => update({ theme: cfg.theme === 'dark' ? 'light' : 'dark' })} />
-      <Customize open={custom} cfg={cfg} update={update} onClose={() => { openCustom(false); start.current!.focus() }} />
+      <Customize open={custom} cfg={cfg} update={update} onShowList={() => { openCustom(false); onShowList() }} onClose={() => { openCustom(false); start.current!.focus() }} />
       {app.open && <div className="scrim" />}
-      <Window ref={win} open={app.open} title={current.name} icon={<Tile name={current.name} size={26} />} closeRef={winClose} onClose={closeWin}
-        className={current.View ? 'app' : ''}>
+      <Window ref={win} open={app.open} title={current.title ?? current.name} icon={<Tile name={current.name} size={26} read={current.name === 'Inbox' && cfg.mailRead} />}
+        closeRef={winClose} onClose={closeWin} className={current.View ? 'app app-' + current.name.toLowerCase() : ''}
+        style={{ '--w': (current.w ?? 40) + 'em', '--h': (current.h ?? 24.4) + 'em' } as CSSProperties}>
         {current.View ? (
           app.open && <Suspense fallback={<div className="paper" />}><current.View key={app.n} /></Suspense>
         ) : (
@@ -108,6 +128,6 @@ export function Desktop(config: ConfigStore) {
       <TimeMenu open={menu} picked={picked} clock={cfg.clock} onPick={pick} />
       <Taskbar slot={slot} time={time} customOpen={custom} menuOpen={menu} startRef={start} barRef={bar}
         onStart={() => openCustom(!custom)} onTime={() => { if (!menu) setCustom(false); setMenu(!menu) }} />
-    </>
+    </OSContext.Provider>
   );
 }

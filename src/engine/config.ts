@@ -4,6 +4,8 @@ export interface Config {
   style: 'tile' | 'plain'; jacket: string; hair: string; pants: string; shoes: string;
   glasses: 'none' | 'black' | 'gold' | 'red'; hat: 'none' | 'cap' | 'beanie' | 'phones';
   pet: 'cat' | 'dog' | 'duck' | 'none'; accent: string; clock: 12 | 24; motion: 'full' | 'calm'; boot: boolean;
+  /** the newest mail has been opened */
+  mailRead?: boolean;
   /** dragged icon places, as fractions of the art size */
   pos: Record<number, [number, number]>;
 }

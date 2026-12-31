@@ -465,5 +465,21 @@ function loop(now){
 }
 reset();requestAnimationFrame(loop);
 </script>
+<script>
+/* 2026 OS: only when the game runs inside the desktop. The level above is unchanged. */
+if(window.parent!==window){
+  const tell=action=>parent.postMessage({type:'os2026',action},location.origin);
+  const style=document.createElement('style');
+  style.textContent='#info{display:none!important}@media not all and (orientation:landscape) and (max-height:520px){canvas#c{width:min(100%,1200px,calc((100vh - 130px)*2))}}@media (pointer:fine) and (orientation:landscape) and (max-height:520px){body{padding:6px;gap:6px}canvas#c{width:min(100%,calc((100vh - 66px)*2));border-radius:6px}.row{position:static;width:min(100%,1000px);padding:0;pointer-events:auto}.row button{opacity:1;min-height:40px}button.big{min-height:44px}}#win .btns{flex-wrap:wrap}@media (orientation:landscape) and (max-height:520px){#win .btns{grid-column:2}}';
+  document.head.appendChild(style);
+  // the OS apps replace the game's own milestones panel
+  const old=$('more'),more=old.cloneNode(true);old.replaceWith(more);
+  more.addEventListener('click',()=>tell('milestones'));
+  const back=document.createElement('button');back.id='desktop';back.textContent='Back to desktop';
+  back.addEventListener('click',()=>tell('desktop'));
+  more.parentNode.appendChild(back);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.hidden)tell('desktop')});
+}
+</script>
 </body>
 </html>

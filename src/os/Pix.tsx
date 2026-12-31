@@ -10,12 +10,12 @@ export function Mini({ name, size = 24, id }: { name: MiniName; size?: number; i
 }
 
 /** 30 x 30 app tile. */
-export function Tile({ name, size, plain, id }: { name: AppName; size?: number; plain?: boolean; id?: string }) {
+export function Tile({ name, size, plain, read, id }: { name: AppName; size?: number; plain?: boolean; read?: boolean; id?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const g = ref.current!.getContext('2d')!;
     g.clearRect(0, 0, 30, 30);
-    drawTile(g, name, 1, 0, plain);
-  }, [name, plain]);
+    drawTile(g, name, 1, 0, plain, read);
+  }, [name, plain, read]);
   return <canvas ref={ref} id={id} width={30} height={30} style={size ? { width: size, height: size } : undefined} aria-hidden="true" />;
 }

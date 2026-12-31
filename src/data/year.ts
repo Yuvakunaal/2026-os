@@ -58,7 +58,7 @@ export const YEAR: Year = {
   skills: ['Snowflake', 'Advanced SQL', 'Window functions', 'CTEs', 'DuckDB', 'MySQL', 'SQLite', 'ETL/ELT',
     'Medallion architecture', 'Dimensional modeling', 'SCD Type 2', 'Streams and Tasks', 'IDMC', 'AWS S3',
     'Prompt engineering', 'RAG', 'Agentic AI', 'Ollama', 'Python', 'TypeScript', 'JavaScript', 'FastAPI', 'React',
-    'REST APIs', 'Pytest', 'Playwright', 'GitHub Actions', 'Docker'].map((name) => ({ name })),
+    'REST APIs', 'Pytest', 'Playwright', 'GitHub Actions', 'Docker'].map((name) => ({ name, done: true })),
 
   mail: [
     { from: 'CBIT', subject: 'You graduated', when: 'May', body: 'B.E. in AI and Data Science, CBIT. CGPA 9.16.' },
@@ -70,8 +70,8 @@ export const YEAR: Year = {
       ],
     },
     { from: 'LTM', subject: 'Training starts', when: 'Aug', body: 'Graduate Apprentice training, August to November. Snowflake and IDMC.' },
-    { from: 'Snowflake', subject: 'SnowPro Core certified', when: '2026', body: '' },
-    { from: 'LTM', subject: 'Welcome, Data Engineer', when: 'Dec', body: '' },
+    { from: 'Snowflake', subject: 'SnowPro Core certified', when: '2026', body: 'SnowPro Core Certified.' },
+    { from: 'LTM', subject: 'Welcome, Data Engineer', when: 'Dec', body: 'Data Engineer at LTM.' },
   ],
 
   tasks: [],
