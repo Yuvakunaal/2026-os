@@ -1,6 +1,6 @@
 import { x } from '../state';
 import { O, R, B, disc, blob } from '../draw';
-import { COL, FRIEND, MUM, P2, P3, kid, sitter, arm, say, mirror, type Pal } from '../sprites';
+import { COL, FRIEND, MUM, P2, P3, kid, sitter, lounger, arm, say, mirror, type Pal } from '../sprites';
 import { room, win, curtain, nightview, dayview, bush, plant, shelf, wallclock, chair, table, rug, juice, steam, glow, word, sleeper, sleeperBed, REELS } from '../furniture';
 
 export type Scene = (t: number, p: number, m: number) => void;
@@ -41,11 +41,11 @@ breakfast(t,p,m){room('#ffe4bd','#c98f5f','#a8734a','#e0a06a');win(56,46,28,22,(
  for(let i=0;i<30;i++)R(86+i*1.2,58+i,14,1,'#ffd16630');B(148,54,18,34,'#eef2ff');R(148,66,18,1,'#98a0c4');R(162,57,1,6,O);R(162,70,1,8,O);wallclock(140,49,m);
  rug(84,56,'#cf4d63');const u=Math.floor(t*1.6)%2;chair(86,'#8a5636');sitter(89,59,{bob:u});table(103,38);
  B(105,75,17,2,'#eef2ff');B(108,72,11,3,'#e0a03c');R(106,73,3,2,'#e0a03c');R(119,74,2,1,'#e0a03c');R(109,72,9,1,'#f7c763');R(111,73,1,1,'#b8701f');R(115,73,1,1,'#b8701f');B(124,75,10,2,'#eef2ff');B(125,73,8,2,'#ffd84a');R(127,73,1,1,'#2f8a4e');R(130,74,1,1,'#ff6b6b');B(126,70,6,3,'#c9893f');R(127,71,4,2,'#f6dcae');steam(112,69,t);juice(136,70);
- arm(89,59,u?101:108,u?70:73);word('DOSA TIME',101,47,'#8a3f45')},
+ arm(89,59,u?106:108,u?69:73);if(u)R(108,69,2,2,'#c9772e');word('DOSA TIME',101,47,'#8a3f45')},
 lunch(t){room('#e6f2d8','#b9a07a','#98815e','#9db884');B(36,45,28,9,'#24706a');word('CANTEEN',39,48,'#fff');win(124,47,26,18,()=>dayview(124,47,26,18));plant(160);
- const u=Math.floor(t*2)%2;chair(71);mirror(96,()=>{chair(71);sitter(74,59,{pal:FRIEND,closed:t%4<.5})});sitter(74,59,{bob:u});table(88,16);
+ const u=Math.floor(t*2)%2;chair(65);mirror(96,()=>{chair(65);sitter(68,59,{pal:FRIEND,closed:t%4<.5})});sitter(68,59,{bob:u});table(84,24);
  B(89,75,14,2,'#eef2ff');blob(94,73,3,'#f2b33d');blob(99,74,2,'#e07b39');R(93,70,2,2,'#2f8a4e');
- arm(74,59,u?86:93,u?70:73);mirror(96,()=>arm(74,59,u?92:87,u?73:70,FRIEND));
+ arm(68,59,u?84:86,u?69:73);if(u)R(86,69,2,2,'#f2b33d');mirror(96,()=>arm(68,59,u?86:84,u?73:69,FRIEND));
  say('BIRYANI!',96,46)},
 friends(t){R(-200,88,600,12,'#35806f');R(-200,88,600,2,'#6fd6b5');for(let i=0;i<24;i++)R((i*29)%192,92+(i%3)*2,1,2,'#6fd6b5');
  R(154,62,4,26,'#6e3823');bush([[147,63,8,'#35806f'],[166,63,8,'#35806f'],[156,55,11,'#2f8a4e'],[156,65,7,'#2f8a4e']]);
@@ -56,12 +56,12 @@ dinner(t,p,m){room('#3a2f5c','#6b4a50','#80606a');win(150,47,24,18,()=>nightview
  R(96,40,1,11,O);B(90,51,13,5,'#ffd166');B(93,57,7,1,'#ffe9a8');rug(56,80,'#8a3f45');
  const u=Math.floor(t*1.7)%2;chair(67,'#8a5636');mirror(96,()=>{chair(67,'#8a5636');sitter(70,59,{pal:MUM})});sitter(70,59,{bob:u});table(83,26);
  B(89,75,14,2,'#eef2ff');blob(93,73,2,'#f4efdf');blob(99,73,2,'#c9772e');
- arm(70,59,u?82:89,u?70:73);mirror(96,()=>arm(70,59,u?85:82,u?73:70,MUM));if(t%6<3)say('YUM!',124,58)},
+ arm(70,59,u?87:89,u?69:73);if(u)R(89,69,2,2,'#f4efdf');mirror(96,()=>arm(70,59,u?85:87,u?73:69,MUM));if(t%6<3)say('YUM!',128,47)},
 phone(t){room('#222a52','#3a2f4a','#4d4068');win(46,46,26,20,()=>nightview(46,46,26,20,t));B(154,48,2,40,'#98a0c4');B(147,44,16,8,'#ffd166');glow(155,49,13,'#ffc04812');plant(166);rug(66,86,'#4f5b8c');
  B(70,64,44,15,'#cf4d63');blob(73,66,4,'#cf4d63');blob(111,66,4,'#cf4d63');R(73,64,38,15,'#cf4d63');R(92,66,1,12,'#9d3347');
  B(72,79,40,7,'#e0637a');B(66,71,7,15,'#b73d55');B(112,71,7,15,'#b73d55');R(70,87,3,1,O);R(111,87,3,1,O);B(73,70,10,9,'#ffd166');
- sitter(84,59,{bob:Math.floor(t*.6)%2});R(88,80,12,3,COL.p);
- arm(84,59,99,72);B(100,67,4,8,'#111827');R(101,68,2,6,['#8fd3e8','#ffd166','#6fd6b5','#ff9c9c'][Math.floor(t/2.4)%4]);
+ lounger(84,58,{bob:Math.floor(t*.6)%2});
+ arm(84,58,104,69);B(106,65,4,8,'#111827');R(107,66,2,6,['#8fd3e8','#ffd166','#6fd6b5','#ff9c9c'][Math.floor(t/2.4)%4]);
  // what is playing: a big reel that swipes up
  B(122,45,20,32,'#000');x.save();x.beginPath();x.rect(122,45,20,32);x.clip();const n=Math.floor(t/2.4),k=Math.max(0,(t/2.4-n-.82)/.18),dy=Math.round(k*32);
  REELS[n%4](122,45-dy,t);if(dy)REELS[(n+1)%4](122,77-dy,t);x.restore();

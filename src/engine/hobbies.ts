@@ -10,6 +10,8 @@ export type SceneName = 'cricket' | 'watch' | 'chess' | 'ai' | 'video';
 const back = (wall: string, floor: string) => { R(0, 0, 96, 52, wall); R(0, 52, 96, 8, floor); R(0, 52, 96, 1, '#ffffff30') };
 const ball = (a: number, b: number) => { blob(a, b, 1, '#ef5d6c'); R(a - 1, b - 1, 1, 1, '#ffd0d0') };
 
+/* the desktop's chair, at this smaller picture's height */
+const stool = (a: number, c = '#4f5b8c') => { B(a, 30, 3, 15, c); B(a, 44, 15, 2, c); R(a + 2, 46, 2, 6, O); R(a + 12, 46, 2, 6, O) };
 const DRAW: Record<SceneName, (t: number) => void> = {
   cricket(t) {
     back('#8fd3e8', '#57bd84');
@@ -31,7 +33,8 @@ const DRAW: Record<SceneName, (t: number) => void> = {
   watch(t) {
     back('#2c3566', '#4a3550');
     R(8, 8, 18, 14, O); R(9, 9, 16, 12, '#10173a'); disc(20, 13, 3, '#f4efd0');
-    B(6, 40, 6, 12, '#c2603f'); B(10, 45, 30, 7, '#cf4d63'); R(11, 46, 28, 1, '#ffffff33');
+    // a sofa: tall back, one deep seat, short feet
+    B(7, 30, 7, 19, '#b73d55'); R(8, 31, 5, 1, '#ffffff33'); B(9, 44, 23, 5, '#cf4d63'); R(10, 45, 21, 1, '#ffffff33'); R(9, 50, 2, 2, O); R(29, 50, 2, 2, O);
     sitter(14, 23, {});
     // the television shows a tiny match
     B(54, 16, 36, 26, '#10142c'); R(56, 18, 32, 22, '#2f8a4e'); R(68, 22, 8, 16, '#e0c07a');
@@ -55,6 +58,8 @@ const DRAW: Record<SceneName, (t: number) => void> = {
     const knight = [[4, 6], [3, 4], [3, 4], [4, 6]][step]!, rival = [[2, 1], [2, 1], [3, 3], [3, 3]][step]!;
     piece(knight[0]!, knight[1]!, false); piece(rival[0]!, rival[1]!, true);
     R(bx + knight[0]! * 4, by + knight[1]! * 4 + 3, 4, 1, '#6fd6b5');
+    stool(9);
+    mirror(76, () => stool(65, '#6b5b95'));
     sitter(12, 23, {});
     mirror(76, () => sitter(68, 23, { pal: FRIEND }));
     B(36, 43, 24, 3, '#b8703f'); R(39, 46, 2, 6, '#6e3823'); R(55, 46, 2, 6, '#6e3823');
@@ -91,6 +96,7 @@ const DRAW: Record<SceneName, (t: number) => void> = {
     for (let i = 0; i < 9; i++) R(43 + i * 5, 34, 4, 4, Math.floor(t * 4) % 9 === i ? '#ffd166' : '#5c6490');
     R(62, 40, 4, 5, '#39436b'); B(54, 45, 20, 2, '#39436b');
     B(8, 45, 80, 3, '#b8703f'); R(12, 48, 2, 4, '#6e3823'); R(82, 48, 2, 4, '#6e3823');
+    stool(7);
     sitter(10, 23, {});
     B(30, 43, 10, 2, '#c3c9e6');
     arm(10, 23, 32 + Math.round(Math.sin(t * 6) * 2), 41);

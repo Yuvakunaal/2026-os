@@ -5,10 +5,11 @@
 .hobbyapp nav button[aria-pressed=true]{background:var(--acc);color:#070a16}
 .hobbyapp .split{display:flex;flex:1;min-height:0}
 .hobbyapp .side{flex:1;min-width:0;overflow:auto;padding:.7em .8em 1em}
-.hobbyapp h2{margin:.2em 0 .5em;line-height:1.3;text-align:center}
+:is(#win,.snap) .hobbyapp h2{margin:.2em 0 .5em;line-height:1.3;text-align:center}
 .hobbyapp .scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,11.5em),1fr));gap:.7em}
 .hobbyapp .scenes li{border:2px solid var(--ln);border-radius:10px;overflow:hidden;background:#fff;text-align:center;padding-bottom:.35em;box-shadow:0 3px 0 #0002}
 .hobbyapp .scenes canvas{width:100%;height:auto;aspect-ratio:96/60;border-bottom:2px solid var(--ln)}
+:is(#win,.snap) .hobbyapp .scenes+h2{margin-top:1em}
 .hobbyapp .scenes h3{margin-top:.3em;line-height:1.3}
 .hobbyapp .scenes p{line-height:1.3;padding:0 .4em}
 .hobbyapp .cds{display:flex;justify-content:center;gap:.8em;flex-wrap:wrap}
