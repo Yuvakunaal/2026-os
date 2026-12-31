@@ -9,6 +9,8 @@
 A little pixel computer holding my 2026. It switches off at midnight.<br>
 Back up something before it does.
 
+### [▶ Try it live](https://kunaal-2026.pages.dev)
+
 ![React 19](https://img.shields.io/badge/React-19-232a55?style=flat-square&logo=react&logoColor=6fd6b5)
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-232a55?style=flat-square&logo=typescript&logoColor=6fd6b5)
 ![Vite 8](https://img.shields.io/badge/Vite-8-232a55?style=flat-square&logo=vite&logoColor=6fd6b5)
