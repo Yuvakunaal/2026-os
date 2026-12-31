@@ -1,6 +1,6 @@
 # 2026 OS: Last Day Before Shutdown
 
-A pixel-art computer that holds Kunaal's 2026 and switches off at midnight. `docs/WEBSITE_SPEC.md` is the full description; read it and look at `docs/os/` before writing code.
+A pixel-art computer that holds Kunaal's 2026 and switches off at midnight. `docs/WEBSITE_SPEC.md` is the full description; read it and look at `docs/os/` before writing code. Both are kept locally and are not in the repo.
 
 ## Stack
 Vite + React + TypeScript (strict). Canvas for the desktop, plain CSS, no UI or CSS framework, no router, no backend. Deploy: GitHub Pages.

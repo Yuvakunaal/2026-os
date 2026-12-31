@@ -96,7 +96,7 @@ src/
   data/     year.ts, the facts
 public/     the game and the font
 reference/  the approved desktop and game designs
-docs/       the full spec and mock-ups
+docs/       pictures for this page
 ```
 
 ## Run it

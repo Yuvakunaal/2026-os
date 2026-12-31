@@ -5,3 +5,11 @@ dist/
 *.log
 .vite/
 compare/
+
+# planning files: kept on this computer, not in the repo
+/docs/WEBSITE_SPEC.md
+/docs/WEBSITE_SPEC.pdf
+/docs/os/
+/docs/img/
+/docs/screenshots/
+/START_HERE.md
