@@ -13,10 +13,11 @@ import { APP_KEYS } from './keys';
 import { visitGet, visitSet } from './visit';
 import { Customize } from './Customize';
 import { Icons } from './Icons';
-import { Tile } from './Pix';
+import { Mini, Tile } from './Pix';
 import { Taskbar } from './Taskbar';
 import { ThemeSwitch } from './ThemeSwitch';
 import { TimeMenu } from './TimeMenu';
+import { About } from './about/About';
 import { Window } from './Window';
 import type { ConfigStore } from './useConfig';
 
@@ -42,6 +43,8 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
   const [custom, setCustom] = useState(false);
   const [menu, setMenu] = useState(false);
   const [help, setHelp] = useState(false);
+  const [about, setAbout] = useState(false);
+  const [aboutSeen, setAboutSeen] = useState(() => visitGet('about') === '1');
   const [opened, setOpened] = useState(seen);
   const meter = METERED.filter((n) => opened.includes(n)).length;
 
@@ -169,11 +172,19 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
     const at = wins.findIndex((w) => w.name === front);
     openName(wins[at < 0 ? 0 : (at + by + wins.length) % wins.length]!.name);
   };
+  const openAbout = () => {
+    openCustom(false); setMenu(false); setHelp(false); setAbout(true);
+    setAboutSeen(true); visitSet('about', '1');
+  };
   /* Keyboard shortcuts. A ref holds the handler so it always sees the current windows. */
   const onKey = useRef<(e: KeyboardEvent) => void>(() => {});
   useEffect(() => {
     onKey.current = (e) => {
       if (blocked || e.defaultPrevented) return;
+      if (about) { // only its own keys while it is up
+        if (e.key === 'Escape' || e.key.toLowerCase() === 'a') { e.preventDefault(); setAbout(false) }
+        return;
+      }
       if (e.key === 'Escape') {
         if (help) return setHelp(false);
         if (overview) return dismiss();
@@ -192,6 +203,7 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
       // the game has its own letter keys
       if (front !== 'Game' || overview) {
         Object.assign(run, {
+          a: () => openAbout(),
           c: () => openCustom(!custom),
           d: () => update({ theme: cfg.theme === 'dark' ? 'light' : 'dark' }),
           l: () => { if (!menu) { setCustom(false); setOverview(false) } setMenu(!menu) },
@@ -256,6 +268,10 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
           onPointerDown={() => setMenu(false)} />
         <Icons {...config} view={view} desk={desk} buttons={icons} onOpen={openApp} pulse={meter === METERED.length ? 'Backup' : undefined} />
       </div>
+      <button id="info" className={aboutSeen ? undefined : 'new'} aria-label="About this website" title="About this website (press A)" onClick={openAbout}>
+        <Mini name="info" size={24} />
+      </button>
+      {about && <About onOpen={(name) => { setAbout(false); openName(name) }} onEverything={() => { setAbout(false); onShowList() }} onClose={() => setAbout(false)} />}
       <ThemeSwitch light={cfg.theme === 'light'} onToggle={() => update({ theme: cfg.theme === 'dark' ? 'light' : 'dark' })} />
       {help && <Shortcuts onClose={() => setHelp(false)} />}
       <Customize open={custom} cfg={cfg} update={update} onShortcuts={() => { openCustom(false); setHelp(true) }} onShowList={() => { openCustom(false); onShowList() }} onClose={() => { openCustom(false); start.current!.focus() }} />

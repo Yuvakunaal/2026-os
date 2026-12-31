@@ -30,7 +30,11 @@ export function Icons({ view, desk, buttons, onOpen, pulse, cfg, cfgRef, update,
   const place = useCallback((last?: number) => {
     if (!view) return;
     const { W, H, S } = view, c = cfgRef.current, k = S * c.size, vh = H * S;
-    const taken: Box[] = [{ l: W * S - 80, t: 10, w: 72, h: 40 }]; // the day/night switch
+    // the day/night switch and the info button, wherever this screen puts them
+    const taken: Box[] = ['theme', 'info'].flatMap((id) => {
+      const e = document.getElementById(id);
+      return e ? [{ l: e.offsetLeft - 4, t: e.offsetTop - 2, w: e.offsetWidth + 8, h: e.offsetHeight + 4 }] : [];
+    });
     const order = buttons.current.map((_, i) => i).sort((a, b) => Number(a === last) - Number(b === last));
     order.forEach((i) => {
       const b = buttons.current[i];

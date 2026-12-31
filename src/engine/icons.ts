@@ -25,6 +25,7 @@ export function drawTile(ctx:CanvasRenderingContext2D,name:AppName,a:number,b:nu
  if(!plain){p.rr(2,4,26,25,'#0004',3);p.box(1,1,26,26,bot,'#070a16',3);p.rr(1,1,26,21,top,3);p.R(4,2,20,1,'#ffffff66');p.R(2,4,1,14,'#ffffff30')}
  ART[name](p,read);ctx.restore()}
 export const MINI={
+info:(p:ReturnType<typeof px>)=>{p.R(5,1,3,3,'#070a16');p.R(4,5,4,2,'#070a16');p.R(5,7,3,3,'#070a16');p.R(4,10,5,2,'#070a16')},
 deep:(p:ReturnType<typeof px>)=>{p.disc(6,6,5,'#f4efd0');p.cut(9,3,4)},lights:(p:ReturnType<typeof px>)=>{p.R(4,1,4,1,'#ffd166');p.R(3,2,6,4,'#ffd166');p.R(4,6,4,2,'#e0a23e');p.R(4,8,4,2,'#c3c9e6');p.R(5,10,2,1,'#8b95b8')},
 sleep:(p:ReturnType<typeof px>)=>{const k='#b9c4ff';p.R(1,5,5,1,k);p.R(4,6,1,1,k);p.R(3,7,1,1,k);p.R(2,8,1,1,k);p.R(1,9,5,1,k);p.R(7,1,4,1,'#fff');p.R(9,2,1,1,'#fff');p.R(8,3,1,1,'#fff');p.R(7,4,4,1,'#fff')},
 shower:(p:ReturnType<typeof px>)=>{p.R(2,1,6,1,'#c3c9e6');p.R(7,2,1,2,'#c3c9e6');p.R(3,3,8,2,'#8b95b8');[[3,6],[6,7],[9,6],[4,9],[8,10]].forEach(([a,b])=>p.R(a,b,1,2,'#8fd3e8'))},

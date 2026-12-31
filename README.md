@@ -56,6 +56,8 @@ No server, no login and no tracking of its own. Anything you type stays in your 
 </tr>
 </table>
 
+New here? The **i** button beside the day and night switch explains the site in one window and opens any app from it.
+
 There is also a task manager, a recycle bin, and a Customize panel for the theme, the sky, your character and the desktop. A few things are left for you to find.
 
 <p align="center"><img src="docs/readme/open-apps.png" alt="The open-apps view with pictures of five running windows" width="100%"></p>

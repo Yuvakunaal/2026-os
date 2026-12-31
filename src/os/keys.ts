@@ -7,7 +7,7 @@ export const APP_KEYS: Record<AppName, string> = {
 };
 /** Everything else, in the order the help panel lists it. */
 export const CONTROL_KEYS: [key: string, does: string][] = [
-  ['C', 'Customize'], ['D', 'Day or night'], ['L', 'Clock and scenes'], ['M', 'Sound on or off'],
+  ['A', 'About this website'], ['C', 'Customize'], ['D', 'Day or night'], ['L', 'Clock and scenes'], ['M', 'Sound on or off'],
   ['O', 'Open apps view'], ['E', 'Show everything'], [']', 'Next window'], ['[', 'Previous window'],
   ['-', 'Minimize window'], ['=', 'Full screen or restore'], ['Esc', 'Close window'], ['?', 'This list'],
 ];

@@ -1,0 +1,23 @@
+/* a real dialog: the browser keeps the keyboard inside it and the desktop behind it out of reach */
+#about{position:fixed;inset:0;margin:auto;padding:0;width:min(58em,calc(100% - 20px));height:fit-content;max-height:calc(100% - 20px);color:var(--fg,#eef2ff);font:inherit}
+#about[open]{display:flex;flex-direction:column}
+#about::backdrop{background:#070a16b3}
+#about .paper{overflow:auto;min-height:0;padding:1em 1.1em;line-height:1.45}
+#about h2{margin:0 0 .4em;font-size:1.6em;font-weight:normal;line-height:1.25}
+#about h3{margin:1em 0 .5em;font-size:1em;font-weight:normal;color:var(--teal);border-bottom:2px dashed var(--rule);padding-bottom:.2em}
+#about p{margin:0}#about p.soft{margin-top:1em;color:var(--soft)}
+#about ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(12.5em,100%),1fr));gap:.5em;margin:0;padding:0;list-style:none}
+#about li button{display:flex;align-items:center;gap:.7em;width:100%;height:100%;min-height:48px;padding:.4em .6em;text-align:left;font:inherit;line-height:1.3;color:var(--text);background:#f1e6cc;border:2px solid var(--ln);border-radius:10px;box-shadow:0 3px 0 #0003;cursor:pointer}
+#about li button:hover,#about li button:focus-visible{background:var(--tint)}
+#about li b{display:block;font-weight:normal;color:var(--teal)}
+#about footer{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-top:3px solid var(--ln)}
+#about footer .btn{flex:1 1 10em;min-height:44px}
+#info{position:absolute;z-index:3;top:12px;right:86px;width:34px;height:34px;padding:0;display:grid;place-items:center;background:var(--acc);border:2px solid var(--ln);border-radius:50%;box-shadow:inset 0 2px 0 #ffffff66,inset 0 -3px 0 #0003,0 2px 0 #0005}
+/* two small hops now and then, until it has been opened once */
+#info.new{animation:hop 2.4s steps(6) infinite}
+@keyframes hop{0%,60%,80%,100%{translate:0 0}70%,90%{translate:0 -6px}}
+@media(pointer:coarse){#info::after{content:'';position:absolute;inset:-7px -5px}}
+/* sideways phones: the button goes under the switch, and the window spends less on its edges */
+@media(max-height:440px){#info{top:54px;right:28px}#about .head{padding-block:3px}#about footer{padding:6px 10px}#about footer .btn{min-height:36px}#about h2{font-size:1.25em}#about .paper{padding:.6em .9em}}
+/* wide screens: a little smaller, so the whole story shows at once */
+@media(min-width:900px) and (min-height:441px){#about{font-size:.85em}#about h3{margin:.7em 0 .4em}#about p.soft{margin-top:.7em}}
