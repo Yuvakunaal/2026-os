@@ -7,7 +7,9 @@ import { fly } from './fly';
 import { AwayContext, OSContext, type OS } from './os';
 import { Overview, type OpenApp } from './Overview';
 import { snapshot, type Shot } from './snapshot';
-import { play } from './sound';
+import { muted, play, setMuted } from './sound';
+import { Shortcuts } from './Shortcuts';
+import { APP_KEYS } from './keys';
 import { visitGet, visitSet } from './visit';
 import { Customize } from './Customize';
 import { Icons } from './Icons';
@@ -39,6 +41,7 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
   const [focusAsk, setFocusAsk] = useState(0);
   const [custom, setCustom] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [help, setHelp] = useState(false);
   const [opened, setOpened] = useState(seen);
   const meter = METERED.filter((n) => opened.includes(n)).length;
 
@@ -160,21 +163,61 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
     return () => { watch.disconnect(); cancelAnimationFrame(frame) };
   }, [front, overview]);
 
+  /* Keyboard shortcuts. A ref holds the handler so it always sees the current windows. */
+  const onKey = useRef<(e: KeyboardEvent) => void>(() => {});
   useEffect(() => {
-    const key = (e: KeyboardEvent) => {
-      if (blocked) return;
-      // C opens and closes Customize, unless someone is typing
-      if (e.key.toLowerCase() === 'c' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !overview
-        && !(e.target as Element).closest?.('input, textarea, select, [contenteditable]')) return openCustom(!custom);
-      if (e.key !== 'Escape') return;
-      if (overview) return dismiss();
-      setCustom(false); setMenu(false); closeFront();
+    onKey.current = (e) => {
+      if (blocked || e.defaultPrevented) return;
+      if (e.key === 'Escape') {
+        if (help) return setHelp(false);
+        if (overview) return dismiss();
+        setCustom(false); setMenu(false); return closeFront();
+      }
+      const on = e.target as Element;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || on.closest?.('input, textarea, select, [contenteditable]')) return;
+      const k = e.key.toLowerCase();
+      const run: Record<string, () => void> = {
+        '?': () => setHelp(!help),
+        '-': () => minimize(),
+        '=': () => { if (front) toggleMax(front) },
+        ']': () => step(1),
+        '[': () => step(-1),
+      };
+      // the game has its own letter keys
+      if (front !== 'Game' || overview) {
+        Object.assign(run, {
+          c: () => openCustom(!custom),
+          d: () => update({ theme: cfg.theme === 'dark' ? 'light' : 'dark' }),
+          l: () => { if (!menu) { setCustom(false); setOverview(false) } setMenu(!menu) },
+          m: () => { setMuted(!muted()); play('tick') },
+          o: () => showOverview(),
+          e: () => onShowList(),
+        });
+        APPS.forEach((a) => { run[APP_KEYS[a.name].toLowerCase()] = () => openName(a.name) });
+      }
+      if (!run[k]) return;
+      e.preventDefault();
+      if (k !== '?') setHelp(false);
+      run[k]();
     };
-    const down = (e: globalThis.PointerEvent) => { if (!(e.target as Element).closest('#menu,#timebtn')) setMenu(false) };
+  });
+  /** Bring up the running window before or after the one on screen. */
+  const step = (by: number) => {
+    if (!wins.length) return;
+    const at = wins.findIndex((w) => w.name === front);
+    openName(wins[at < 0 ? 0 : (at + by + wins.length) % wins.length]!.name);
+  };
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => onKey.current(e);
+    const down = (e: globalThis.PointerEvent) => {
+      const at = e.target as Element;
+      if (!at.closest('#menu,#timebtn')) setMenu(false);
+      if (!at.closest('#keys,#shortcuts')) setHelp(false);
+    };
     addEventListener('keydown', key);
     document.addEventListener('pointerdown', down);
     return () => { removeEventListener('keydown', key); document.removeEventListener('pointerdown', down) };
-  }, [overview, dismiss, closeFront, blocked, custom, openCustom]);
+  }, []);
 
   const pick = (from: number | null) => {
     setPicked(from);
@@ -214,7 +257,8 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
         <Icons {...config} view={view} desk={desk} buttons={icons} onOpen={openApp} pulse={meter === METERED.length ? 'Backup' : undefined} />
       </div>
       <ThemeSwitch light={cfg.theme === 'light'} onToggle={() => update({ theme: cfg.theme === 'dark' ? 'light' : 'dark' })} />
-      <Customize open={custom} cfg={cfg} update={update} onShowList={() => { openCustom(false); onShowList() }} onClose={() => { openCustom(false); start.current!.focus() }} />
+      {help && <Shortcuts onClose={() => setHelp(false)} />}
+      <Customize open={custom} cfg={cfg} update={update} onShortcuts={() => { openCustom(false); setHelp(true) }} onShowList={() => { openCustom(false); onShowList() }} onClose={() => { openCustom(false); start.current!.focus() }} />
       {front && !overview && <div className="scrim" />}
       <div className={overview ? 'windows unseen' : 'windows'}>
         {wins.map((w) => {

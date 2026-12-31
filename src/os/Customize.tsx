@@ -19,7 +19,7 @@ const TABS: [string, Group[]][] = [
   ['Desktop', [['Icon size', 'size', [[.8, 'Small'], [1, 'Medium'], [1.25, 'Large']]], ['Icon style', 'style', [['tile', 'Tiles'], ['plain', 'Plain']]], ['Icon names', 'labels', [[true, 'Show'], [false, 'Hide']]], ['Clock', 'clock', [[12, '12 hour'], [24, '24 hour']]], ['Animation', 'motion', [['full', 'Lively'], ['calm', 'Calm']]], ['Start-up screen', 'boot', [[true, 'On'], [false, 'Off']]]]],
 ];
 
-export function Customize({ open, onClose, onShowList, cfg, update }: Pick<ConfigStore, 'cfg' | 'update'> & { open: boolean; onClose(): void; onShowList(): void }) {
+export function Customize({ open, onClose, onShowList, onShortcuts, cfg, update }: Pick<ConfigStore, 'cfg' | 'update'> & { open: boolean; onClose(): void; onShowList(): void; onShortcuts(): void }) {
   const [tab, setTab] = useState(0);
   const me = useRef<HTMLCanvasElement>(null);
   const pages = useRef<HTMLDivElement>(null);
@@ -79,6 +79,7 @@ export function Customize({ open, onClose, onShowList, cfg, update }: Pick<Confi
         <button id="surprise" className="btn" onClick={surprise}>Surprise me</button>
         <button id="tidy" className="btn" onClick={() => update({ pos: {} })}>Tidy icons</button>
         <button id="reset" className="btn ghost" onClick={() => { if (sure) update(defaults()); setSure(!sure) }} onBlur={() => setSure(false)}>{sure ? 'Press again to reset' : 'Reset all'}</button>
+        <button id="shortcuts" className="btn ghost" onClick={onShortcuts}>Shortcuts (?)</button>
         <button id="everything" className="btn ghost" onClick={onShowList}>Show everything</button>
       </footer>
     </section>

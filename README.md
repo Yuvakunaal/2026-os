@@ -56,6 +56,12 @@ There is also a task manager, a recycle bin, and a Customize panel for the theme
 
 Windows work like a real computer: minimize, full screen (on larger screens) and close. A taskbar button shows every open app as a small picture; press one to go back to it. A minimized app keeps its place, while the game, the music and the webcam stop until you return. Beside it is your computer's real battery charge in five blocks (Chrome and Edge report it; other browsers show none).
 
+## Notepad and keys
+
+**Notepad** writes on ruled, grid, dotted or plain paper, in five paper colours and five fonts, and saves an A4 PDF. The note stays in your browser.
+
+Single keys run the computer: **N** opens Notepad, **C** opens Customize, **?** lists the rest.
+
 ## Worth a try
 
 - **Game:** pick any of the five levels, or go full screen. On a phone it asks you to turn sideways first.

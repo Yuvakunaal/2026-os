@@ -3,6 +3,7 @@ import { APPS } from '../apps/registry';
 import type { View } from '../engine/desktop';
 import { home } from '../engine/layout';
 import { Tile } from './Pix';
+import { APP_KEYS } from './keys';
 import type { ConfigStore } from './useConfig';
 
 interface Props extends ConfigStore { view: View | null; desk: RefObject<HTMLDivElement | null>; buttons: RefObject<(HTMLButtonElement | null)[]>; onOpen(i: number): void; pulse?: string }
@@ -65,6 +66,7 @@ export function Icons({ view, desk, buttons, onOpen, pulse, cfg, cfgRef, update,
   };
 
   const onPointerDown = (i: number, e: PointerEvent<HTMLButtonElement>) => {
+    if (e.button !== 0) return; // only the main button drags or opens
     const b = e.currentTarget, r = b.getBoundingClientRect(), d = desk.current!.getBoundingClientRect();
     drag.current = { i, x: e.clientX, y: e.clientY, dx: e.clientX - (r.left + r.width / 2), dy: e.clientY - r.top, d, moved: false };
     b.setPointerCapture(e.pointerId);
@@ -107,7 +109,7 @@ export function Icons({ view, desk, buttons, onOpen, pulse, cfg, cfgRef, update,
       {APPS.map(({ name }, i) => (
         <button key={name} ref={(el) => { buttons.current[i] = el }} className={name === pulse ? 'ic pulse' : 'ic'}
           aria-label={name + (name === pulse ? '. Ready: every app has been opened' : '') + '. Shift and arrow keys move it.'}
-          onPointerDown={(e) => onPointerDown(i, e)} onPointerMove={(e) => onPointerMove(i, e)} onPointerUp={(e) => onPointerUp(i, e)}
+          onPointerDown={(e) => onPointerDown(i, e)} aria-keyshortcuts={APP_KEYS[name]} title={name + ' (press ' + APP_KEYS[name] + ')'} onPointerMove={(e) => onPointerMove(i, e)} onPointerUp={(e) => onPointerUp(i, e)}
           onPointerCancel={onPointerCancel} onKeyDown={(e) => onKeyDown(i, e)}>
           <Tile name={name} plain={cfg.style === 'plain'} read={name === 'Inbox' && cfg.mailRead} />
           <span hidden={!cfg.labels}>{name}</span>

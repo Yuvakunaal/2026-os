@@ -18,4 +18,5 @@ export const APPS: App[] = [
   { name: 'Camera', title: 'Camera: last photo of 2026', w: 46, h: 33, line: 'Take the last photo of 2026 and keep it.', chips: ['Frames', 'Filters', 'Captions'], View: lazy(() => import('./camera/Camera')) },
   { name: 'Backup', w: 30, h: 28, line: 'One disk left. What would you save?', chips: ['One memory', 'One floppy'], View: lazy(() => import('./backup/Backup')) },
   { name: 'Hobbies', w: 46, h: 33, line: 'What I do when the laptop is not asking for anything.', chips: ['Cricket', 'Chess', 'Phonk'], View: lazy(() => import('./hobbies/Hobbies')) },
+  { name: 'Notepad', w: 56, h: 38, line: 'Write something down and keep it as a PDF.', chips: ['Ruled', 'Fonts', 'PDF'], View: lazy(() => import('./notepad/Notepad')) },
 ];

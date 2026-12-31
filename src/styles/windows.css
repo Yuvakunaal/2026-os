@@ -68,3 +68,11 @@
 }
 /* read by screen readers only */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the list of keyboard shortcuts */
+#keys{left:50%;top:calc(50% - 25px);translate:-50% -50%;z-index:8;width:min(560px,calc(100% - 16px));max-height:calc(100% - 66px);display:flex;flex-direction:column}
+#keys .lists{display:flex;gap:18px;padding:10px 14px;overflow:auto;min-height:0}
+#keys dl{flex:1;margin:0}#keys dt{color:var(--acc);margin-bottom:4px}
+:root[data-theme=light] #keys dt{color:#24706a}
+#keys dd{display:flex;align-items:center;gap:10px;margin:0;padding:3px 0}
+#keys kbd{font:inherit;min-width:2.4em;text-align:center;background:var(--bg2);border:2px solid var(--ln);border-radius:6px;padding:0 5px 2px;box-shadow:0 2px 0 #0005}
+#keys p{margin:0;padding:8px 14px 10px;color:var(--mute);border-top:3px solid var(--ln);font-size:.85em;line-height:1.35}

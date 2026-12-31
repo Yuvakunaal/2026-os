@@ -114,7 +114,7 @@ In the preview an app opens a window that says what it will hold; the app itself
 <p class="cap">Start-up screen</p>
 
 ### Customize (BUILT)
-Press **2026 OS**, or the **C** key on a keyboard. Right-click keeps the browser’s own menu. Everything is saved only in the visitor's browser.
+Press **2026 OS**, or the **C** key on a keyboard. Right-click does nothing. Single keys open apps and work the windows; **?** lists them. Everything is saved only in the visitor's browser.
 
 | Tab | Choices |
 |---|---|

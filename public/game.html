@@ -785,6 +785,9 @@ if(card){
   const pb=$('pause'),bars=pb.innerHTML;let was=false;
   (function face(){requestAnimationFrame(face);if(paused===was)return;was=paused;
     pb.innerHTML=was?'<svg viewBox="0 0 8 8"><path d="M1 1h2v1h2v1h2v2H5v1H3v1H1z"/></svg>':bars;pb.setAttribute('aria-label',was?'Resume':'Pause')})();
+  /* no right-click menu here either, and only the main button plays */
+  addEventListener('contextmenu',e=>e.preventDefault(),true);
+  for(const id of ['l','r','j'])$(id).addEventListener('pointerdown',e=>{if(e.button)e.stopImmediatePropagation()},true);
   const also=document.createElement('button');also.textContent='Levels';also.addEventListener('click',()=>{play('click');choose()});
   part('.btns').appendChild(also);
   const css=document.createElement('style');
