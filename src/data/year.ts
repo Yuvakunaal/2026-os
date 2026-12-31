@@ -24,6 +24,7 @@ export interface Year {
   owner: { name: string; role: string; links: Link[]; about: string[]; shell: string };
   projects: Project[];
   skills: Skill[];
+  certificates: string[];
   mail: Mail[];
   tasks: Task[];
   bin: BinItem[];
@@ -55,7 +56,7 @@ export const YEAR: Year = {
     {
       name: 'QueryVerdict', short: 'QueryVerdict', summary: 'A SQL workspace in the browser that measures what your query did to your rows',
       stack: ['TypeScript', 'React', 'DuckDB-WASM', 'Python', 'Playwright'],
-      numbers: [{ value: '969', label: 'Unit tests' }, { value: '1,068', label: 'Browser runs' }, { value: '11', label: 'Debug tasks' }],
+      numbers: [{ value: '969', label: 'Unit tests' }, { value: '1,068', label: 'Browser runs' }, { value: '11', label: 'Debug tasks' }, { value: '59K+', label: 'TypeScript lines' }],
       broke: 'A total measured before HAVING or LIMIT was shown as the query’s own.',
       fixed: 'Query checks no longer present it that way.',
       links: [github('queryverdict')],
@@ -63,7 +64,7 @@ export const YEAR: Year = {
     {
       name: 'Local AI Interviewer', short: 'Interviewer', summary: 'Private mock interviews, graded by an AI on your own computer',
       stack: ['Python', 'FastAPI', 'React', 'Ollama', 'Whisper'],
-      numbers: [{ value: '780+', label: 'Tests' }, { value: '70/70', label: 'Answer pairs ranked right' }],
+      numbers: [{ value: '780+', label: 'Tests' }, { value: '70/70', label: 'Answer pairs ranked right' }, { value: '56', label: 'Labelled answers' }],
       broke: 'On Windows, start could report that the backend never answered while the app was running.',
       fixed: 'The health check now waits 10 seconds instead of 2.',
       links: [github('local-ai-interviewer')],
@@ -108,15 +109,34 @@ export const YEAR: Year = {
       name: 'Fulfillment Data Platform', short: 'Fulfillment', summary: 'A Medallion data platform on Snowflake, our training capstone',
       stack: ['Snowflake', 'Snowpipe', 'AWS S3', 'IDMC'],
       numbers: [{ value: '4', label: 'Dimensions' }, { value: '4', label: 'Facts' }],
-      note: 'Team of 5. I built the Silver layer for order events and designed the Gold layer.',
+      note: 'Team of 5. I built the Silver layer for order events and designed the Gold layer. Also SQL marts, Snowpark risk scoring, RBAC, masking and secure views.',
       links: [{ label: 'Open Drive folder', url: 'https://drive.google.com/drive/folders/1aL2Fh-1C8T06_TcVIcIrVrys4ZAkOHjd' }],
+    },
+    {
+      name: 'Query Forge AI', short: 'Query Forge', summary: 'Plain language into SQL, checked against your schema',
+      stack: ['Python', 'FastAPI', 'MySQL', 'Ollama', 'Mistral'],
+      numbers: [{ value: '200–600', label: 'ms roundtrips' }], note: 'Built in September 2025.',
+      links: [github('QueryForgeAI')],
     },
   ],
 
   skills: ['Snowflake', 'Advanced SQL', 'Window functions', 'CTEs', 'DuckDB', 'MySQL', 'SQLite', 'ETL/ELT',
     'Medallion architecture', 'Snowpipe', 'Dynamic Tables', 'Snowpark', 'RBAC', 'Streamlit', 'Dimensional modeling', 'SCD Type 2', 'Streams and Tasks', 'IDMC', 'AWS S3',
     'Prompt engineering', 'RAG', 'Agentic AI', 'Ollama', 'Python', 'TypeScript', 'JavaScript', 'FastAPI', 'React',
-    'REST APIs', 'Pytest', 'Playwright', 'GitHub Actions', 'Docker'].map((name) => ({ name, done: true })),
+    'REST APIs', 'Pytest', 'Playwright', 'GitHub Actions', 'Docker',
+    'AI agent evaluation', 'Model comparison', 'AI rubric testing', 'LLM output evaluation', 'Coding task design', 'Test and grader development',
+    'Behavioral issue analysis', 'Data annotation', 'Quality assurance', 'Technical writing', 'LLMs', 'Claude Code', 'Codex', 'Cursor AI',
+    'Query optimization', 'Stored procedures', 'Distributed data processing', 'Data pipelines', 'Git',
+    'Critical thinking', 'Attention to detail', 'Guideline adherence', 'Written and spoken English'].map((name) => ({ name, done: true })),
+
+  certificates: [
+    'SnowPro Core Certified, Snowflake',
+    'Best Use of Google AI, DEV Summer Bug Smash 2026',
+    'Generative AI and Agentic AI workshop, IIT (4 days)',
+    'Salesforce Associate AI certification',
+    'HackerRank Python, 5 star',
+    'LeetCode, 200+ problems',
+  ],
 
   mail: [
     { from: 'CBIT', subject: 'You graduated', when: 'May', body: 'B.E. in AI and Data Science, CBIT. CGPA 9.16.', attach: 'january' },
@@ -139,7 +159,7 @@ export const YEAR: Year = {
       links: [{ label: 'Pull request', url: 'https://github.com/Agenta-AI/agenta/pull/5455' }],
     },
     { from: 'LTM', subject: 'Your joining letter', when: 'Jul', body: 'It arrived after May and June of waiting. Training starts in August.' },
-    { from: 'LTM', subject: 'Training starts', when: 'Aug', body: 'Graduate Apprentice training, August to November. Snowflake and IDMC.', attach: 'memory' },
+    { from: 'LTM', subject: 'Training starts', when: 'Aug', body: 'Graduate Apprentice training, August to November. Snowflake and IDMC. Advanced SQL, star-schema design and SCD Types 1, 2 and 3.', attach: 'memory' },
     { from: 'Snowflake', subject: 'SnowPro Core certified', when: '2026', body: 'SnowPro Core Certified.' },
     { from: 'LTM', subject: 'Welcome, Data Engineer', when: 'Dec', body: 'Data Engineer at LTM.' },
   ],

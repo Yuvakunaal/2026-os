@@ -49,6 +49,7 @@ export default function Skills() {
             </li>
           );
         })}
+        {YEAR.certificates.length > 0 && <li className="certs"><h3>Certificates and practice</h3>{YEAR.certificates.map((c) => <p key={c}>{c}</p>)}</li>}
       </ul>
       {comparable && (
         <div className="compare" aria-live="polite">
