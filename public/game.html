@@ -466,6 +466,194 @@ function loop(now){
 reset();requestAnimationFrame(loop);
 </script>
 <script>
+/* levels 2 and 3. Level 1 above is untouched: these wrap its functions and take over only when level > 1. */
+let level=1,T={};
+const LAST=3;
+const GAP={a:150,b:396},PLANKS=[0,1,2,3,4].map(i=>({x:154+i*36,y:G-18-i*22,w:30,h:8}));
+const JOB={fake:410,real:12,pit:{a:156,b:192},spikes:66,blocks:[{x:290,y:G-20,w:24,h:20,m:'AUG'},{x:230,y:G-32,w:24,h:32,m:'SEP'}]};
+const SAYS={2:{pit:['the bridge goes up, not across.','no matching rows.','ouch.']},
+  3:{pit:['october happened.','mind the gap.','ouch.'],spikes:['deadline.','ouch.','it looked easy.']}};
+const base={reset,step,draw,showCard};
+
+reset=function(){
+  base.reset();
+  if(level===2){L.door={x:432,m:-1};T={built:-1,planks:0,stood:0,fall:0,v:0}}
+  if(level===3)T={phase:0,t:0};
+};
+
+/* the same movement and forgiveness as level 1 */
+function move(dt,solids,hole){
+  P.land=Math.max(0,P.land-dt);P.takeoff=Math.max(0,P.takeoff-dt);P.turn=Math.max(0,P.turn-dt);
+  const dir=(input.r?1:0)-(input.l?1:0);
+  if(dir){
+    moved=true;
+    if(dir!==P.face){P.face=dir;if(P.ground&&Math.abs(P.vx)>50)P.turn=.1}
+    const rate=Math.sign(P.vx)===-dir?2100:(P.ground?1000:750);
+    P.vx=Math.max(-130,Math.min(130,P.vx+dir*rate*dt));
+  }else{
+    const rate=(P.ground?1400:500)*dt;
+    P.vx=Math.abs(P.vx)<=rate?0:P.vx-Math.sign(P.vx)*rate;
+  }
+  if(input.j&&!P.held){P.buffer=.12;moved=true}else P.buffer-=dt;
+  P.coyote=P.ground?.1:P.coyote-dt;
+  if(P.buffer>0&&P.coyote>0){P.vy=-340;P.ground=false;P.buffer=0;P.coyote=0;P.takeoff=.07;play('jump')}
+  if(!input.j&&P.held&&P.vy<-125)P.vy=-125;
+  P.held=input.j;
+  P.vy=Math.min(430,P.vy+(P.vy<0?900:1200)*dt);
+
+  P.x=Math.max(0,Math.min(W-P.w,P.x+P.vx*dt));
+  for(const s of solids)if(!s.thin&&over(s.x,s.y,s.w,s.h)){P.x=P.x+P.w/2<s.x+s.w/2?s.x-P.w:s.x+s.w;P.vx=0}
+  if(hole&&P.y+P.h>G+2&&P.x<hole.b&&P.x+P.w>hole.a)P.x=Math.max(hole.a,Math.min(hole.b-P.w,P.x));
+
+  const oldBottom=P.y+P.h,fall=P.vy,was=P.ground;let on=null;
+  P.y+=P.vy*dt;P.dist+=Math.abs(P.vx)*dt;P.ground=false;
+  for(const s of solids)if(P.vy>=0&&P.x<s.x+s.w&&P.x+P.w>s.x&&oldBottom<=s.y+.5&&P.y+P.h>=s.y){P.y=s.y-P.h;P.vy=0;P.ground=true;on=s}
+  const inGap=hole&&P.x>=hole.a&&P.x+P.w<=hole.b;
+  if(!inGap&&oldBottom<=G+.01&&P.y+P.h>=G){P.y=G-P.h;P.vy=0;P.ground=true}
+  if(P.ground&&!was&&fall>140){P.land=.11;puff(P.x+7,P.y+P.h-1,6,'#8d9bc0',14);play('land')}
+  if(!P.fell&&P.y+P.h>G+8){P.fell=true;play('pit')}
+  if(P.y>H+20)die('pit');
+  return on;
+}
+
+step=function(dt){
+  if(level===1)return base.step(dt);
+  time+=dt;
+  for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=420*dt;b.life-=dt}
+  bits=bits.filter(b=>b.life>0);
+  if(shake>0)shake-=dt;
+  clock+=dt;
+  if(state==='dead'){if(clock>.8){reset();play('respawn')}return}
+  if(state==='enter'){
+    const to=L.door.x+DOOR.w/2-P.w/2;
+    if(clock>.2)P.x+=Math.sign(to-P.x)*Math.min(Math.abs(to-P.x),40*dt);
+    if(clock>1&&clock-dt<=1)play('close');
+    if(clock>1.35)win();return;
+  }
+  if(state==='win')return;
+  if(level===2)joinStep(dt);else jobStep(dt);
+};
+
+/* level 2: the join builds the wrong way, and its top row is NULL */
+function joinStep(dt){
+  const solids=PLANKS.slice(0,T.planks).map((p,i)=>({x:p.x,y:p.y+(i===4?T.fall:0),w:p.w,h:p.h,thin:true,i})).filter(p=>!(p.i===4&&T.stood>.3));
+  const on=move(dt,solids,GAP);
+  if(T.built<0&&P.x+P.w>100){T.built=0;play('crumble')}
+  if(T.built>=0){
+    T.built+=dt;
+    const n=Math.min(5,Math.floor(T.built/.14));
+    if(n>T.planks){const p=PLANKS[n-1];T.planks=n;puff(p.x+15,p.y+6,6,'#ffd166',26);play('click')}
+  }
+  if(on&&on.i===4&&!T.stood){T.stood=1e-6;play('spikeup')}
+  if(T.stood){T.stood+=dt;if(T.stood>.3){T.v+=900*dt;T.fall+=T.v*dt}}
+  const D=L.door;
+  if(state==='play'&&P.ground&&Math.abs(P.x+P.w/2-(D.x+DOOR.w/2))<9){state='enter';clock=0;P.vx=0;P.face=1;play('unlock')}
+}
+
+/* level 3: the flag is a fake, and the real one waits behind four months of training */
+function jobStep(dt){
+  const up=T.phase?Math.min(1,(T.t+=dt)/.45):0;
+  const solids=up?JOB.blocks.map(b=>({x:b.x,y:G-b.h*up,w:b.w,h:b.h*up})):[];
+  move(dt,solids,up===1?JOB.pit:null);
+  if(state!=='play')return;
+  if(!T.phase){
+    if(P.x+P.w>JOB.fake-18){T.phase=1;T.t=0;shake=.16;play('slide');play('crumble',.1)}
+    return;
+  }
+  if(up===1){
+    for(let i=0;i<3;i++)if(over(JOB.spikes+i*8+2,G-10,4,10)){die('spikes');return}
+    if(P.ground&&P.x<JOB.real+16)win();
+  }
+}
+
+/* ---------- drawing ---------- */
+function flag(x,lean){
+  const h=58,tip=Math.round(lean*h),y=G-h+Math.round(lean*lean*(h-6));
+  for(let r=0;r<h-Math.round(lean*lean*(h-6));r++)box(x+Math.round(tip*(1-r/h)),y+r,3,1,'#fbf3e4');
+  const fx=x+tip+3,fy=y+1;
+  box(fx-1,fy-1,26,18,'#070a16');box(fx,fy,24,16,lean?'#c9b486':'#ff6b6b');
+  if(!lean&&!calm&&Math.sin(time*5)>0)box(fx+18,fy+14,6,2,'#c94a52');
+}
+function crate(x,y,w,h){box(x-1,y-1,w+2,h+1,'#070a16');box(x,y,w,h,'#e0a84e');box(x,y,w,2,'#ffd68a');box(x,y+h-3,w,3,'#a4722a');for(let i=6;i<h-4;i+=8)box(x+2,y+i,w-4,1,'#a4722a')}
+function plank(p,dy){box(p.x-1,p.y+dy-1,p.w+2,p.h+2,'#070a16');box(p.x,p.y+dy,p.w,p.h,'#e0a84e');box(p.x,p.y+dy,p.w,2,'#ffd68a')}
+function say(str,y){const w=str.length*6+9,x=Math.round(W/2-w/2);box(x-2,y-2,w+4,17,'#070a16');box(x,y,w,13,'#fbf3e4');g.fillStyle='#1f2747';glyphs(g,str.toUpperCase(),x+5,y+3,1)}
+function hole(a,b){box(a,G,b-a,H-G,'#0d1330');box(a,G+14,b-a,H-G,'#090d22');box(a,G+28,b-a,H-G,'#04060f')}
+
+draw=function(){
+  if(level===1)return base.draw();
+  const k=cv.width/W;g.setTransform(k,0,0,k,0,0);g.imageSmoothingEnabled=false;scenery();
+  const small=cv.clientWidth&&cv.clientWidth<620,s=small?2:1;
+  if(shake>0&&!calm)g.translate(Math.round(Math.sin(time*90)*2),Math.round(Math.cos(time*70)));
+  if(level===2){
+    hole(GAP.a,GAP.b);slab(0,GAP.a);slab(GAP.b,W-GAP.b);
+    PLANKS.slice(0,T.planks).forEach((p,i)=>{if(i<4)plank(p,0);else if(p.y+T.fall<H){plank(p,T.fall);if(T.stood){g.fillStyle='#1b1426';glyphs(g,'NULL',p.x+4,Math.round(p.y+T.fall)+1,1)}}});
+    text('JOIN',GAP.a+28,72,'#ffd166',s);
+    const leaf=door();
+    if(state==='enter'){const gone=Math.max(0,Math.min(1,(clock-.6)/.35));leaf();if(gone<1)drawHero(1-gone);if(clock>1)leaf()}
+    else{leaf();if(state!=='win')drawHero(1)}
+  }else{
+    const up=T.phase?Math.min(1,T.t/.45):0,h=Math.round((JOB.pit.b-JOB.pit.a)/2*up),c=(JOB.pit.a+JOB.pit.b)/2;
+    if(h){slab(0,c-h);hole(c-h,c+h);slab(c+h,W-c-h)}else slab(0,W);
+    if(up){
+      for(const b of JOB.blocks){const bh=Math.round(b.h*up);crate(b.x,G-bh,b.w,bh);if(up===1)text(b.m,b.x+b.w/2,G-b.h-11,'#ffd166',1)}
+      const sh=Math.round(14*up);box(JOB.spikes-2,G-2,28,4,'#070a16');box(JOB.spikes-1,G-1,26,2,'#5c6490');
+      for(let i=0;i<3;i++){const cx=JOB.spikes+i*8+4;for(let r=0;r<sh;r++){const half=Math.max(1,Math.round(4*(1-r/sh))),y=G-2-r;box(cx-half-1,y,half*2+2,1,'#070a16');box(cx-half,y,half,1,'#eef2ff');box(cx,y,half,1,'#8b93b8')}}
+      if(up===1){text('OCT',c,G-22,'#ffd166',1);text('NOV',JOB.spikes+12,G-27,'#ffd166',1)}
+      flag(JOB.real,0);text('DEC',JOB.real+14,G-70,'#7ff0cc',1);
+    }
+    flag(JOB.fake,T.phase?Math.min(1,T.t/.4):0);
+    if(state!=='win')drawHero(1);
+  }
+  for(const b of bits)box(b.x,b.y,b.s,b.s,b.c);
+  g.setTransform(k,0,0,k,0,0);
+  box(6,6,s*47+8,s*7+7,'#070a16');text('LEVEL '+level,10,10,'#7ff0cc',s,'l');
+  const falls='FALLS: '+deaths,fw=(falls.length*6-1)*s;box(W-fw-14,6,fw+8,s*7+7,'#070a16');text(falls,W-10,10,'#ffffff',s,'r');
+  if(state!=='win'){text(level===2?'LEARN SQL':'GET THE JOB',W/2,small?26:20,'#eef2ff',small?3:2);
+    if(!moved)text(level===2?'join the two sides.':'reach the flag.',W/2,small?52:40,'#9fb0dd',s)}
+  if(state==='play'&&level===2&&T.built>.9&&T.built<4)say('the bridge goes up, not across.',214);
+  if(state==='play'&&level===2&&T.stood)say('null joins nothing.',214);
+  if(state==='play'&&level===3&&T.phase&&T.t<4)say(T.t<1.6?'the flag is fake.':'training first.',214);
+  if(state==='dead'){const list=SAYS[level][cause]||SAYS[level].pit,m=list[(deaths-1)%list.length];text(m,W/2,84,'#ff9c9c',m.length>19&&small?2:small?3:2)}
+  if(state==='win'){box(0,0,W,H,'rgba(5,8,20,.28)');drawHappy()}
+  if(paused&&panel.hidden){box(0,0,W,H,'rgba(5,8,20,.6)');text('PAUSED',W/2,100,'#eef2ff',3);text('press p or pause to resume',W/2,132,'#9fb0dd',s)}
+};
+
+/* ---------- after each level: one short true story, on the graduation card ---------- */
+const STORY={
+  2:['Joined!','Not the direction you expected.','QueryVerdict: a SQL workspace in the browser.','SnowPro Core Certified, 2026'],
+  3:['You got the job!','Training came first.','Data Engineer, LTM','Training Aug to Nov, joined Dec 2026']};
+function drawHappy(){
+  const c=$('grad').getContext('2d'),beat=calm?1:clock%1.6,up=!calm&&beat<.45,hop=up?(beat<.12||beat>.33?1:3):0;
+  c.clearRect(0,0,20,30);c.fillStyle='#e6dcc6';c.fillRect(5,29,10,1);
+  c.drawImage(sprite(up?'up':'down','stand','happy'),2,5-hop);
+}
+const card=(typeof document.querySelector==='function')?document.querySelector('#win .card'):null;
+const part=sel=>card.querySelector(sel);
+const first=card&&['h1','.sub','.degree','.date'].map(sel=>part(sel).textContent);
+let next=null;
+function dressCard(){
+  if(!card)return;
+  const words=level===1?first:STORY[level];
+  ['h1','.sub','.degree','.date'].forEach((sel,i)=>{part(sel).textContent=words[i]});
+  part('dl div').style.display=level===1?'':'none'; // the CGPA belongs to the degree only
+  winBox.setAttribute('aria-label',words[0]);
+  next.textContent=level<LAST?'Next level':'Play from level 1';
+}
+showCard=function(){
+  dressCard();base.showCard();
+  if(next&&next.focus)setTimeout(()=>{if(state==='win')next.focus({preventScroll:true})},500);
+  if(level>1)drawHappy();
+};
+if(card){
+  next=document.createElement('button');next.id='next';
+  next.addEventListener('click',()=>{wake();play('click');next.blur();level=level<LAST?level+1:1;again()});
+  part('.btns').prepend(next);
+  const css=document.createElement('style');
+  css.textContent='#win .btns{flex-wrap:wrap}#win button#next{flex-basis:100%;background:#24706a;border-color:#24706a;color:#fbf3e4}#win button#replay{background:transparent;border-color:#cfc3a8;color:#1f2747}@media (orientation:landscape) and (max-height:520px){#win button#next{flex-basis:auto}#win .card{padding-top:10px;padding-bottom:10px}#win .btns{gap:6px;margin-top:8px}#win button{padding:0 12px}}@media (pointer:fine) and (max-height:520px){#win button{min-height:32px;font-size:13px}#win dl{margin-top:6px;padding-top:6px}}@media (orientation:portrait) and (max-height:620px){#win canvas{width:64px;height:96px;margin-bottom:4px}}';
+  document.head.appendChild(css);
+}
+</script>
+<script>
 /* 2026 OS: only when the game runs inside the desktop. The level above is unchanged. */
 if(window.parent!==window){
   const tell=action=>parent.postMessage({type:'os2026',action},location.origin);
@@ -479,6 +667,10 @@ if(window.parent!==window){
   back.addEventListener('click',()=>tell('desktop'));
   more.parentNode.appendChild(back);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.hidden)tell('desktop')});
+  // tell the desktop which level is on, and follow its sound switch
+  const levelNow=()=>parent.postMessage({type:'os2026',action:'level',n:level},location.origin);
+  const armed=reset;reset=function(){armed();levelNow()};levelNow();
+  addEventListener('storage',e=>{if(e.key!=='ile-audio')return;try{const a=JSON.parse(e.newValue);muted=!!a.m;if(muted)silence();soundIcon()}catch(_){}});
 }
 </script>
 </body>
