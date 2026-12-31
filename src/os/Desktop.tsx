@@ -205,7 +205,11 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
 
   return (
     <OSContext.Provider value={os}>
-      <div id="desk" ref={desk} onContextMenu={(e) => { e.preventDefault(); openCustom(true) }}>
+      <div id="desk" ref={desk} onContextMenu={(e) => {
+        // a mouse keeps the browser's own menu (Inspect); only a long press opens Customize
+        const by = (e.nativeEvent as globalThis.PointerEvent).pointerType;
+        if (by === 'touch' || by === 'pen') { e.preventDefault(); openCustom(true) }
+      }}>
         <canvas id="c" ref={canvas} role="img" aria-label="Pixel desktop showing the current part of my day"
           onPointerDown={() => { setMenu(false); hold.current = setTimeout(() => openCustom(true), 600) }}
           onPointerUp={release} onPointerLeave={release} onPointerCancel={release} />

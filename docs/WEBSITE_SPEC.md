@@ -114,7 +114,7 @@ In the preview an app opens a window that says what it will hold; the app itself
 <p class="cap">Start-up screen</p>
 
 ### Customize (BUILT)
-Press **2026 OS**, right-click the desktop or long-press it. Everything is saved only in the visitor's browser.
+Press **2026 OS**, or long-press the desktop on a touch screen. Right-click keeps the browser’s own menu. Everything is saved only in the visitor's browser.
 
 | Tab | Choices |
 |---|---|
