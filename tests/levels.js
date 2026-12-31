@@ -11,6 +11,7 @@ global.SAME=game[0]===ref[0];
 // a function declared again in a later script silently replaces level 1's, so its art or logic would vanish
 const names=(c)=>[...c.matchAll(/^(?:async )?function\s+([A-Za-z0-9_$]+)/gm)].map(m=>m[1]);
 const seenNames=new Set();global.CLASH=game.flatMap(b=>{const n=names(b),dup=n.filter(x=>seenNames.has(x));n.forEach(x=>seenNames.add(x));return dup});
+// eslint-disable-next-line no-eval -- the tests run the game's own script outside a browser
 eval(game[0].replace("'use strict';","")+game[1]+`
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
 ok(SAME,'level 1 script is byte for byte the approved one');

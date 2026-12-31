@@ -71,7 +71,7 @@ phone(t){room('#222a52','#3a2f4a','#4d4068');win(46,46,26,20,()=>nightview(46,46
 function office(t:number,late:boolean){const u=late?-t:t;for(let i=0;i<18;i++){const a=((i*34-u*12)%612+612)%612-200,h=22+(i*13)%22;B(a,88-h,24,h,late?['#c2766a','#9a6a8c'][i%2]:['#6f8fbf','#8aa9c9'][i%2]);for(let q=0;q<3;q++)for(let r=0;r*7<h-8;r++)R(a+3+q*7,92-h+r*7,4,4,(q+r+i)%4?'#fbf3e4':'#ffd166')}
  for(let i=0;i<4;i++){const a=((i*62-u*24)%248+248)%248-20;R(a+5,74,2,14,'#6e3823');blob(a+6,73,6,'#35806f')}
  R(-200,88,600,3,'#c3c9e6');R(-200,91,600,9,'#4a5270');for(let i=0;i<9;i++)R(((i*26-u*40)%234+234)%234-20,95,11,1,'#fbf3e4');
- const s=Math.floor(t*7)%4;const walk=()=>kid(88,66-(s%2),{legs:(['a','b','c','b'] as const)[s],body:s<2?'swing':'down',bag:true});late?mirror(96,walk):walk();
+ const s=Math.floor(t*7)%4;const walk=()=>kid(88,66-(s%2),{legs:(['a','b','c','b'] as const)[s],body:s<2?'swing':'down',bag:true});if(late)mirror(96,walk);else walk();
  say(late?'HOME TIME':'TO OFFICE',96,52)}
 SC.commute=t=>office(t,false);SC.home=t=>office(t,true);
 // office desk: morning light, then a warmer afternoon

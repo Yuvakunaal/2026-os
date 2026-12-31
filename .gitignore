@@ -1,6 +1,5 @@
 .DS_Store
 node_modules/
-.claude/settings.local.json
 dist/
 *.log
 .vite/
@@ -13,3 +12,33 @@ compare/
 /docs/img/
 /docs/screenshots/
 /START_HERE.md
+
+# local only
+/CLAUDE.md
+/.claude/
+
+# sounds the app does not load (the game file carries its own)
+/audio/bonk1.mp3
+/audio/bonk2.mp3
+/audio/bonk3.mp3
+/audio/impact1.mp3
+/audio/jump1.mp3
+/audio/jump2.mp3
+/audio/jump3.mp3
+/audio/jump4.mp3
+/audio/land1.mp3
+/audio/land2.mp3
+/audio/land3.mp3
+/audio/oops1.mp3
+/audio/oops2.mp3
+/audio/oops3.mp3
+/audio/pit1.mp3
+/audio/pit2.mp3
+/audio/pit3.mp3
+/audio/slide1.mp3
+/audio/spikefail1.mp3
+/audio/spikefail2.mp3
+/audio/spikefail3.mp3
+/audio/spikeup1.mp3
+/audio/victory1.mp3
+/audio/whoosh1.mp3

@@ -32,6 +32,6 @@ export function sleeper(t:number,a:number){ // compact, plump bed
  B(a+52,73,4,15,'#8a5636');blob(a+54,72,2,'#b8703f')}
 export const REELS:((a:number,b:number,t:number)=>void)[]=[(a,b,t)=>{R(a,b,20,32,'#5b4a8a');const j=Math.floor(t*6)%2;kid(a+2,b+5-j,{body:j?'up':'down',legs:j?'a':'stand'});R(a+3,b+29,14,1,'#ffd166')},
  (a,b,t)=>{R(a,b,20,32,'#fbe7c4');blob(a+10,b+19,6,'#e0a84e');R(a+4,b+9,4,5,'#e0a84e');R(a+12,b+9,4,5,'#e0a84e');const k=t%2<.3;R(a+7,b+17,2,k?1:2,O);R(a+12,b+17,2,k?1:2,O);R(a+9,b+21,2,1,'#8a3f45')},
- (a,b,t)=>{R(a,b,20,32,'#8fd3e8');for(let i=0;i<14;i++){R(a+10-i*.7,b+12+i,1+i*1.4,1,'#4f5b8c')}R(a+8,b+12,5,3,'#fff');R(a,b+26,20,6,'#35806f');disc(a+4,b+6,2,'#ffd166')},
+ (a,b)=>{R(a,b,20,32,'#8fd3e8');for(let i=0;i<14;i++){R(a+10-i*.7,b+12+i,1+i*1.4,1,'#4f5b8c')}R(a+8,b+12,5,3,'#fff');R(a,b+26,20,6,'#35806f');disc(a+4,b+6,2,'#ffd166')},
  (a,b,t)=>{R(a,b,20,32,'#2a2250');disc(a+10,b+18,8,'#e0862e');disc(a+10,b+18,6,'#ffd166');for(let i=0;i<5;i++)R(a+6+(i*5)%9,b+15+(i*3)%7,2,2,'#cf4d63');steam(a+7,b+8,t)}];
 export function sleeperBed(){const a=110;B(a,66,4,22,'#8a5636');B(a+4,79,44,6,'#f4efdf');B(a+4,85,44,2,'#8a5636');blob(a+10,76,3,'#fff');B(a+18,77,30,7,'#2bb3a3');B(a+48,73,4,15,'#8a5636')}

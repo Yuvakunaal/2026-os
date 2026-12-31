@@ -5,6 +5,7 @@ const el=()=>({getContext:()=>new Proxy({},{get:()=>()=>{},set:()=>true}),addEve
 const els={};
 global.document={getElementById:i=>els[i]||(els[i]=el()),createElement:el,addEventListener(){}};
 global.addEventListener=()=>{};global.requestAnimationFrame=()=>{};global.window={};
+// eslint-disable-next-line no-eval -- the tests run the game's own script outside a browser
 eval(src+`
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
 const snap=()=>JSON.stringify([P,L,state,clock,deaths]),load=s=>{[P,L,state,clock,deaths]=JSON.parse(s);bits=[]};

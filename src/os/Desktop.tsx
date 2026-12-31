@@ -163,6 +163,12 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
     return () => { watch.disconnect(); cancelAnimationFrame(frame) };
   }, [front, overview]);
 
+  /** Bring up the running window before or after the one on screen. */
+  const step = (by: number) => {
+    if (!wins.length) return;
+    const at = wins.findIndex((w) => w.name === front);
+    openName(wins[at < 0 ? 0 : (at + by + wins.length) % wins.length]!.name);
+  };
   /* Keyboard shortcuts. A ref holds the handler so it always sees the current windows. */
   const onKey = useRef<(e: KeyboardEvent) => void>(() => {});
   useEffect(() => {
@@ -201,12 +207,6 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
       run[k]();
     };
   });
-  /** Bring up the running window before or after the one on screen. */
-  const step = (by: number) => {
-    if (!wins.length) return;
-    const at = wins.findIndex((w) => w.name === front);
-    openName(wins[at < 0 ? 0 : (at + by + wins.length) % wins.length]!.name);
-  };
   useEffect(() => {
     const key = (e: KeyboardEvent) => onKey.current(e);
     const down = (e: globalThis.PointerEvent) => {
