@@ -19,6 +19,7 @@ import { ThemeSwitch } from './ThemeSwitch';
 import { TimeMenu } from './TimeMenu';
 import { About } from './about/About';
 import { Window } from './Window';
+import { isPhone } from './phone';
 import type { ConfigStore } from './useConfig';
 
 interface Props extends ConfigStore { blocked: boolean; onShowList(): void; onShutdown(): void }
@@ -56,6 +57,7 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
   const shots = useRef(new Map<AppName, Shot>());
   const tray = useRef<HTMLButtonElement>(null);
   const flyIn = useRef(false);
+  const wentFull = useRef(false);
   const serial = useRef(0);
   const winClose = useRef<HTMLButtonElement>(null);
   const icons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -90,6 +92,10 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
     setMenu(false);
     setOverview(false);
     play('open');
+    // a phone plays full screen; browsers allow asking only while the tap is being handled
+    if (name === 'Game' && isPhone() && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().then(() => { wentFull.current = true }, () => {});
+    }
     if (front !== name || overview) {
       if (front !== name) capture();
       flyIn.current = running;
@@ -103,6 +109,13 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
       setOpened(next);
     }
   };
+  // leaving the game gives the browser its bars back
+  useEffect(() => {
+    if (!wentFull.current || (front === 'Game' && !overview)) return;
+    wentFull.current = false;
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+  }, [front, overview]);
+
   const openApp = (i: number) => openName(APPS[i]!.name);
 
   const closeApp = useCallback((name: AppName) => {

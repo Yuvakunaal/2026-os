@@ -837,6 +837,16 @@ if(window.parent!==window){
   back.addEventListener('click',()=>tell('desktop'));
   more.parentNode.appendChild(back);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.hidden)tell('desktop')});
+  // a phone held sideways has no title bar round the game, so the way out sits with the other buttons
+  const exit=document.createElement('button');exit.id='exit';exit.setAttribute('aria-label','Close the game');
+  exit.innerHTML='<svg viewBox="0 0 8 8"><path d="M0 0h2v1h1v1h2V1h1V0h2v2H7v1H6v2h1v1h1v2H6V7H5V6H3v1H2v1H0V6h1V5h1V3H1V2H0z"/></svg>';
+  exit.addEventListener('click',()=>tell('desktop'));
+  $('full').parentNode.appendChild(exit);
+  const phoneCss=document.createElement('style');
+  phoneCss.textContent='#exit{display:none}@media (pointer:coarse) and (orientation:landscape) and (max-height:500px){#exit{display:inline-block}:root.inside-full #full{display:none}}';
+  document.head.appendChild(phoneCss);
+  const fullNow=()=>document.documentElement.classList.toggle('inside-full',!!parent.document.fullscreenElement);
+  parent.document.addEventListener('fullscreenchange',fullNow);addEventListener('pagehide',()=>parent.document.removeEventListener('fullscreenchange',fullNow));fullNow();
   // the desktop pauses the game while its window is minimized
   let slept=false;
   addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||!e.data||e.data.type!=='os2026')return;
