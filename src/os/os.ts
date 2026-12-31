@@ -9,6 +9,7 @@ export interface OS extends Pick<ConfigStore, 'cfg' | 'update'> {
   /** minutes after midnight, or null for the live clock */
   setTime(minutes: number | null): void;
   showList(): void;
+  shutdown(): void;
 }
 export const OSContext = createContext<OS | null>(null);
 export const useOS = () => useContext(OSContext)!;

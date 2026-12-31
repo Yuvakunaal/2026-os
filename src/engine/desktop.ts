@@ -26,12 +26,12 @@ export function applyConfig(c: Config) {
 }
 export const accent = (c: Config) => ACC[c.accent] ?? ACC.mint!;
 
-/** The character preview in Customize (28 x 36). */
-export function drawPreview(ctx: CanvasRenderingContext2D) {
+/** The character on its own (28 x 36): the Customize preview and the 2027 screen. */
+export function drawPreview(ctx: CanvasRenderingContext2D, pose: { bag?: boolean; closed?: boolean } = {}) {
   const keep = x;
   setCtx(ctx);
   ctx.clearRect(0, 0, 28, 36);
-  kid(7, 9, {});
+  kid(7, 9, pose);
   setCtx(keep);
 }
 

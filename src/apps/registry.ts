@@ -16,5 +16,5 @@ export const APPS: App[] = [
   { name: 'Tasks', line: 'What is running in my head right now.', chips: ['Curiosity', 'Overthinking', 'Juice break'] },
   { name: 'Bin', line: 'Not coming with me to 2027.', chips: ['Drag', 'Drop', 'Empty'] },
   { name: 'Camera', line: 'Take the last photo of 2026 and keep it.', chips: ['Frames', 'Filters', 'Captions'] },
-  { name: 'Backup', line: 'One disk left. What would you save?', chips: ['One memory', 'One floppy'] },
+  { name: 'Backup', w: 30, h: 28, line: 'One disk left. What would you save?', chips: ['One memory', 'One floppy'], View: lazy(() => import('./backup/Backup')) },
 ];

@@ -1,0 +1,25 @@
+#shutdown{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3em;padding:2em 1em;text-align:center;background:#080a18;animation:dark 1.4s steps(12) backwards}
+#shutdown>*{animation:appear .2s 1.4s steps(1) backwards}
+#shutdown .safe{margin:0;color:#ffd166;font-size:2em;line-height:1.5;text-wrap:balance}
+#shutdown .cursor{width:1em;height:1.8em;background:#eef2ff;animation:appear .2s 1.4s steps(1) backwards,blink .9s 1.9s steps(1) 2}
+#shutdown .local{position:absolute;left:1em;right:1em;bottom:3em;margin:0;color:#9aa4cf}
+@keyframes dark{from{background:#080a1800}}
+@keyframes appear{from{opacity:0}}
+@keyframes blink{50%{opacity:0}}
+#next{position:fixed;inset:0;z-index:9;color:#1f2747}
+#next .sky{position:absolute;top:0;left:0;image-rendering:pixelated}
+#next .scroll{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:max(6vh,1em) 1em max(12vh - 6px,20px);text-align:center}
+#next h1{margin:0;font-weight:normal;font-size:6em;line-height:1.1;outline:none}
+#next p{margin:.4em 0 0;color:#2c5560}
+#next ul{display:flex;justify-content:center;gap:clamp(1em,6vw,8em);margin:3em 0 1em;padding:0;list-style:none}
+#next li{display:flex;flex-direction:column;align-items:center;gap:.7em;width:8em;line-height:1.35;overflow-wrap:break-word}
+#next li b{font-weight:normal}
+#next .slot{display:grid;place-items:center;width:2.4em;height:2.4em;border:3px dashed #5a678a;border-radius:8px;font-size:2em;color:#5a678a}
+#next .btn{background:#fbf3e4;min-height:40px}
+#next .me{flex:none;width:112px;height:144px;margin-top:auto;image-rendering:pixelated}
+#next .restart{position:absolute;right:1em;bottom:max(8px,env(safe-area-inset-bottom))}
+@media(min-width:1200px) and (min-height:700px){#next{font-size:1.5em}#next h1{font-size:5em}}
+@media(max-height:700px){#next h1{font-size:4em}#next .scroll{padding-top:1em}#next ul{margin:1.6em 0 .6em}#next .me{width:84px;height:108px}}
+@media(max-width:640px){#next h1{font-size:4em}#next ul{margin-top:2em}#next li{width:6.2em}}
+@media(max-height:520px){#next h1{font-size:3em}#next .scroll{padding-top:.6em}#next ul{margin:1em 0 .4em}#next li{gap:.4em}#next .slot{width:2em;height:2em}#next .me{width:56px;height:72px}}
+@media(max-height:440px){#next h1{font-size:3em}#next .scroll{padding-top:.6em}#next ul{margin:1em 0 .5em}#next .me{width:56px;height:72px}}

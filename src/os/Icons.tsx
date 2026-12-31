@@ -5,10 +5,10 @@ import { home } from '../engine/layout';
 import { Tile } from './Pix';
 import type { ConfigStore } from './useConfig';
 
-interface Props extends ConfigStore { view: View | null; desk: RefObject<HTMLDivElement | null>; buttons: RefObject<(HTMLButtonElement | null)[]>; onOpen(i: number): void }
+interface Props extends ConfigStore { view: View | null; desk: RefObject<HTMLDivElement | null>; buttons: RefObject<(HTMLButtonElement | null)[]>; onOpen(i: number): void; pulse?: string }
 interface Drag { x: number; y: number; dx: number; dy: number; d: DOMRect; moved: boolean }
 
-export function Icons({ view, desk, buttons, onOpen, cfg, cfgRef, update, save }: Props) {
+export function Icons({ view, desk, buttons, onOpen, pulse, cfg, cfgRef, update, save }: Props) {
   const drag = useRef<Drag | null>(null);
 
   const place = useCallback(() => {
@@ -67,7 +67,8 @@ export function Icons({ view, desk, buttons, onOpen, cfg, cfgRef, update, save }
   return (
     <div id="icons">
       {APPS.map(({ name }, i) => (
-        <button key={name} ref={(el) => { buttons.current[i] = el }} className="ic" aria-label={name + '. Shift and arrow keys move it.'}
+        <button key={name} ref={(el) => { buttons.current[i] = el }} className={name === pulse ? 'ic pulse' : 'ic'}
+          aria-label={name + (name === pulse ? '. Ready: every app has been opened' : '') + '. Shift and arrow keys move it.'}
           onPointerDown={onPointerDown} onPointerMove={(e) => onPointerMove(i, e)} onPointerUp={(e) => onPointerUp(i, e)}
           onPointerCancel={onPointerCancel} onKeyDown={(e) => onKeyDown(i, e)}>
           <Tile name={name} plain={cfg.style === 'plain'} read={name === 'Inbox' && cfg.mailRead} />

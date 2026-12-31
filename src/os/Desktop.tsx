@@ -4,6 +4,7 @@ import { createDesktop, type Desktop as Engine, type View } from '../engine/desk
 import type { AppName } from '../engine/icons';
 import { DAY, slot as slotAt, type Slot } from '../engine/scenes/day';
 import { OSContext, type OS } from './os';
+import { visitGet, visitSet } from './visit';
 import { Customize } from './Customize';
 import { Icons } from './Icons';
 import { Tile } from './Pix';
@@ -13,9 +14,13 @@ import { TimeMenu } from './TimeMenu';
 import { Window } from './Window';
 import type { ConfigStore } from './useConfig';
 
-interface Props extends ConfigStore { blocked: boolean; onShowList(): void }
+interface Props extends ConfigStore { blocked: boolean; onShowList(): void; onShutdown(): void }
 
-export function Desktop({ blocked, onShowList, ...config }: Props) {
+/** Apps that count towards the shutdown meter: all but Backup itself. */
+const METERED = APPS.filter((a) => a.name !== 'Backup').map((a) => a.name);
+const seen = (): AppName[] => { try { return JSON.parse(visitGet('apps') ?? '[]') as AppName[] } catch { return [] } };
+
+export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
   const { cfg, cfgRef, update } = config;
   const [view, setView] = useState<View | null>(null);
   const [slot, setSlot] = useState<Slot | null>(null);
@@ -24,6 +29,8 @@ export function Desktop({ blocked, onShowList, ...config }: Props) {
   const [app, setApp] = useState<{ i: number; open: boolean; n: number }>({ i: 0, open: false, n: 0 });
   const [custom, setCustom] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [opened, setOpened] = useState(seen);
+  const meter = METERED.filter((n) => opened.includes(n)).length;
 
   const canvas = useRef<HTMLCanvasElement>(null);
   const desk = useRef<HTMLDivElement>(null);
@@ -56,6 +63,12 @@ export function Desktop({ blocked, onShowList, ...config }: Props) {
     setCustom(false);
     setMenu(false);
     setApp((a) => ({ i, open: true, n: a.n + 1 }));
+    const name = APPS[i]!.name;
+    if (!opened.includes(name)) {
+      const next = [...opened, name];
+      visitSet('apps', JSON.stringify(next));
+      setOpened(next);
+    }
   };
   useEffect(() => { if (app.open) winClose.current!.focus() }, [app.open, app.n]);
   const closeWin = useCallback(() => {
@@ -82,14 +95,15 @@ export function Desktop({ blocked, onShowList, ...config }: Props) {
   };
 
   // apps call these; a ref keeps the functions current without re-rendering the open app
-  const actions = useRef({ openApp, closeWin, onShowList });
-  actions.current = { openApp, closeWin, onShowList };
+  const actions = useRef({ openApp, closeWin, onShowList, onShutdown });
+  actions.current = { openApp, closeWin, onShowList, onShutdown };
   const os = useMemo<OS>(() => ({
     cfg,
     update,
     openApp: (name: AppName) => actions.current.openApp(APPS.findIndex((a) => a.name === name)),
     closeApp: () => actions.current.closeWin(),
     showList: () => actions.current.onShowList(),
+    shutdown: () => { actions.current.closeWin(); actions.current.onShutdown() },
     setTime: (m) => {
       setPicked(m === null ? null : slotAt(m)[0][0]);
       engine.current?.setTime(m ?? 'live');
@@ -105,7 +119,7 @@ export function Desktop({ blocked, onShowList, ...config }: Props) {
         <canvas id="c" ref={canvas} role="img" aria-label="Pixel desktop showing the current part of my day"
           onPointerDown={() => { setMenu(false); hold.current = setTimeout(() => openCustom(true), 600) }}
           onPointerUp={release} onPointerLeave={release} onPointerCancel={release} />
-        <Icons {...config} view={view} desk={desk} buttons={icons} onOpen={openApp} />
+        <Icons {...config} view={view} desk={desk} buttons={icons} onOpen={openApp} pulse={meter === METERED.length ? 'Backup' : undefined} />
       </div>
       <ThemeSwitch light={cfg.theme === 'light'} onToggle={() => update({ theme: cfg.theme === 'dark' ? 'light' : 'dark' })} />
       <Customize open={custom} cfg={cfg} update={update} onShowList={() => { openCustom(false); onShowList() }} onClose={() => { openCustom(false); start.current!.focus() }} />
@@ -126,7 +140,7 @@ export function Desktop({ blocked, onShowList, ...config }: Props) {
         )}
       </Window>
       <TimeMenu open={menu} picked={picked} clock={cfg.clock} onPick={pick} />
-      <Taskbar slot={slot} time={time} customOpen={custom} menuOpen={menu} startRef={start} barRef={bar}
+      <Taskbar meter={meter} meterMax={METERED.length} slot={slot} time={time} customOpen={custom} menuOpen={menu} startRef={start} barRef={bar}
         onStart={() => openCustom(!custom)} onTime={() => { if (!menu) setCustom(false); setMenu(!menu) }} />
     </OSContext.Provider>
   );
