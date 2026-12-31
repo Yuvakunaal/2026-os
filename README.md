@@ -20,7 +20,7 @@ Back up something before it does.
 
 ## What is this?
 
-My year, as an operating system. The desktop follows the clock, so the little person on it is somewhere different in the morning, at sunset and at 1 AM. Open the apps to see what I built and learned, play a platformer that lies to you, take the last photo of 2026, save one memory to a floppy disk, then shut the computer down.
+My year, as an operating system. The desktop follows the clock, so the little person on it is somewhere different in the morning, at sunset and at 1 AM. Open the apps to see what I built and learned, play a platformer that lies to you, take the last photo of 2026, write a letter to next year, save one memory to a floppy disk, then shut the computer down.
 
 No server, no login and no tracking of its own. Anything you type stays in your browser. The one outside service is YouTube: its player loads only after you press a song in Hobbies.
 
@@ -46,6 +46,10 @@ No server, no login and no tracking of its own. Anything you type stays in your 
 <td width="50%" align="center"><img src="docs/readme/backup.png" alt="Backup window with a floppy disk" width="100%"><br><b>Backup</b>: one disk left</td>
 </tr>
 <tr>
+<td width="50%" align="center"><img src="docs/readme/notepad.png" alt="Notepad window with ruled paper and a letter to 2027" width="100%"><br><b>Notepad</b>: write it, keep it as a PDF</td>
+<td width="50%" align="center"><img src="docs/readme/keys.png" alt="The list of keyboard shortcuts" width="100%"><br><b>Keys</b>: press <code>?</code></td>
+</tr>
+<tr>
 <td colspan="2" align="center"><img src="docs/readme/hobbies.png" alt="Hobbies window with animated cricket, chess and AI pet scenes" width="100%"><br><b>Hobbies</b>: cricket, chess, AI tools, animation, and three playlists on spinning discs</td>
 </tr>
 </table>
@@ -60,7 +64,7 @@ Windows work like a real computer: minimize, full screen (on larger screens) and
 
 **Notepad** writes on ruled, grid, dotted or plain paper, in five paper colours and five fonts, and saves an A4 PDF. The note stays in your browser.
 
-Single keys run the computer: **N** opens Notepad, **C** opens Customize, **?** lists the rest.
+Single keys run the computer: **N** opens Notepad, **C** opens Customize, `-` minimizes a window, **?** lists the rest. Letters are off while you type or play the game.
 
 ## Worth a try
 
