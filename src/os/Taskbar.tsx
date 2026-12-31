@@ -10,7 +10,7 @@ export function Taskbar({ slot, time, customOpen, menuOpen, startRef, barRef, on
   const off = useSyncExternalStore(onSound, muted);
   return (
     <footer id="bar" ref={barRef}>
-      <button ref={startRef} id="start" className="btn primary" aria-expanded={customOpen} onClick={onStart}><Mini name="os" /><span>2026 OS</span></button>
+      <button ref={startRef} id="start" className="btn primary" aria-expanded={customOpen} aria-keyshortcuts="C" title="Customize (press C)" onClick={onStart}><Mini name="os" /><span>2026 OS</span></button>
       <div id="now" aria-live="polite">
         <span id="nowicon">{slot && <Mini name={slot[5]} />}</span>
         <b id="nowname">{slot?.[3]}</b>

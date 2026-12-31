@@ -54,7 +54,6 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
   const winClose = useRef<HTMLButtonElement>(null);
   const icons = useRef<(HTMLButtonElement | null)[]>([]);
   const engine = useRef<Engine | null>(null);
-  const hold = useRef(0);
 
   useEffect(() => {
     const d = createDesktop(canvas.current!, cfgRef.current, { onSlot: setSlot, onClock: setTime });
@@ -162,7 +161,12 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
   }, [front, overview]);
 
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key !== 'Escape' || blocked) return;
+    const key = (e: KeyboardEvent) => {
+      if (blocked) return;
+      // C opens and closes Customize, unless someone is typing
+      if (e.key.toLowerCase() === 'c' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !overview
+        && !(e.target as Element).closest?.('input, textarea, select, [contenteditable]')) return openCustom(!custom);
+      if (e.key !== 'Escape') return;
       if (overview) return dismiss();
       setCustom(false); setMenu(false); closeFront();
     };
@@ -170,7 +174,7 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
     addEventListener('keydown', key);
     document.addEventListener('pointerdown', down);
     return () => { removeEventListener('keydown', key); document.removeEventListener('pointerdown', down) };
-  }, [overview, dismiss, closeFront, blocked]);
+  }, [overview, dismiss, closeFront, blocked, custom, openCustom]);
 
   const pick = (from: number | null) => {
     setPicked(from);
@@ -197,7 +201,6 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
     },
   }), [cfg, update]);
 
-  const release = () => clearTimeout(hold.current);
   const running: OpenApp[] = wins.map((w) => {
     const app = APPS.find((a) => a.name === w.name)!;
     return { name: w.name, title: app.title ?? app.name, shot: pictures.get(w.name), last: front === w.name };
@@ -205,14 +208,9 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
 
   return (
     <OSContext.Provider value={os}>
-      <div id="desk" ref={desk} onContextMenu={(e) => {
-        // a mouse keeps the browser's own menu (Inspect); only a long press opens Customize
-        const by = (e.nativeEvent as globalThis.PointerEvent).pointerType;
-        if (by === 'touch' || by === 'pen') { e.preventDefault(); openCustom(true) }
-      }}>
+      <div id="desk" ref={desk}>
         <canvas id="c" ref={canvas} role="img" aria-label="Pixel desktop showing the current part of my day"
-          onPointerDown={() => { setMenu(false); hold.current = setTimeout(() => openCustom(true), 600) }}
-          onPointerUp={release} onPointerLeave={release} onPointerCancel={release} />
+          onPointerDown={() => setMenu(false)} />
         <Icons {...config} view={view} desk={desk} buttons={icons} onOpen={openApp} pulse={meter === METERED.length ? 'Backup' : undefined} />
       </div>
       <ThemeSwitch light={cfg.theme === 'light'} onToggle={() => update({ theme: cfg.theme === 'dark' ? 'light' : 'dark' })} />
