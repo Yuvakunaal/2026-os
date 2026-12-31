@@ -1,0 +1,27 @@
+{
+  "name": "Kunaal's 2026 OS",
+  "short_name": "2026 OS",
+  "description": "Last day before shutdown.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0c1028",
+  "theme_color": "#0c1028",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

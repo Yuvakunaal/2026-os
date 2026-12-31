@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Mini } from './Pix';
 import { visitSet } from './visit';
 
 /** About two seconds, any key or tap skips, once per visit. */
@@ -19,7 +18,7 @@ export function Boot({ onDone }: { onDone(): void }) {
   if (state === 'gone') return null;
   return (
     <div id="boot" className={state === 'out' ? 'out' : ''}>
-      <Mini name="os" size={96} id="logo" />
+      <img id="logo" src={import.meta.env.BASE_URL + 'favicon.svg'} alt="" />
       <h1>2026 OS</h1>
       <p>Last day before shutdown</p>
       <div className="load"><i /></div>

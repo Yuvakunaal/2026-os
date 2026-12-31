@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/favicon.svg" alt="" width="96">
+
 # 2026 OS
 
 ### Last Day Before Shutdown
@@ -102,6 +104,14 @@ npm run dev
 | `npm run build` | Type check and production build into `dist/` |
 | `npm run preview` | Serve the production build |
 | `npm run lint` | Lint with oxlint |
+
+### Link previews
+
+Shared links show [this picture](public/og.png). Sites that read it need its full address: Vercel and Cloudflare Pages supply it at build time, and anywhere else set `SITE_URL`:
+
+```bash
+SITE_URL=https://your-address.example npm run build
+```
 
 ## Credits
 

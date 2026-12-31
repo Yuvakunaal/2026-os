@@ -44,6 +44,6 @@ min:(p:ReturnType<typeof px>)=>{p.R(2,8,8,2,'#070a16')},
 max:(p:ReturnType<typeof px>)=>{const k='#070a16';p.R(2,2,8,2,k);p.R(2,4,1,6,k);p.R(9,4,1,6,k);p.R(2,9,8,1,k)},
 restore:(p:ReturnType<typeof px>)=>{const k='#070a16';p.R(4,1,7,2,k);p.R(10,3,1,5,k);p.R(8,7,2,1,k);p.R(1,4,7,2,k);p.R(1,6,1,5,k);p.R(7,6,1,5,k);p.R(1,10,7,1,k)},
 windows:(p:ReturnType<typeof px>)=>{p.box(1,1,7,7,'#3b4470','#070a16',1);p.R(1,1,7,2,'#ffd166');p.box(4,4,7,7,'#eef2ff','#070a16',1);p.R(4,4,7,2,'#6fd6b5');p.R(5,8,4,1,'#8b95b8')},
-os:(p:ReturnType<typeof px>)=>{p.box(1,1,10,10,'#3b4470','#070a16',2);p.R(2,1,8,1,'#ffffff44');p.disc(5,6,3,'#f4efd0');p.disc(7,5,2,'#3b4470');p.R(8,3,1,3,'#ffd166');p.R(7,4,3,1,'#ffd166');p.R(8,8,1,1,'#6fd6b5')}};
+os:(p:ReturnType<typeof px>)=>{p.R(0,0,12,10,'#070a16');p.R(1,1,10,8,'#f4efd0');p.R(2,2,8,6,'#121833');['###','..#','###','#..','###'].forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')p.R(2+x,2+y,1,1,'#6fd6b5')}));['###','#..','###','#.#','###'].forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')p.R(7+x,2+y,1,1,'#ffd166')}));p.R(4,10,4,1,'#b9b48f');p.R(2,11,8,1,'#f4efd0')}};
 export type MiniName=keyof typeof MINI;
 export function drawMini(ctx:CanvasRenderingContext2D,name:MiniName){ctx.clearRect(0,0,12,12);MINI[name](px(ctx))}

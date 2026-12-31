@@ -7,15 +7,15 @@ import type { ConfigStore } from './useConfig';
 
 interface Props extends ConfigStore { view: View | null; desk: RefObject<HTMLDivElement | null>; buttons: RefObject<(HTMLButtonElement | null)[]>; onOpen(i: number): void; pulse?: string }
 interface Box { l: number; t: number; w: number; h: number }
-const hits = (a: Box, b: Box) => a.l < b.l + b.w && b.l < a.l + a.w && a.t < b.t + b.h && b.t < a.t + a.h;
+const hits = (a: Box, b: Box, gap = 0) => a.l < b.l + b.w + gap && b.l < a.l + a.w + gap && a.t < b.t + b.h + gap && b.t < a.t + a.h + gap;
 
 /** The nearest free spot to where `want` asks to be, or `want` itself if the screen is full. */
-function free(want: Box, taken: Box[], width: number, height: number): Box {
-  if (!taken.some((o) => hits(want, o))) return want;
+function free(want: Box, taken: Box[], width: number, height: number, gap: number): Box {
+  if (!taken.some((o) => hits(want, o, gap))) return want;
   let best = want, near = Infinity;
   for (let t = 2; t <= height - want.h - 4; t += 6) for (let l = 2; l <= width - want.w - 2; l += 6) {
     const far = (l - want.l) ** 2 + (t - want.t) ** 2, spot = { ...want, l, t };
-    if (far < near && !taken.some((o) => hits(spot, o))) { near = far; best = spot }
+    if (far < near && !taken.some((o) => hits(spot, o, gap))) { near = far; best = spot }
   }
   return best;
 }
@@ -25,12 +25,12 @@ interface Drag { i: number; x: number; y: number; dx: number; dy: number; d: DOM
 export function Icons({ view, desk, buttons, onOpen, pulse, cfg, cfgRef, update, save }: Props) {
   const drag = useRef<Drag | null>(null);
 
-  /** `last` is the icon just dropped: it gives way to the others. `held` is still in the hand, so nothing moves for it. */
-  const place = useCallback((last?: number, held?: number) => {
+  /** `last` is the icon being moved: it gives way to the others, so two icons never share a place. */
+  const place = useCallback((last?: number) => {
     if (!view) return;
     const { W, H, S } = view, c = cfgRef.current, k = S * c.size, vh = H * S;
     const taken: Box[] = [{ l: W * S - 80, t: 10, w: 72, h: 40 }]; // the day/night switch
-    const order = buttons.current.map((_, i) => i).sort((a, b) => Number(a === last || a === held) - Number(b === last || b === held));
+    const order = buttons.current.map((_, i) => i).sort((a, b) => Number(a === last) - Number(b === last));
     order.forEach((i) => {
       const b = buttons.current[i];
       if (!b) return;
@@ -39,20 +39,20 @@ export function Icons({ view, desk, buttons, onOpen, pulse, cfg, cfgRef, update,
       art.style.width = art.style.height = w + 'px';
       const bw = Math.max(b.offsetWidth, w), bh = b.offsetHeight;
       const want = { l: Math.max(2, Math.min(W * S - bw - 2, cx * S - bw / 2)), t: Math.max(2, Math.min(vh - bh - 4, y * S)), w: bw, h: bh };
-      const spot = i === held ? want : free(want, taken, W * S, vh);
-      if (i !== held) taken.push(spot);
+      const spot = free(want, taken, W * S, vh, i === last ? 4 : 0);
+      taken.push(spot);
       b.style.left = spot.l + spot.w / 2 + 'px';
       b.style.top = spot.t + 'px';
     });
   }, [view, buttons, cfgRef]);
 
-  useLayoutEffect(() => { const d = drag.current; place(undefined, d?.moved ? d.i : undefined) }, [place, cfg.pos, cfg.size, cfg.labels]);
+  useLayoutEffect(() => { place(drag.current?.i) }, [place, cfg.pos, cfg.size, cfg.labels]);
   useEffect(() => { let live = true; document.fonts.ready.then(() => { if (live) place() }); return () => { live = false } }, [place]);
 
   /** Snap to an 8 art-pixel grid and remember the place as a fraction of the screen. */
-  const moveTo = (i: number, px: number, py: number) => {
+  const moveTo = (i: number, px: number, py: number, g = 8) => {
     if (!view) return;
-    const { W, H, S } = view, g = 8, cx = Math.round(px / S / g) * g, y = Math.round(py / S / g) * g;
+    const { W, H, S } = view, cx = g ? Math.round(px / S / g) * g : px / S, y = g ? Math.round(py / S / g) * g : py / S;
     update({ pos: { ...cfgRef.current.pos, [i]: [Math.max(16, Math.min(W - 16, cx)) / W, Math.max(4, Math.min(H - 40, y)) / H] } }, false);
   };
 
@@ -60,7 +60,7 @@ export function Icons({ view, desk, buttons, onOpen, pulse, cfg, cfgRef, update,
   const settle = (i: number) => {
     place(i);
     const b = buttons.current[i];
-    if (view && b) moveTo(i, parseFloat(b.style.left), parseFloat(b.style.top));
+    if (view && b) moveTo(i, parseFloat(b.style.left), parseFloat(b.style.top), 0);
     save();
   };
 
@@ -88,9 +88,18 @@ export function Icons({ view, desk, buttons, onOpen, pulse, cfg, cfgRef, update,
     const d = ({ ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] } as Record<string, [number, number]>)[e.key];
     if (!d || !e.shiftKey || !view) return;
     e.preventDefault();
-    const { W, H, S } = view, p = cfgRef.current.pos[i], [hx, hy] = home(i);
-    moveTo(i, ((p ? p[0] * W : hx) + d[0]) * S, ((p ? p[1] * H : hy) + d[1]) * S);
-    save();
+    const { S } = view, b = buttons.current[i]!;
+    const x0 = parseFloat(b.style.left), y0 = parseFloat(b.style.top);
+    const gone = () => (parseFloat(b.style.left) - x0) * d[0] + (parseFloat(b.style.top) - y0) * d[1] > 0;
+    // keep stepping until it has gone that way, so an icon in the way is jumped over
+    let went = false;
+    for (let n = 1; n <= 60 && !went; n++) {
+      moveTo(i, x0 + d[0] * n * S, y0 + d[1] * n * S);
+      place(i);
+      went = gone();
+    }
+    if (!went) { moveTo(i, x0, y0, 0); place(i) }
+    settle(i);
   };
 
   return (
