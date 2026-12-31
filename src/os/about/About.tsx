@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { AppName } from '../../engine/icons';
 import { Mini, Tile } from '../Pix';
+import { useTitleDrag } from '../useTitleDrag';
 import { yearEnded } from '../yearEnd';
 import './about.css';
 
@@ -30,6 +31,7 @@ const GROUPS: [heading: string, apps: Entry[]][] = [
 export function About({ onOpen, onEverything, onClose }: { onOpen(name: AppName): void; onEverything(): void; onClose(): void }) {
   const box = useRef<HTMLDialogElement>(null);
   const done = useRef<HTMLButtonElement>(null);
+  const drag = useTitleDrag();
   useEffect(() => {
     const d = box.current!;
     d.showModal();
@@ -41,7 +43,7 @@ export function About({ onOpen, onEverything, onClose }: { onOpen(name: AppName)
   return (
     <dialog ref={box} id="about" className="panel" aria-labelledby="atitle"
       onCancel={(e) => { e.preventDefault(); onClose() }} onClick={(e) => { if (e.target === box.current) onClose() }}>
-      <header className="head">
+      <header className="head" {...drag}>
         <span className="ti"><Mini name="os" size={26} /></span><b>About this computer</b>
         <button className="x" aria-label="Close" onClick={onClose}><Mini name="close" size={18} /></button>
       </header>
