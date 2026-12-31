@@ -8,9 +8,13 @@ const els={};
 global.document={getElementById:i=>els[i]||(els[i]=el()),createElement:el,addEventListener(){}};
 global.addEventListener=()=>{};global.requestAnimationFrame=()=>{};global.window={};
 global.SAME=game[0]===ref[0];
+// a function declared again in a later script silently replaces level 1's, so its art or logic would vanish
+const names=(c)=>[...c.matchAll(/^(?:async )?function\s+([A-Za-z0-9_$]+)/gm)].map(m=>m[1]);
+const seenNames=new Set();global.CLASH=game.flatMap(b=>{const n=names(b),dup=n.filter(x=>seenNames.has(x));n.forEach(x=>seenNames.add(x));return dup});
 eval(game[0].replace("'use strict';","")+game[1]+`
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
 ok(SAME,'level 1 script is byte for byte the approved one');
+ok(!CLASH.length,'no later script redeclares a function'+(CLASH.length?': '+CLASH.join(', '):''));
 const snap=()=>JSON.stringify([P,L,T,state,clock,deaths]),load=s=>{[P,L,T,state,clock,deaths]=JSON.parse(s);bits=[]};
 const run=(n,r,l,j)=>{for(let i=0;i<n;i++){input.r=!!r;input.l=!!l;input.j=!!j;step(STEP)}};
 const MOVES=[[1,0,0],[1,0,1],[0,1,0],[0,1,1],[0,0,0],[0,0,1]];

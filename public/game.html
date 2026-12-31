@@ -602,7 +602,7 @@ function say(str,y){const w=str.length*6+9,x=Math.round(W/2-w/2);box(x-2,y-2,w+4
 function scroll(x,y){box(x-1,y-1,30,18,'#070a16');box(x,y,28,16,'#fbf3e4');box(x,y,3,16,'#d9ceb2');box(x+25,y,3,16,'#d9ceb2');box(x+7,y+5,14,1,'#a4722a');box(x+9,y+9,10,1,'#a4722a')}
 function letter(x,y){box(x-1,y-1,22,15,'#070a16');box(x,y,20,13,'#fbf3e4');for(let i=0;i<10;i++){box(x+i,y+Math.round(i*.7),1,1,'#a4722a');box(x+19-i,y+Math.round(i*.7),1,1,'#a4722a')}box(x+8,y+6,4,4,'#ff6b6b')}
 function mentor(x){box(x+2,G-30,10,10,'#070a16');box(x+3,G-29,8,8,'#f0b48a');box(x+3,G-29,8,3,'#4a2c1d');box(x+4,G-25,1,2,'#1b1426');box(x+8,G-25,1,2,'#1b1426');box(x,G-21,14,13,'#070a16');box(x+1,G-20,12,11,'#8a6fc7');box(x+3,G-9,8,9,'#39436b')}
-function spikes(x){box(x-2,G-2,28,4,'#070a16');box(x-1,G-1,26,2,'#5c6490');for(let i=0;i<3;i++){const cx=x+i*8+4;for(let r=0;r<14;r++){const half=Math.max(1,Math.round(4*(1-r/14))),y=G-2-r;box(cx-half-1,y,half*2+2,1,'#070a16');box(cx-half,y,half,1,'#eef2ff');box(cx,y,half,1,'#8b93b8')}}}
+function jobSpikes(x){box(x-2,G-2,28,4,'#070a16');box(x-1,G-1,26,2,'#5c6490');for(let i=0;i<3;i++){const cx=x+i*8+4;for(let r=0;r<14;r++){const half=Math.max(1,Math.round(4*(1-r/14))),y=G-2-r;box(cx-half-1,y,half*2+2,1,'#070a16');box(cx-half,y,half,1,'#eef2ff');box(cx,y,half,1,'#8b93b8')}}}
 function jobDraw(s){
   const c=T.ch;slab(0,W);
   if(c===0){
@@ -613,7 +613,7 @@ function jobDraw(s){
     box(W/2-32,82,64,34,'#070a16');box(W/2-30,84,60,9,'#ff6b6b');box(W/2-30,93,60,21,'#10142c');text(m,W/2,97,'#ffd166',2);
     if(T.t>=4.4){const y=Math.min(G-14,40+(T.t-4.4)*190);letter(JOB.letter,Math.round(y))}
   }else if(c===2){
-    JOB.marks.forEach((m,i)=>{spikes(m.spikes);const done=T.marks>>i&1;
+    JOB.marks.forEach((m,i)=>{jobSpikes(m.spikes);const done=T.marks>>i&1;
       box(m.flag,G-44,3,44,'#fbf3e4');box(m.flag+2,G-45,22,14,'#070a16');box(m.flag+3,G-44,20,12,done?'#7ff0cc':'#5c6490');
       text('M'+(i+1),m.flag+13,G-41,done?'#10142c':'#eef2ff',1);text('ASSESSMENT',m.spikes+12,G-58,'#ffd166',1)});
   }else{
