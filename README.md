@@ -72,7 +72,7 @@ Single keys run the computer: **N** opens Notepad, **C** opens Customize, `-` mi
 
 ## Worth a try
 
-- **Game:** pick any of the five levels, or go full screen. On a phone it asks you to turn sideways first.
+- **Game:** pick any of the five levels, or go full screen. On a phone it opens full screen and asks you to turn sideways.
 - **Camera:** eleven filters seen live, stickers, five frames, and two lines of your own words that can be switched off.
 
 ## On a phone
