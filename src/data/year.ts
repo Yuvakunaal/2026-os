@@ -112,12 +112,6 @@ export const YEAR: Year = {
       note: 'Team of 5. I built the Silver layer for order events and designed the Gold layer. Also SQL marts, Snowpark risk scoring, RBAC, masking and secure views.',
       links: [{ label: 'Open Drive folder', url: 'https://drive.google.com/drive/folders/1aL2Fh-1C8T06_TcVIcIrVrys4ZAkOHjd' }],
     },
-    {
-      name: 'Query Forge AI', short: 'Query Forge', summary: 'Plain language into SQL, checked against your schema',
-      stack: ['Python', 'FastAPI', 'MySQL', 'Ollama', 'Mistral'],
-      numbers: [{ value: '200–600', label: 'ms roundtrips' }], note: 'Built in September 2025.',
-      links: [github('QueryForgeAI')],
-    },
   ],
 
   skills: ['Snowflake', 'Advanced SQL', 'Window functions', 'CTEs', 'DuckDB', 'MySQL', 'SQLite', 'ETL/ELT',
