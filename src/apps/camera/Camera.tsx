@@ -3,7 +3,7 @@ import { drawPreview } from '../../engine/desktop';
 import { useAway } from '../../os/os';
 import { play } from '../../os/sound';
 import { printable } from '../backup/disk';
-import { applyFilter, autoLevels, brighten, dateLabel, drawPhoto, drawStage, FILTERS, FINE, FRAMES, LAYOUT, MAX_CAPTION, SHOT_H, SHOT_W, STICKERS, type Filter, type Frame, type Sticker } from './photo';
+import { applyFilter, autoLevels, brighten, dateLabel, drawPhoto, drawStage, FILTERS, FINE, FRAMES, sizeOf, MAX_CAPTION, SHOT_H, SHOT_W, STICKERS, type Filter, type Frame, type Sticker } from './photo';
 import './camera.css';
 
 const POSES: Parameters<typeof drawPreview>[1][] = [{ bag: true }, { bag: true, closed: true }, { body: 'up', legs: 'stand' }, { body: 'swing', legs: 'a' }, { bag: true, legs: 'tuck', body: 'up' }];
@@ -37,6 +37,8 @@ function develop(shot: HTMLCanvasElement | null, pose: number, filter: Filter, l
   g.putImageData(data, 0, 0);
   return picture;
 }
+
+const lit = (c: HTMLCanvasElement) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 !== 3 && v > 50);
 
 /** A filter's button shows what it would do to the picture there now. */
 function Swatch({ source, pose, filter, light }: { source: HTMLCanvasElement | null; pose: number; filter: Filter; light: number }) {
@@ -78,6 +80,7 @@ export default function Camera() {
   useEffect(() => { if (away) stop() }, [away, stop]);
 
   const open = async () => {
+    setSample(null);
     wanted.current = true;
     setRefused(false);
     setLive('asking');
@@ -97,7 +100,7 @@ export default function Camera() {
   const when = withDate ? printable(date).text : '';
   /* The finished photo at `k` pixels per art pixel: the preview and the download are one drawing. */
   const render = useCallback((c: HTMLCanvasElement, k: number, source: HTMLCanvasElement | null) => {
-    const L = LAYOUT[frame], w = L.w * k, h = L.h * k;
+    const L = sizeOf(frame, { caption: text, date: when }), w = L.w * k, h = L.h * k;
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h }
     const out = c.getContext('2d')!;
     out.setTransform(k, 0, 0, k, 0, 0);
@@ -117,7 +120,8 @@ export default function Camera() {
       if (!v.videoWidth) return;
       const now = grab(v);
       render(canvas.current!, 4, now);
-      if (ticks++ % 20 === 0) setSample(now);
+      // a webcam starts black: wait for a picture before showing it on the filter buttons
+      if (ticks % 20 === 0 && lit(now)) { setSample(now); ticks++ } else if (ticks % 20) ticks++;
     }, 80);
     return () => clearInterval(timer);
   }, [live, render]);

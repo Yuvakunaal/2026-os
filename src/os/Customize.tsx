@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ACC, HAIR, JACKET, PANTS, ROOM, SHOES, defaults, type Config } from '../engine/config';
 import { drawPreview } from '../engine/desktop';
 import { Mini } from './Pix';
@@ -24,6 +24,16 @@ export function Customize({ open, onClose, onShowList, cfg, update }: Pick<Confi
   const me = useRef<HTMLCanvasElement>(null);
   const pages = useRef<HTMLDivElement>(null);
   const drag = useTitleDrag();
+  const [sure, setSure] = useState(false);
+  if (sure && !open) setSure(false);
+  const close = useRef(onClose);
+  useEffect(() => { close.current = onClose });
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => { if (!(e.target as Element).closest('#custom, #start, #theme')) close.current() };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [open]);
 
   useLayoutEffect(() => { drawPreview(me.current!.getContext('2d')!) }, [cfg, open]);
   useLayoutEffect(() => { pages.current!.scrollTop = 0 }, [tab]);
@@ -68,7 +78,7 @@ export function Customize({ open, onClose, onShowList, cfg, update }: Pick<Confi
       <footer>
         <button id="surprise" className="btn" onClick={surprise}>Surprise me</button>
         <button id="tidy" className="btn" onClick={() => update({ pos: {} })}>Tidy icons</button>
-        <button id="reset" className="btn ghost" onClick={() => update(defaults())}>Reset all</button>
+        <button id="reset" className="btn ghost" onClick={() => { if (sure) update(defaults()); setSure(!sure) }} onBlur={() => setSure(false)}>{sure ? 'Press again to reset' : 'Reset all'}</button>
         <button id="everything" className="btn ghost" onClick={onShowList}>Show everything</button>
       </footer>
     </section>

@@ -15,10 +15,10 @@ const LINE = 16; // letters that fit across the picture
 /** Frame size and where the picture sits in it. */
 export const LAYOUT: Record<Frame, { w: number; h: number; x: number; y: number }> = {
   None: { w: SHOT_W, h: SHOT_H, x: 0, y: 0 },
-  Polaroid: { w: 112, h: 120, x: 8, y: 8 },
-  Film: { w: 112, h: 132, x: 8, y: 14 },
-  Floppy: { w: 112, h: 128, x: 8, y: 16 },
-  Window: { w: 104, h: 128, x: 4, y: 16 },
+  Polaroid: { w: 112, h: 124, x: 8, y: 8 },
+  Film: { w: 112, h: 136, x: 8, y: 14 },
+  Floppy: { w: 112, h: 132, x: 8, y: 16 },
+  Window: { w: 104, h: 132, x: 4, y: 16 },
 };
 
 /* 4 x 4 ordered dither, -0.5 to 0.5 */
@@ -106,6 +106,13 @@ function stick(g: CanvasRenderingContext2D, sticker: Sticker) {
 }
 
 export interface Words { caption: string; date: string; sticker?: Sticker }
+const captionLines = (caption: string) => wrap(caption, LINE).slice(0, 2);
+
+/** The finished size. With no frame, the words get their own strip under the picture. */
+export function sizeOf(frame: Frame, { caption, date }: Words) {
+  const L = LAYOUT[frame], n = frame === 'None' ? captionLines(caption).length + (date ? 1 : 0) : 0;
+  return { w: L.w, h: L.h + (n ? n * 9 + 3 : 0) };
+}
 
 /** Frame, picture, stickers and the two lines of text, at one art pixel per unit of `g`'s current scale.
     An empty line leaves no trace. */
@@ -114,7 +121,7 @@ export function drawPhoto(g: CanvasRenderingContext2D, shot: CanvasImageSource, 
   const R = (x: number, y: number, w: number, h: number, c: string) => { g.fillStyle = c; g.fillRect(x, y, w, h) };
   const centre = (s: string, y: number, c: string) => { g.fillStyle = c; glyphs(g, s, Math.round(L.w / 2 - (s.length * 6 - 1) / 2), y, 1) };
   g.imageSmoothingEnabled = false;
-  g.clearRect(0, 0, L.w, L.h);
+  g.clearRect(0, 0, L.w, sizeOf(frame, { caption, date }).h);
   if (frame === 'Polaroid') R(0, 0, L.w, L.h, '#ffffff');
   if (frame === 'Film') {
     R(0, 0, L.w, L.h, '#14100f');
@@ -134,13 +141,13 @@ export function drawPhoto(g: CanvasRenderingContext2D, shot: CanvasImageSource, 
   g.drawImage(shot, L.x, L.y, SHOT_W, SHOT_H);
   g.save(); g.translate(L.x, L.y); stick(g, sticker); g.restore();
 
-  const lines = wrap(caption, LINE).slice(0, 2), when = date.slice(0, LINE);
+  const lines = captionLines(caption), when = date.slice(0, LINE);
   const ink = frame === 'Film' ? '#fbf3e4' : '#1f2747', soft = frame === 'Film' ? '#ffd166' : '#646b85';
   if (frame === 'None') {
     const all = when ? [...lines, when] : lines;
     if (all.length) {
-      const top = SHOT_H - all.length * 9 - 3;
-      R(0, top, SHOT_W, SHOT_H - top, '#070a16');
+      const top = SHOT_H;
+      R(0, top, SHOT_W, all.length * 9 + 3, '#070a16');
       all.forEach((l, i) => centre(l, top + 2 + i * 9, i < lines.length ? '#ffffff' : '#ffd166'));
     }
     return;

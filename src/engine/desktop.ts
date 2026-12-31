@@ -73,7 +73,7 @@ export function createDesktop(canvas: HTMLCanvasElement, config: Config, events:
     weather(tt);
     if (!tall && !short && !Object.keys(cfg.pos).length && cfg.labels && cfg.size === 1) {
       title('MY YEAR', home(0)[0] + 30, home(0)[1] - 15);
-      title('PLAY', home(4)[0] + 30, home(4)[1] - 15);
+      title('PLAY', home(4)[0] + 60, home(4)[1] - 15);
     }
     const time = fmt(m, cfg.clock);
     if (shownTime !== time) { shownTime = time; events.onClock(time) }

@@ -31,6 +31,8 @@ function extras(i:number,j:number){const c=cfg.hat,g=cfg.glasses;
  if(c==='phones'){R(i+3,j-1,8,1,'#39436b');R(i+2,j,2,2,'#39436b');R(i+1,j+2,1,4,'#39436b');R(i+1,j+6,3,4,'#6fd6b5');R(i+1,j+7,1,2,'#24706a')}}
 // draw a figure once, give it a 1px dark outline, reuse it
 function stamp(key:string,a:number,b:number,fn:(i:number,j:number)=>void){let out=stamps[key];if(!out){const mk=()=>{const c=document.createElement('canvas');c.width=28;c.height=36;return c};const art=mk(),sil=mk();out=mk();const keep=x;setCtx(art.getContext('2d')!);fn(2,2);setCtx(sil.getContext('2d')!);x.drawImage(art,0,0);x.globalCompositeOperation='source-in';x.fillStyle=O;x.fillRect(0,0,28,36);setCtx(out.getContext('2d')!);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([i,j])=>x.drawImage(sil,i,j));x.drawImage(art,0,0);setCtx(keep);stamps[key]=out}x.drawImage(out,Math.round(a)-2,Math.round(b)-2)}
+// just the head, eyes shut, for the pillow
+export const resting=(a:number,b:number)=>stamp(['z',COL.h,cfg.hat,cfg.glasses].join(),a,b,(i,j)=>head(i,j,true,COL));
 // standing: 22 rows tall, so feet touch the floor (88) when b=66
 export function kid(a:number,b:number,o:KidOpts={}){const pal=o.pal||COL,leg=o.legs||'stand',bd=o.body||'down';
  stamp(['k',leg,bd,o.bag,o.bare,o.closed,o.bob,pal.t,pal.h,BLINK,pal===COL].join(),a,b,(i,j)=>{rows(LEGS[leg],i,j+17,pal);let body=BODY[bd];if(!o.bag)body=bd==='up'?UP:noBag(body);if(o.bare)body=body.map(r=>r.replace(/[tTy]/g,'s'));rows(body,i,j+12,pal);head(i,j+(o.bob||0),o.closed,pal)})}

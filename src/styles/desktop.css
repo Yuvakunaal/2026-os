@@ -38,3 +38,4 @@ canvas{display:block;image-rendering:pixelated}
 /* when the taskbar is too full for the scene's name, it is still read aloud and its icon stands for it */
 #now{container-type:inline-size}
 @container (max-width:130px){#now b{position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
+:root[data-theme=light] #snd canvas{filter:brightness(.25)}

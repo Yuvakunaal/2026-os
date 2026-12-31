@@ -2,7 +2,7 @@ import { x, cfg } from './state';
 import { O, R, B, disc, blob } from './draw';
 import { ROOM } from './config';
 import { glyphs } from './font';
-import { COL, head, kid } from './sprites';
+import { resting, kid } from './sprites';
 // ---------- furniture ----------
 export function room(wall:string,floor:string,line:string,trim='#00000040'){R(-200,40,600,48,wall);if(ROOM[cfg.room])R(-200,40,600,48,ROOM[cfg.room]!);R(-200,36,600,3,trim);R(-200,36,600,3,wall);R(-200,35,600,1,O);R(-200,36,600,1,'#ffffff40');R(-200,42,600,1,'#ffffff18');R(-200,84,600,1,'#ffffff22');R(-200,40,600,2,trim);R(-200,39,600,1,O);for(let i=-190;i<400;i+=14)R(i,43,1,42,'#ffffff0a');R(-200,85,600,3,trim);R(-200,88,600,12,floor);R(-200,88,600,1,O);for(let i=-198;i<400;i+=22){R(i,89,1,11,line)}R(-200,94,600,1,line)}
 export function win(a:number,b:number,w:number,h:number,paint:()=>void){B(a-2,b-2,w+4,h+4,'#c3c9e6');x.save();x.beginPath();x.rect(a,b,w,h);x.clip();paint();x.restore();R(a+w/2,b,1,h,'#c3c9e6');R(a,b+h/2,w,1,'#c3c9e6');R(a-3,b+h+2,w+6,2,'#98a0c4')}
@@ -27,9 +27,8 @@ export function sleeper(t:number,a:number){ // compact, plump bed
  B(a,66,4,22,'#8a5636');blob(a+2,65,2,'#b8703f');
  B(a+4,79,48,6,'#f4efdf');B(a+4,85,48,2,'#8a5636');R(a+6,87,3,1,O);R(a+48,87,3,1,O);
  blob(a+11,75,4,'#fff');R(a+8,72,12,7,'#fff');
- x.save();x.translate(a+7,79);x.rotate(-Math.PI/2);head(0,0,true,COL);x.restore();
+ resting(a+7,67);
  const u=Math.floor(t*.8)%2;B(a+20,73-u,32,11+u,'#2bb3a3');B(a+23,71-u,26,3,'#2bb3a3');R(a+22,73-u,29,3,'#2bb3a3');R(a+19,73-u,4,11,'#f4efdf');R(a+24,78,26,1,'#6fd6b5');R(a+24,81,26,1,'#1d857d');
- R(a+14,79,7,3,COL.s);
  B(a+52,73,4,15,'#8a5636');blob(a+54,72,2,'#b8703f')}
 export const REELS:((a:number,b:number,t:number)=>void)[]=[(a,b,t)=>{R(a,b,20,32,'#5b4a8a');const j=Math.floor(t*6)%2;kid(a+2,b+5-j,{body:j?'up':'down',legs:j?'a':'stand'});R(a+3,b+29,14,1,'#ffd166')},
  (a,b,t)=>{R(a,b,20,32,'#fbe7c4');blob(a+10,b+19,6,'#e0a84e');R(a+4,b+9,4,5,'#e0a84e');R(a+12,b+9,4,5,'#e0a84e');const k=t%2<.3;R(a+7,b+17,2,k?1:2,O);R(a+12,b+17,2,k?1:2,O);R(a+9,b+21,2,1,'#8a3f45')},

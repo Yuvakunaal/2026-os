@@ -17,7 +17,7 @@
 .cameraapp .line input{min-width:0}
 .cameraapp .line input:disabled{opacity:.45}
 /* stays at the foot of the choices; the solid edge keeps them from showing below it */
-.cameraapp .controls .save{position:sticky;bottom:4px;z-index:1;box-shadow:0 0 0 5px var(--paper),0 6px 0 5px var(--paper)}
+.cameraapp .controls .save{position:sticky;bottom:0;z-index:1;box-shadow:0 6px 0 var(--paper),0 12px 0 var(--paper)}
 .cameraapp legend{padding:0;margin-bottom:.3em}
 .cameraapp .btn{min-height:max(40px,2.2em);padding:0 .4em}
 .cameraapp .btn[aria-pressed=true]{background:var(--acc);color:#070a16}
