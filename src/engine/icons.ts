@@ -4,8 +4,8 @@ function px(c:CanvasRenderingContext2D){const x=c;const R=(a:number,b:number,w:n
  const box=(a:number,b:number,w:number,h:number,f:string,o='#070a16',r=2)=>{rr(a-1,b-1,w+2,h+2,o,r+1);rr(a,b,w,h,f,r)};
  const cut=(a:number,b:number,r:number)=>{x.save();x.globalCompositeOperation='destination-out';disc(a,b,r,'#000');x.restore()};const disc=(a:number,b:number,r:number,k:string)=>{for(let j=-r;j<=r;j++){const w=Math.floor(Math.sqrt(r*r-j*j)+.5);R(a-w,b+j,w*2+1,1,k)}};
  return{R,rr,box,disc,cut}}
-export type AppName='Projects'|'Skills'|'Inbox'|'Game'|'Terminal'|'Browser'|'Tasks'|'Bin'|'Camera'|'Backup';
-const TILE:Record<AppName,[string,string]>={Projects:['#ffb648','#e8862e'],Skills:['#53c9a8','#2b8f7c'],Inbox:['#6aa8ee','#3f6fc4'],Game:['#ef6f6c','#b9434f'],Terminal:['#3b4470','#1d2347'],Browser:['#8d7be0','#5f4bb0'],Tasks:['#f27ba0','#c04a78'],Bin:['#8b95b8','#5d6689'],Camera:['#4fc3d9','#2a879f'],Backup:['#f4c04a','#c98a22']};
+export type AppName='Projects'|'Skills'|'Inbox'|'Game'|'Terminal'|'Browser'|'Tasks'|'Bin'|'Camera'|'Backup'|'Hobbies';
+const TILE:Record<AppName,[string,string]>={Projects:['#ffb648','#e8862e'],Skills:['#53c9a8','#2b8f7c'],Inbox:['#6aa8ee','#3f6fc4'],Game:['#ef6f6c','#b9434f'],Terminal:['#3b4470','#1d2347'],Browser:['#8d7be0','#5f4bb0'],Tasks:['#f27ba0','#c04a78'],Bin:['#8b95b8','#5d6689'],Camera:['#4fc3d9','#2a879f'],Backup:['#f4c04a','#c98a22'],Hobbies:['#8fd46a','#4f9c3f']};
 const ART:Record<AppName,(p:ReturnType<typeof px>,read?:boolean)=>unknown>={
 Projects({R,box}){box(5,7,8,4,'#ffd166');box(5,10,18,12,'#e8a33a');box(8,8,13,9,'#fff8e8','#070a16',1);R(10,10,9,1,'#c9b486');R(10,12,7,1,'#c9b486');box(5,13,18,9,'#ffd166');R(5,13,18,2,'#ffe9a8');R(5,20,18,2,'#e8a33a');R(18,16,3,3,'#fff8e8')},
 Skills({R,box}){box(7,7,14,14,'#eafff8');R(9,9,10,10,'#bfeee0');R(13,9,2,7,'#1d857d');R(11,13,6,2,'#1d857d');R(12,15,4,2,'#1d857d');R(9,18,10,2,'#24706a');[5,9,13,17].forEach(a=>{R(a+1,4,2,2,'#eafff8');R(a+1,22,2,2,'#eafff8')})},
@@ -16,7 +16,9 @@ Browser({R,disc}){disc(14,14,10,'#070a16');disc(14,14,9,'#8fd3e8');disc(14,14,7,
 Tasks({R,box}){box(5,6,18,16,'#fbf3e4');R(5,6,18,3,'#e6dcc6');([[7,6,'#24706a'],[11,10,'#ef6f6c'],[15,4,'#ffb648'],[19,8,'#5f4bb0']] as [number,number,string][]).forEach(([a,h,k])=>{R(a,20-h,3,h,k);R(a,20-h,3,1,'#fff6')})},
 Bin({R,box}){box(8,10,12,13,'#e6ecff','#070a16',1);[10,13,16].forEach(a=>R(a,12,2,9,'#8b95b8'));box(6,7,16,2,'#fbf3e4','#070a16',0);box(11,4,6,2,'#fbf3e4','#070a16',0)},
 Camera({R,box,disc}){box(9,6,10,4,'#39436b');box(4,9,20,13,'#eef2ff');R(4,9,20,3,'#39436b');R(4,19,20,3,'#c3c9e6');disc(14,15,6,'#070a16');disc(14,15,5,'#2b3763');disc(14,15,3,'#5fc7e8');R(12,13,2,2,'#fff');R(20,10,2,1,'#ffd166');R(6,7,3,2,'#ef6f6c')},
-Backup({R,box}){box(6,6,16,17,'#3f6fc4');R(9,6,10,7,'#dfe4f6');R(15,7,3,5,'#3f6fc4');box(9,15,10,8,'#fbf3e4','#070a16',0);R(11,17,6,1,'#ef6f6c');R(11,19,6,1,'#b9a98a');R(6,6,1,17,'#7fa8ee')}};
+Backup({R,box}){box(6,6,16,17,'#3f6fc4');R(9,6,10,7,'#dfe4f6');R(15,7,3,5,'#3f6fc4');box(9,15,10,8,'#fbf3e4','#070a16',0);R(11,17,6,1,'#ef6f6c');R(11,19,6,1,'#b9a98a');R(6,6,1,17,'#7fa8ee')},
+Hobbies({R,box,disc}){for(let i=0;i<9;i++)R(6+i,18-i,5,5,'#070a16');for(let i=0;i<9;i++)R(7+i,19-i,3,3,'#e0a84e');R(5,21,4,4,'#070a16');R(6,22,2,2,'#8c4f2c');
+disc(19,19,5,'#070a16');disc(19,19,4,'#ef5d6c');R(19,15,1,9,'#fbf3e4');box(20,4,2,9,'#fbf3e4','#070a16',0);box(17,11,4,3,'#fbf3e4','#070a16',1);R(22,5,3,2,'#fbf3e4')}};
 export function drawTile(ctx:CanvasRenderingContext2D,name:AppName,a:number,b:number,plain?:boolean,read?:boolean){ctx.save();ctx.translate(a,b);const p=px(ctx),[top,bot]=TILE[name];
  if(!plain){p.rr(2,4,26,25,'#0004',3);p.box(1,1,26,26,bot,'#070a16',3);p.rr(1,1,26,21,top,3);p.R(4,2,20,1,'#ffffff66');p.R(2,4,1,14,'#ffffff30')}
  ART[name](p,read);ctx.restore()}

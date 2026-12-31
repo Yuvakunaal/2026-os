@@ -14,7 +14,12 @@ export interface Memory { file: string; lines: string[] }
 export interface Chat { question: string; answer: string; shown?: boolean }
 export interface Exhibit { title: string; lines: string[]; link?: Link }
 
+export interface Pastime { id: 'cricket' | 'watch' | 'chess' | 'ai' | 'video'; title: string; line: string }
+/** `youtube` is the video id. Nothing is loaded from YouTube until the song is pressed. */
+export interface Song { title: string; from?: string; youtube: string }
+export interface Playlist { name: string; title: string; color: string; songs: Song[] }
 export interface Year {
+  hobbies: { pastimes: Pastime[]; playlists: Playlist[] };
   /** `about` and `shell` are what the terminal prints */
   owner: { name: string; role: string; links: Link[]; about: string[]; shell: string };
   projects: Project[];
@@ -128,10 +133,48 @@ export const YEAR: Year = {
         { label: 'Write-up', url: 'https://dev.to/yuva_kunaal/when-batching-your-ai-agents-makes-them-read-each-others-mail-2n33' },
       ],
     },
+    {
+      from: 'Agenta', subject: 'Your pull request was merged', when: 'Jul',
+      body: 'Open source. Added a regression test and 11 acceptance tests for the file listing and export endpoints of Agenta mounts. A test-only change.',
+      links: [{ label: 'Pull request', url: 'https://github.com/Agenta-AI/agenta/pull/5455' }],
+    },
+    { from: 'LTM', subject: 'Your joining letter', when: 'Jul', body: 'It arrived after May and June of waiting. Training starts in August.' },
     { from: 'LTM', subject: 'Training starts', when: 'Aug', body: 'Graduate Apprentice training, August to November. Snowflake and IDMC.', attach: 'memory' },
     { from: 'Snowflake', subject: 'SnowPro Core certified', when: '2026', body: 'SnowPro Core Certified.' },
     { from: 'LTM', subject: 'Welcome, Data Engineer', when: 'Dec', body: 'Data Engineer at LTM.' },
   ],
+
+  hobbies: {
+    pastimes: [
+      { id: 'cricket', title: 'Playing cricket', line: 'Bat first, think later.' },
+      { id: 'watch', title: 'Watching cricket', line: 'From the sofa, every ball.' },
+      { id: 'chess', title: 'Chess', line: 'One more game.' },
+      { id: 'ai', title: 'Exploring AI tools', line: 'Trying them out and using them.' },
+      { id: 'video', title: 'Animation videos', line: 'Making things move.' },
+    ],
+    playlists: [
+      { name: 'Phonk', title: 'Kunaal’s phonk playlist', color: '#ef5d6c', songs: [
+        { title: 'Funk Mandala (Slowed)', youtube: 'tXEI5SLw0zY' },
+        { title: 'Montagem Ahora (Super Slowed)', youtube: '-LDJhBsDj7A' },
+        { title: 'Siente Dance (Super Slowed)', youtube: 'eC9BxShhBws' },
+        { title: 'Montagem Zora (Slowed)', youtube: 'CN6qAcGdTuE' },
+      ] },
+      { name: 'Romantic', title: 'Kunaal’s romantic playlist', color: '#f27ba0', songs: [
+        { title: 'Humnava Mere', youtube: 'TmRgK-pXH9c' },
+        { title: 'Mehabooba', from: 'KGF Chapter 2, Telugu', youtube: 'AYVrjD8bHiI' },
+        { title: 'Tujh Mein Rab Dikhta Hai', from: 'Rab Ne Bana Di Jodi', youtube: '86WU4_ftWmY' },
+        { title: 'Padi Padi Leche', from: 'Padi Padi Leche Manasu', youtube: 'NhH6-iRyZkI' },
+        { title: 'Humsafar', from: 'Saiyaara', youtube: 'D9DiMnlpFK8' },
+        { title: 'Krishna and Sathyabhama', from: 'Sammathame, Telugu', youtube: 'ItHiyJlSVhw' },
+      ] },
+      { name: 'BGMs', title: 'Kunaal’s BGM playlist', color: '#ffb648', songs: [
+        { title: 'Motion Poster Rap: Undercover Unit Theme', from: 'O.M: Operation Mole', youtube: 'sa6MLWyH_50' },
+        { title: 'Veezha Veera', from: 'O.M: Operation Mole', youtube: 'wkz07LzGpcY' },
+        { title: 'Raga of Revenge', from: 'DC', youtube: 'NAkQVL61BRI' },
+        { title: 'Jailer Theme', from: 'Jailer', youtube: 'BJXT3L1U5C0' },
+      ] },
+    ],
+  },
 
   tasks: [],
   bin: [],

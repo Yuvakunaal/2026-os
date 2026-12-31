@@ -19,8 +19,8 @@ export type Effect =
 
 export interface Result { out: Out[]; effect?: Effect }
 
-export const APP_NAMES = ['projects', 'skills', 'inbox', 'game', 'terminal', 'browser', 'tasks', 'bin', 'camera', 'backup'];
-const ALIASES: Record<string, string> = { netscope: 'browser', 'recycle bin': 'bin', 'task manager': 'tasks' };
+export const APP_NAMES = ['projects', 'skills', 'inbox', 'game', 'terminal', 'browser', 'tasks', 'bin', 'camera', 'backup', 'hobbies'];
+const ALIASES: Record<string, string> = { netscope: 'browser', 'recycle bin': 'bin', 'task manager': 'tasks', music: 'hobbies' };
 export const COMMANDS = ['help', 'ls', 'cat', 'select', 'git', 'neofetch', 'open', 'theme', 'time', 'list', 'sudo', 'matrix', 'juice', 'rm', 'clear'];
 
 const HELP: [string, string][] = [

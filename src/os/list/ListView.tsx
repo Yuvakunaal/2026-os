@@ -14,7 +14,7 @@ export function ListView({ onClose }: { onClose(): void }) {
     addEventListener('keydown', key);
     return () => removeEventListener('keydown', key);
   }, [onClose]);
-  const { owner, projects, mail, skills } = YEAR;
+  const { owner, projects, mail, skills, hobbies } = YEAR;
   const learned = skills.filter((s) => s.done !== false);
 
   return (
@@ -50,6 +50,15 @@ export function ListView({ onClose }: { onClose(): void }) {
               <p className="soft">{m.from}</p>
               {m.body && <p>{m.body}</p>}
               {m.links && <p className="row-links">{m.links.map((l) => <a key={l.url} href={l.url} {...out}>{l.label}</a>)}</p>}
+            </section>
+          ))}
+
+          <h2>Hobbies</h2>
+          <ul>{hobbies.pastimes.map((h) => <li key={h.id}>{h.title}</li>)}</ul>
+          {hobbies.playlists.map((l) => (
+            <section key={l.name}>
+              <h3>{l.title}</h3>
+              <ul>{l.songs.map((q) => <li key={q.youtube}><a href={'https://www.youtube.com/watch?v=' + q.youtube} {...out}>{q.title}</a>{q.from ? ' (' + q.from + ')' : ''}</li>)}</ul>
             </section>
           ))}
 

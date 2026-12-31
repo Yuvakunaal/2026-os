@@ -20,7 +20,7 @@ Back up something before it does.
 
 My year, as an operating system. The desktop follows the clock, so the little person on it is somewhere different in the morning, at sunset and at 1 AM. Open the apps to see what I built and learned, play a platformer that lies to you, take the last photo of 2026, save one memory to a floppy disk, then shut the computer down.
 
-No server, no login, no tracking and no external requests. Anything you type stays in your browser.
+No server, no login and no tracking of its own. Anything you type stays in your browser. The one outside service is YouTube: its player loads only after you press a song in Hobbies.
 
 <img src="docs/readme/night.png" alt="The desktop late at night: working at a laptop under the moon" width="100%">
 
@@ -43,6 +43,9 @@ No server, no login, no tracking and no external requests. Anything you type sta
 <td width="50%" align="center"><img src="docs/readme/camera.png" alt="Camera window with a pixel Polaroid" width="100%"><br><b>Camera</b>: the last photo of 2026</td>
 <td width="50%" align="center"><img src="docs/readme/backup.png" alt="Backup window with a floppy disk" width="100%"><br><b>Backup</b>: one disk left</td>
 </tr>
+<tr>
+<td colspan="2" align="center"><img src="docs/readme/hobbies.png" alt="Hobbies window with animated cricket, chess and AI pet scenes" width="100%"><br><b>Hobbies</b>: cricket, chess, AI tools, animation, and three playlists on spinning discs</td>
+</tr>
 </table>
 
 There is also a task manager, a recycle bin, and a Customize panel for the theme, the sky, your character and the desktop. A few things are left for you to find.
@@ -60,6 +63,7 @@ There is also a task manager, a recycle bin, and a Customize panel for the theme
 - **All art is drawn in code.** Sprites, scenes, icons and a 5 × 7 pixel font made for this project.
 - **Whole pixels only.** Dithering and stepped halos, no smoothing.
 - **One file of facts.** Everything about the year lives in [`src/data/year.ts`](src/data/year.ts). An empty field hides its block.
+- **Music is not hosted here.** Songs play in YouTube's official embedded player, and belong to their owners.
 - **Built for more than a mouse.** Keyboard navigation, touch controls, reduced motion and a sound switch.
 - **The game is one HTML file,** [`public/game.html`](public/game.html), shown in a frame.
 
