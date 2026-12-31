@@ -1,0 +1,28 @@
+.term{flex:1;min-height:0;display:flex;flex-direction:column;background:#141a3c;color:#eef2ff}
+.term .screen{position:relative;flex:1;min-height:0;overflow:auto;padding:.7em 1em .4em;line-height:1.5;-webkit-user-select:text;user-select:text;overflow-wrap:break-word}
+.term p,.term pre,.term dl,.term dd{margin:0;font:inherit}
+.term p{white-space:pre-wrap}
+.term .cmd{color:#ffd166;margin-top:.5em}
+.term .ok{color:#6fd6b5}.term .bad{color:#ff8a8a}.term .dim,.term dt{color:#9aa4cf}
+.term pre{overflow:hidden;white-space:pre;line-height:1.5}
+.term table{border-collapse:collapse;max-width:100%}
+.term th,.term td{font-weight:normal;text-align:left;vertical-align:top;padding:0 1.6em 0 0;overflow-wrap:anywhere}
+.term th{color:#9aa4cf}
+.term .ruled th,.term .ruled td{padding:0 .8em;border-left:2px solid #3a4480}
+.term .ruled tr>:first-child{padding-left:0;border-left:0;white-space:nowrap}
+.term .ruled thead th{border-bottom:2px solid #3a4480}
+.term a{color:#8fd3e8;margin-right:1.4em;display:inline-block;padding:.3em 0;text-underline-offset:.25em}
+.term .fetch{display:flex;align-items:center;gap:1.4em;margin:.4em 0}
+.term .fetch canvas{width:84px;height:108px;image-rendering:pixelated;flex:none}
+.term .fetch dl div{display:flex;gap:1em}.term .fetch dt{flex:0 0 4em;color:#6fd6b5}
+.term .matrix{color:#3fe08a}
+.term .matrix span{animation:appear .1s steps(1) backwards}
+@media(prefers-reduced-motion:reduce){.term .matrix span{animation:none}}
+.term form{display:flex;align-items:center;gap:.6em;margin-top:.4em;color:#ffd166}
+.term input{flex:1;min-width:0;border:0;background:none;color:#eef2ff;font:inherit;caret-color:#6fd6b5;padding:.2em 0;min-height:max(32px,1.8em);-webkit-user-select:text;user-select:text}
+.term input:focus-visible{outline:none}
+.term form:focus-within{border-bottom:2px solid #6fd6b5}
+.term form{border-bottom:2px solid transparent}
+.term .chips{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.5em;padding:.5em .9em .8em}
+.term .chips .btn{color:#eef2ff;background:#232a55;min-height:max(40px,2em);min-width:3.4em}
+@media(max-width:640px){.term .chips .btn{flex:1}}

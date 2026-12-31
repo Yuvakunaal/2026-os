@@ -12,7 +12,8 @@ export interface Memory { pieces: string[]; text: string }
 export interface Chat { question: string; answer: string }
 
 export interface Year {
-  owner: { name: string; role: string; links: Link[] };
+  /** `about` and `shell` are what the terminal prints */
+  owner: { name: string; role: string; links: Link[]; about: string[]; shell: string };
   projects: Project[];
   skills: Skill[];
   mail: Mail[];
@@ -26,7 +27,10 @@ export interface Year {
 const github = (repo: string): Link => ({ label: 'Open GitHub', url: 'https://github.com/Yuvakunaal/' + repo });
 
 export const YEAR: Year = {
-  owner: { name: 'Kunaal', role: 'Data Engineer', links: [{ label: 'GitHub', url: 'https://github.com/Yuvakunaal' }] },
+  owner: { name: 'Kunaal', role: 'Data Engineer', links: [{ label: 'GitHub', url: 'https://github.com/Yuvakunaal' }],
+    about: ['Kunaal. Data Engineer at LTM.', 'B.E. in AI and Data Science, CBIT, May 2026. CGPA 9.16.'],
+    shell: 'SQL, Python, TypeScript',
+  },
 
   projects: [
     {
