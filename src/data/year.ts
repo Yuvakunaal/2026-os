@@ -126,10 +126,6 @@ export const YEAR: Year = {
   certificates: [
     'SnowPro Core Certified, Snowflake',
     'Best Use of Google AI, DEV Summer Bug Smash 2026',
-    'Generative AI and Agentic AI workshop, IIT (4 days)',
-    'Salesforce Associate AI certification',
-    'HackerRank Python, 5 star',
-    'LeetCode, 200+ problems',
   ],
 
   mail: [
