@@ -20,7 +20,7 @@ import type { ConfigStore } from './useConfig';
 
 interface Props extends ConfigStore { blocked: boolean; onShowList(): void; onShutdown(): void }
 
-/** Apps that count towards the shutdown meter: all but Backup itself. */
+/** Opening all of these makes Backup pulse: every app but Backup itself. */
 const METERED = APPS.filter((a) => a.name !== 'Backup').map((a) => a.name);
 const seen = (): AppName[] => { try { return JSON.parse(visitGet('apps') ?? '[]') as AppName[] } catch { return [] } };
 
@@ -242,7 +242,7 @@ export function Desktop({ blocked, onShowList, onShutdown, ...config }: Props) {
       </div>
       {overview && <Overview apps={running} onPick={openName} onClose={closeApp} onCloseAll={closeAll} onDismiss={dismiss} />}
       <TimeMenu open={menu} picked={picked} clock={cfg.clock} onPick={pick} />
-      <Taskbar meter={meter} meterMax={METERED.length} slot={slot} time={time} customOpen={custom} menuOpen={menu} startRef={start} barRef={bar}
+      <Taskbar slot={slot} time={time} customOpen={custom} menuOpen={menu} startRef={start} barRef={bar}
         running={wins.length} overview={overview} trayRef={tray} onTray={showOverview}
         onStart={() => openCustom(!custom)} onTime={() => { if (!menu) { setCustom(false); setOverview(false) } setMenu(!menu) }} />
     </OSContext.Provider>
