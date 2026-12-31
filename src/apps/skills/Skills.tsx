@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { YEAR } from '../../data/year';
 import { reducedMotion } from '../../os/motion';
+import { play } from '../../os/sound';
 import './skills.css';
 
 const skills = YEAR.skills;
@@ -22,7 +23,7 @@ export default function Skills() {
       const below = row.offsetTop + row.offsetHeight - box.offsetTop - box.clientHeight;
       if (below > box.scrollTop) box.scrollTop = below;
     }
-    const t = setTimeout(() => setCount(count + 1), 250);
+    const t = setTimeout(() => { if (skills[count]!.done !== false) play('tick'); setCount(count + 1) }, 250);
     return () => clearTimeout(t);
   }, [count]);
 

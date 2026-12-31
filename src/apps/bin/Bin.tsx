@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { reducedMotion } from '../../os/motion';
 import { Tile } from '../../os/Pix';
+import { play } from '../../os/sound';
 import { MAX_ADDED, MAX_NAME, junk, loadAdded, saveAdded } from './files';
 import './bin.css';
 
@@ -25,6 +26,7 @@ export default function Bin() {
     setPicked(null);
     setAdding(false);
     setCrunch('now');
+    play('crunch');
     timer.current = window.setTimeout(() => {
       emptiedThisVisit = true;
       setEmptied(true);

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useOS } from '../../os/os';
+import { play } from '../../os/sound';
 import { finePointer } from '../../os/motion';
 import { COLOURS, DISK_H, DISK_W, drawDisk, printable } from './disk';
 import './backup.css';
@@ -43,6 +44,7 @@ export default function Backup() {
     a.href = c.toDataURL('image/png');
     a.download = '2026-backup.png';
     a.click();
+    play('saved');
     setSaved(true);
   };
 

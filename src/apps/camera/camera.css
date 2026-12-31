@@ -1,0 +1,18 @@
+.cameraapp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1em;padding:.8em 1em;overflow:hidden}
+.cameraapp .view{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;container-type:size}
+.cameraapp canvas,.cameraapp video{max-width:100cqw;max-height:100cqh;image-rendering:pixelated;border:2px solid var(--ln);border-radius:4px}
+.cameraapp video{width:100cqw;aspect-ratio:6/5;object-fit:cover;transform:scaleX(-1)}
+.cameraapp .controls{display:flex;flex-direction:column;gap:.45em;min-height:0;overflow:auto;padding:2px 4px 4px 2px}
+.cameraapp .controls>*{flex:none}
+.cameraapp .shoot{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.cameraapp fieldset{display:grid;grid-template-columns:1fr 1fr;gap:.45em;margin:0;padding:0;border:0;min-width:0}
+.cameraapp legend{padding:0;margin-bottom:.3em}
+.cameraapp .btn{min-height:max(40px,2.2em);padding:0 .4em}
+.cameraapp .btn[aria-pressed=true]{background:var(--acc);color:#070a16}
+.cameraapp .note{line-height:1.3}
+/* upright phones: picture on top, choices scroll under it */
+@media(max-width:640px) and (orientation:portrait){
+  .cameraapp{display:flex;flex-direction:column;overflow:auto}
+  .cameraapp .view{flex:none;height:42vh}
+  .cameraapp .controls{overflow:visible}
+}

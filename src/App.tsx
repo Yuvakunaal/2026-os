@@ -1,8 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Boot } from './os/Boot';
 import { Desktop } from './os/Desktop';
 import { Ending } from './os/ending/Ending';
 import { ListView } from './os/list/ListView';
+import { unlockSound } from './os/sound';
 import { Warning } from './os/warning/Warning';
 import { useConfig } from './os/useConfig';
 import { visitGet, visitSet } from './os/visit';
@@ -16,6 +17,8 @@ export default function App() {
   const [warn, setWarn] = useState(() => !visitGet('warn'));
   const [list, setList] = useState(false);
   const [ending, setEnding] = useState<'none' | 'shutdown' | '2027'>('none');
+
+  useEffect(unlockSound, []);
 
   const booted = useCallback(() => setBooting(false), []);
   const okay = useCallback(() => { visitSet('warn'); setWarn(false); toDesktop() }, []);

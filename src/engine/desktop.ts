@@ -27,11 +27,25 @@ export function applyConfig(c: Config) {
 export const accent = (c: Config) => ACC[c.accent] ?? ACC.mint!;
 
 /** The character on its own (28 x 36): the Customize preview and the 2027 screen. */
-export function drawPreview(ctx: CanvasRenderingContext2D, pose: { bag?: boolean; closed?: boolean } = {}) {
+export function drawPreview(ctx: CanvasRenderingContext2D, pose: Parameters<typeof kid>[2] = {}) {
   const keep = x;
   setCtx(ctx);
   ctx.clearRect(0, 0, 28, 36);
   kid(7, 9, pose);
+  setCtx(keep);
+}
+
+/** The cat on its own, whatever pet the visitor chose. Needs a 24 x 18 canvas. */
+export function drawCat(ctx: CanvasRenderingContext2D) {
+  const keep = x, own = cfg;
+  setCtx(ctx);
+  setCfg({ ...own, pet: 'cat' });
+  ctx.clearRect(0, 0, 24, 18);
+  ctx.save();
+  ctx.translate(0, -72);
+  pet(3, 0);
+  ctx.restore();
+  setCfg(own);
   setCtx(keep);
 }
 

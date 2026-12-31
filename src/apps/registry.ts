@@ -12,9 +12,9 @@ export const APPS: App[] = [
   { name: 'Inbox', w: 37, h: 28, line: 'My year as mail. The newest one is unread.', chips: ['Graduation', 'Bug Smash', 'Data Engineer'], View: lazy(() => import('./inbox/Inbox')) },
   { name: 'Game', title: 'It looked easy', w: 48, h: 34, line: 'It Looked Easy: a tiny platformer that lies to you.', chips: ['3 levels', '4 surprises', '1 door'], View: lazy(() => import('./game/Game')) },
   { name: 'Terminal', w: 41, h: 30, line: 'A shell for the whole computer, not only SQL.', chips: ['help', 'neofetch', 'select', 'theme'], View: lazy(() => import('./terminal/Terminal')) },
-  { name: 'Browser', line: 'Netscope: pages that only exist inside 2026.', chips: ['news.2026', 'museum.bugs', 'tiny.joys'] },
+  { name: 'Browser', title: 'Netscope', w: 41, h: 32, line: 'Netscope: pages that only exist inside 2026.', chips: ['news.2026', 'museum.bugs', 'tiny.joys'], View: lazy(() => import('./browser/Browser')) },
   { name: 'Tasks', title: 'Task manager', w: 36, h: 28, line: 'What is running in my head right now.', chips: ['Curiosity', 'Overthinking', 'Juice break'], View: lazy(() => import('./tasks/Tasks')) },
   { name: 'Bin', title: 'Recycle bin', w: 34, h: 27, line: 'Not coming with me to 2027.', chips: ['Drag', 'Drop', 'Empty'], View: lazy(() => import('./bin/Bin')) },
-  { name: 'Camera', line: 'Take the last photo of 2026 and keep it.', chips: ['Frames', 'Filters', 'Captions'] },
+  { name: 'Camera', title: 'Last photo of 2026', w: 46, h: 33, line: 'Take the last photo of 2026 and keep it.', chips: ['Frames', 'Filters', 'Captions'], View: lazy(() => import('./camera/Camera')) },
   { name: 'Backup', w: 30, h: 28, line: 'One disk left. What would you save?', chips: ['One memory', 'One floppy'], View: lazy(() => import('./backup/Backup')) },
 ];

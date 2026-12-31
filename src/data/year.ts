@@ -5,11 +5,14 @@ export interface Link { label: string; url: string }
 export interface Stat { value: string; label: string }
 export interface Project { name: string; short: string; summary: string; stack: string[]; numbers: Stat[]; broke?: string; fixed?: string; note?: string; links: Link[] }
 export interface Skill { name: string; done?: boolean; january?: string; now?: string }
-export interface Mail { from: string; subject: string; when: string; body: string; links?: Link[] }
+export interface Mail { from: string; subject: string; when: string; body: string; links?: Link[]; attach?: 'memory' | 'january' }
 export interface Task { name: string; cpu: number; status: string; line: string }
 export interface BinItem { file: string; line: string }
-export interface Memory { pieces: string[]; text: string }
-export interface Chat { question: string; answer: string }
+/** A broken file: put its four pieces in order to read `lines`. */
+export interface Memory { file: string; lines: string[] }
+/** January-you asks `question`. `shown` ones are already in the chat when it opens. */
+export interface Chat { question: string; answer: string; shown?: boolean }
+export interface Exhibit { title: string; lines: string[]; link?: Link }
 
 export interface Year {
   /** `about` and `shell` are what the terminal prints */
@@ -21,6 +24,10 @@ export interface Year {
   bin: BinItem[];
   memories: Memory[];
   january: Chat[];
+  /** pages inside Netscope */
+  news: { headline: [string, string]; stories: string[] };
+  exhibits: Exhibit[];
+  wayback: string[];
   goals: [string, string, string];
 }
 
@@ -65,7 +72,7 @@ export const YEAR: Year = {
     'REST APIs', 'Pytest', 'Playwright', 'GitHub Actions', 'Docker'].map((name) => ({ name, done: true })),
 
   mail: [
-    { from: 'CBIT', subject: 'You graduated', when: 'May', body: 'B.E. in AI and Data Science, CBIT. CGPA 9.16.' },
+    { from: 'CBIT', subject: 'You graduated', when: 'May', body: 'B.E. in AI and Data Science, CBIT. CGPA 9.16.', attach: 'january' },
     {
       from: 'DEV', subject: 'You won Best Use of Google AI', when: 'Summer', body: 'DEV Summer Bug Smash.',
       links: [
@@ -73,7 +80,7 @@ export const YEAR: Year = {
         { label: 'Winners', url: 'https://dev.to/devteam/congrats-to-the-summer-bug-smash-winners-50ei' },
       ],
     },
-    { from: 'LTM', subject: 'Training starts', when: 'Aug', body: 'Graduate Apprentice training, August to November. Snowflake and IDMC.' },
+    { from: 'LTM', subject: 'Training starts', when: 'Aug', body: 'Graduate Apprentice training, August to November. Snowflake and IDMC.', attach: 'memory' },
     { from: 'Snowflake', subject: 'SnowPro Core certified', when: '2026', body: 'SnowPro Core Certified.' },
     { from: 'LTM', subject: 'Welcome, Data Engineer', when: 'Dec', body: 'Data Engineer at LTM.' },
   ],
@@ -81,6 +88,27 @@ export const YEAR: Year = {
   tasks: [],
   bin: [],
   memories: [],
-  january: [],
+  january: [
+    { question: 'Hey. Do we finish the degree?', answer: 'Yes. In May. 9.16.', shown: true },
+    { question: 'And after that?', answer: 'Data Engineer. It looked easier than it was.', shown: true },
+    { question: 'Do we win anything?', answer: 'Best Use of Google AI, in the DEV Summer Bug Smash.' },
+  ],
+  news: {
+    headline: ['Local student walks to door,', 'Floor disagrees'],
+    stories: ['B.E. in AI and Data Science. Finished in May.', 'Bug Smash: Best Use of Google AI.'],
+  },
+  // The pull request below was closed without being merged, so nothing here says it shipped.
+  exhibits: [{
+    title: 'The silent batch bug',
+    lines: ['n8n AI Agent: batch items shared tool-call history.', 'It never shouted.'],
+    link: { label: 'Read the pull request', url: 'https://github.com/n8n-io/n8n/pull/34360' },
+  }],
+  wayback: [
+    'It began with a floppy character.',
+    'A new desktop was approved, then rebuilt in React.',
+    'Projects, Skills, Inbox and the game moved in.',
+    'Backup, shutdown and 2027 arrived.',
+    'Netscope, the camera and two more levels opened.',
+  ],
   goals: ['', '', ''],
 };
