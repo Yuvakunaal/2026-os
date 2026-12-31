@@ -7,7 +7,7 @@ export interface App { name: AppName; title?: string; w?: number; h?: number; li
 
 /** One entry per desktop icon, in icon order. */
 export const APPS: App[] = [
-  { name: 'Projects', line: 'What I built, what broke, how I fixed it.', chips: ['QueryVerdict', 'AI Interviewer', 'Query Forge'], View: lazy(() => import('./projects/Projects')) },
+  { name: 'Projects', line: 'What I built, what broke, how I fixed it.', chips: ['QueryVerdict', 'AI Interviewer', 'Queryathan'], View: lazy(() => import('./projects/Projects')) },
   { name: 'Skills', title: 'Skill installer', w: 31.5, h: 26, line: 'Install what I learned, one skill at a time.', chips: ['SQL', 'Snowflake', 'Python', 'TypeScript'], View: lazy(() => import('./skills/Skills')) },
   { name: 'Inbox', w: 37, h: 28, line: 'My year as mail. The newest one is unread.', chips: ['Graduation', 'Bug Smash', 'Data Engineer'], View: lazy(() => import('./inbox/Inbox')) },
   { name: 'Game', title: 'It looked easy', w: 48, h: 34, line: 'It Looked Easy: a tiny platformer that lies to you.', chips: ['3 levels', '4 surprises', '1 door'], View: lazy(() => import('./game/Game')) },

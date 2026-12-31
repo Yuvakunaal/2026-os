@@ -32,52 +32,100 @@ export interface Year {
 }
 
 const github = (repo: string): Link => ({ label: 'Open GitHub', url: 'https://github.com/Yuvakunaal/' + repo });
+const live = (url: string): Link => ({ label: 'Open live site', url });
+const PAPER = 'https://doi.org/10.1007/978-3-032-31119-1_35';
 
 export const YEAR: Year = {
-  owner: { name: 'Kunaal', role: 'Data Engineer', links: [{ label: 'GitHub', url: 'https://github.com/Yuvakunaal' }],
-    about: ['Kunaal. Data Engineer at LTM.', 'B.E. in AI and Data Science, CBIT, May 2026. CGPA 9.16.'],
+  owner: { name: 'Kunaal', role: 'Data Engineer', links: [
+      { label: 'GitHub', url: 'https://github.com/Yuvakunaal' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/boggavarapu-yuva-satya-kunaal-127817290/' },
+      { label: 'DEV', url: 'https://dev.to/yuva_kunaal' },
+      { label: 'Portfolio', url: 'https://kunaal-portfolio.vercel.app/' },
+    ],
+    about: ['Kunaal. Data Engineer at LTM.', 'B.E. in AI and Data Science, CBIT, May 2026. CGPA 9.16.', 'SnowPro Core certified. One published paper, in Springer LNNS.'],
     shell: 'SQL, Python, TypeScript',
   },
 
   projects: [
     {
-      name: 'QueryVerdict', short: 'QueryVerdict', summary: 'A SQL workspace in the browser',
+      name: 'QueryVerdict', short: 'QueryVerdict', summary: 'A SQL workspace in the browser that measures what your query did to your rows',
       stack: ['TypeScript', 'React', 'DuckDB-WASM', 'Python', 'Playwright'],
       numbers: [{ value: '969', label: 'Unit tests' }, { value: '1,068', label: 'Browser runs' }, { value: '11', label: 'Debug tasks' }],
+      broke: 'A total measured before HAVING or LIMIT was shown as the query’s own.',
+      fixed: 'Query checks no longer present it that way.',
       links: [github('queryverdict')],
     },
     {
-      name: 'Local AI Interviewer', short: 'Interviewer', summary: '',
+      name: 'Local AI Interviewer', short: 'Interviewer', summary: 'Private mock interviews, graded by an AI on your own computer',
       stack: ['Python', 'FastAPI', 'React', 'Ollama', 'Whisper'],
-      numbers: [{ value: '780+', label: 'Tests' }],
+      numbers: [{ value: '780+', label: 'Tests' }, { value: '70/70', label: 'Answer pairs ranked right' }],
+      broke: 'On Windows, start could report that the backend never answered while the app was running.',
+      fixed: 'The health check now waits 10 seconds instead of 2.',
       links: [github('local-ai-interviewer')],
     },
     {
-      name: 'Query Forge AI', short: 'Query Forge', summary: '',
-      stack: ['Python', 'FastAPI', 'MySQL', 'Ollama'],
-      numbers: [{ value: '200-600 ms', label: 'Local roundtrips' }],
-      links: [github('queryforgeai')],
+      name: 'Queryathan', short: 'Queryathan', summary: 'A game for learning real pandas and SQL, run in your browser',
+      stack: ['React', 'TypeScript', 'Pyodide', 'sql.js', 'Playwright'],
+      numbers: [{ value: '9', label: 'Worlds' }, { value: '45', label: 'Cases' }],
+      broke: 'A result table drawn while its pane was hidden collapsed to a sliver.',
+      fixed: 'Rows are now a fixed height and never measured.',
+      links: [live('https://queryathan.vercel.app'), github('queryathan')],
     },
     {
-      name: 'Fulfillment Data Platform', short: 'Fulfillment', summary: '',
+      name: 'AI Flowchart Studio', short: 'Flowchart', summary: 'Plain English into flowcharts, through four AI agent stages',
+      stack: ['FastAPI', 'Gemini', 'Mermaid.js', 'JavaScript'],
+      numbers: [{ value: '4', label: 'Agent stages' }, { value: '50', label: 'Undo steps' }],
+      broke: 'The lazy-loaded diagram library drew an empty box and threw a syntax error.',
+      fixed: 'Turned off its auto-scan and renamed the container.',
+      links: [live('https://ai-flowchart-studio.vercel.app'), github('AI-Flowchart-Studio')],
+    },
+    {
+      name: 'CommitAI', short: 'CommitAI', summary: 'Writes commit messages from your staged changes with a local model',
+      stack: ['Python', 'Ollama', 'Gemma 4', 'Rich'],
+      numbers: [], note: 'Built for the DEV Gemma 4 Challenge',
+      links: [github('CommitAI')],
+    },
+    {
+      name: 'Repository File Count', short: 'Repo Count', summary: 'See what is inside a GitHub repository without cloning it',
+      stack: ['TypeScript', 'React', 'TanStack Start', 'Tailwind CSS'],
+      numbers: [],
+      broke: 'Renamed repositories made the pull request counts and search fail.',
+      fixed: 'It now looks up the current name first and uses that everywhere.',
+      links: [live('https://repo-file-count.vercel.app/'), github('repo-count-pro')],
+    },
+    {
+      name: 'Kunaal’s Illustrations', short: 'Illustrations', summary: 'An agent skill that turns article ideas into hand-drawn illustrations',
+      stack: ['Agent Skill', 'Gemini', 'Antigravity'],
+      numbers: [],
+      links: [github('kunaal-illustrations')],
+    },
+    {
+      name: 'Fulfillment Data Platform', short: 'Fulfillment', summary: 'A Medallion data platform on Snowflake, our training capstone',
       stack: ['Snowflake', 'Snowpipe', 'AWS S3', 'IDMC'],
-      numbers: [], note: 'Team of 5',
+      numbers: [{ value: '4', label: 'Dimensions' }, { value: '4', label: 'Facts' }],
+      note: 'Team of 5. I built the Silver layer for order events and designed the Gold layer.',
       links: [{ label: 'Open Drive folder', url: 'https://drive.google.com/drive/folders/1aL2Fh-1C8T06_TcVIcIrVrys4ZAkOHjd' }],
     },
   ],
 
   skills: ['Snowflake', 'Advanced SQL', 'Window functions', 'CTEs', 'DuckDB', 'MySQL', 'SQLite', 'ETL/ELT',
-    'Medallion architecture', 'Dimensional modeling', 'SCD Type 2', 'Streams and Tasks', 'IDMC', 'AWS S3',
+    'Medallion architecture', 'Snowpipe', 'Dynamic Tables', 'Snowpark', 'RBAC', 'Streamlit', 'Dimensional modeling', 'SCD Type 2', 'Streams and Tasks', 'IDMC', 'AWS S3',
     'Prompt engineering', 'RAG', 'Agentic AI', 'Ollama', 'Python', 'TypeScript', 'JavaScript', 'FastAPI', 'React',
     'REST APIs', 'Pytest', 'Playwright', 'GitHub Actions', 'Docker'].map((name) => ({ name, done: true })),
 
   mail: [
     { from: 'CBIT', subject: 'You graduated', when: 'May', body: 'B.E. in AI and Data Science, CBIT. CGPA 9.16.', attach: 'january' },
     {
+      from: 'Springer', subject: 'Your paper is published', when: 'Jul',
+      body: 'GodForge: execution-driven workflow automation in VS Code. With three co-authors, in Springer LNNS, pages 369 to 386.',
+      links: [{ label: 'Read the paper', url: PAPER }],
+    },
+    {
       from: 'DEV', subject: 'You won Best Use of Google AI', when: 'Summer', body: 'DEV Summer Bug Smash.',
       links: [
         { label: 'Pull request', url: 'https://github.com/n8n-io/n8n/pull/34360' },
         { label: 'Winners', url: 'https://dev.to/devteam/congrats-to-the-summer-bug-smash-winners-50ei' },
+        { label: 'Write-up', url: 'https://dev.to/yuva_kunaal/when-batching-your-ai-agents-makes-them-read-each-others-mail-2n33' },
       ],
     },
     { from: 'LTM', subject: 'Training starts', when: 'Aug', body: 'Graduate Apprentice training, August to November. Snowflake and IDMC.', attach: 'memory' },
@@ -95,7 +143,7 @@ export const YEAR: Year = {
   ],
   news: {
     headline: ['Local student walks to door,', 'Floor disagrees'],
-    stories: ['B.E. in AI and Data Science. Finished in May.', 'Bug Smash: Best Use of Google AI.'],
+    stories: ['B.E. in AI and Data Science. Finished in May.', 'Bug Smash: Best Use of Google AI.', 'GodForge paper published by Springer.'],
   },
   // The pull request below was closed without being merged, so nothing here says it shipped.
   exhibits: [{
